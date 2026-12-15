@@ -1,0 +1,42 @@
+{% comment %}
+  Gray 4pack related lock 2026-09-17
+  1 stackable L  2 square ottoman  3 $59 set
+  No beige 4pack / kids / 8pack / long bench
+{% endcomment %}
+{%- liquid
+  assign rec_handles = 'linen-blend-stackable-storage-bin-with-top-front-access-l|square-fabric-storage-ottoman-footrest-stool|linen-closet-organizer-set-6-piece' | split: '|'
+-%}
+<div class="container--large container--vertical-space{% if section.settings.gutter_decrease %}-small{% endif %} remove-empty-space">
+  {%- render 'section-heading', heading: section.settings.heading, subheading: section.settings.subheading, heading_size: section.settings.section_heading_size, section_layout: section.settings.section_heading_layout, seo_h_tag: 'span' -%}
+  <div class="grid grid--layout grid-3 grid-portable-2 grid-lap-2 grid-palm-1">
+    {%- for handle in rec_handles -%}
+      {%- assign rec = all_products[handle] -%}
+      {%- if rec == blank or rec.empty -%}{% continue %}{%- endif -%}
+      {%- render 'product-item', product: rec, section_blocks: section.blocks, index: forloop.index, layout: 'grid-3', mobile_layout: 'grid-palm-1' -%}
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Gray 4pack recs",
+  "blocks": [
+    { "type": "price", "name": "Price", "limit": 1 },
+    { "type": "title", "name": "Title", "limit": 1 },
+    { "type": "product_link", "name": "Link", "limit": 1, "settings": [{ "type": "text", "id": "button_label", "label": "Label", "default": "View product" }] }
+  ],
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Recommended" },
+    { "type": "richtext", "id": "subheading", "label": "Subheading" },
+    { "type": "select", "id": "section_heading_size", "label": "Heading size", "default": "text-size--regular", "options": [{ "value": "text-size--regular", "label": "Regular" }, { "value": "text-size--large", "label": "Large" }] },
+    { "type": "select", "id": "section_heading_layout", "label": "Heading layout", "default": "section-heading--left section-heading--two-rows", "options": [{ "value": "section-heading--left section-heading--two-rows", "label": "Left" }] },
+    { "type": "select", "id": "layout_desktop", "label": "Desktop layout", "default": "three-columns", "options": [{ "value": "three-columns", "label": "3" }] },
+    { "type": "text", "id": "layout_mobile", "label": "Mobile layout", "default": "grid-palm-1" },
+    { "type": "checkbox", "id": "layout_mobile_less_items", "label": "Fewer on mobile", "default": true },
+    { "type": "color", "id": "section_background_color", "label": "Background", "default": "rgba(0,0,0,0)" },
+    { "type": "color_background", "id": "section_background_gradient", "label": "Gradient" },
+    { "type": "color", "id": "section_heading_color", "label": "Heading color", "default": "rgba(0,0,0,0)" },
+    { "type": "checkbox", "id": "gutter_decrease", "label": "Less gutter", "default": true },
+    { "type": "checkbox", "id": "remove_bottom_margin", "label": "Remove bottom margin", "default": true }
+  ]
+}
+{% endschema %}

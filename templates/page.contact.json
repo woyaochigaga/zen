@@ -1,0 +1,100 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "center": false,
+        "page_cover_metafield": "",
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "rgba(0,0,0,0)",
+        "height": "small"
+      }
+    },
+    "rich_text_WPgtk8": {
+      "type": "rich-text",
+      "blocks": {
+        "title_miapLg": {
+          "type": "title",
+          "settings": {
+            "title": "About US",
+            "title_size": "heading-size--regular",
+            "seo_h_tag": "h2"
+          }
+        },
+        "text_qrr3QP": {
+          "type": "text",
+          "settings": {
+            "text": "<h6>Life can be pretty noisy and overwhelming. At ZenStorage, we’re here to bring some peace back into your life. <br/></h6>",
+            "text_size": "large"
+          }
+        },
+        "text_TPG4xf": {
+          "type": "text",
+          "settings": {
+            "text": "<h6>We believe in reliable quality, elegant simplicity, and eco-friendly materials to help you find your zen.</h6>",
+            "text_size": "large"
+          }
+        },
+        "text_GW9eVP": {
+          "type": "text",
+          "settings": {
+            "text": "<h6>Join us on a journey to balance and mindfulness. Discover how ZenStorage helps you focus on what truly matters</h6>",
+            "text_size": "large"
+          }
+        }
+      },
+      "block_order": [
+        "title_miapLg",
+        "text_qrr3QP",
+        "text_TPG4xf",
+        "text_GW9eVP"
+      ],
+      "disabled": true,
+      "settings": {
+        "image": "shopify://shop_images/Home-About_US_3ba866d2-6064-41c0-ba97-ac86d92bdb2a.png",
+        "video_controls": false,
+        "image_position": "right",
+        "height": "regular",
+        "image_crop": true,
+        "is_fullwidth": false,
+        "text_alignment": "horizontal-center",
+        "spacing": 24,
+        "color_background_main": "#c58257",
+        "color_text_main": "#ffffff",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": false,
+        "gutter_decrease": true,
+        "remove_margin": false,
+        "remove_bottom_margin": false
+      }
+    },
+    "image_R9Nqbz": {
+      "type": "image",
+      "name": "t:sections.local-extra-words.sections.image-section.name",
+      "settings": {
+        "image": "shopify://shop_images/1117-04.png",
+        "image_border_radius": 0,
+        "link": "",
+        "open_in_new_window": false,
+        "image_size": "large",
+        "remove_top_margin": false,
+        "remove_bottom_margin": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_WPgtk8",
+    "image_R9Nqbz"
+  ]
+}

@@ -1,0 +1,123 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "t:sections.refactor_words.labels.footer_group",
+  "sections": {
+    "17879113078c07c225": {
+      "type": "apps",
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "cta_label": "",
+        "cta_url": "",
+        "full_width": false,
+        "remove_margin": false,
+        "seo_h_tag": "h2"
+      }
+    },
+    "contact_form_aNUKAK": {
+      "type": "contact-form",
+      "blocks": {
+        "text_kexL8w": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "title": "Mailing Address",
+            "content": "<p>Write some useful information about your business, contact information or links to various FAQ pages.</p>",
+            "seo_h_tag": "h3"
+          }
+        },
+        "text_VNmVcJ": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "title": "Have a question?",
+            "content": "<p>Link to some useful pages that your customers might want to know about.</p><p><a href='#'>Returns & Exchanges</a><a href='#'>General Questions</a><a href='#'>Returns & Exchanges</a><a href='#'>Shipping Policies</a>.</p>",
+            "seo_h_tag": "h3"
+          }
+        }
+      },
+      "block_order": [
+        "text_kexL8w",
+        "text_VNmVcJ"
+      ],
+      "disabled": true,
+      "name": "t:sections.contact-form.presets.name",
+      "settings": {
+        "heading": "Drop us a line",
+        "heading_size": "heading-size--xsmall",
+        "show_phone": false,
+        "show_subject": false,
+        "gutter_decrease": false,
+        "seo_h_tag": "h2"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "text_jiEXRQ": {
+          "type": "text",
+          "settings": {
+            "title": "Company",
+            "image_heading": "shopify://shop_images/ZS-logo-white.png",
+            "image_heading_size": 145,
+            "content": "<p>Storage Designed for Real Life</p>",
+            "show_social_icons": true
+          }
+        },
+        "menu_PfrnXY": {
+          "type": "menu",
+          "settings": {
+            "title": "Support",
+            "menu": "support",
+            "menu_target": true,
+            "menu_style": false
+          }
+        },
+        "menu": {
+          "type": "menu",
+          "settings": {
+            "title": "More Info",
+            "menu": "footer",
+            "menu_target": true,
+            "menu_style": false
+          }
+        },
+        "payment_jA8Bb9": {
+          "type": "payment",
+          "settings": {
+            "title": "Supported payment methods",
+            "only_show_custom_icons": false
+          }
+        }
+      },
+      "block_order": [
+        "text_jiEXRQ",
+        "menu_PfrnXY",
+        "menu",
+        "payment_jA8Bb9"
+      ],
+      "settings": {
+        "layout": "grid-4 grid-portable-2 grid-lap-1",
+        "show_locale_selector": true,
+        "show_country_selector": false,
+        "seo_h_tag": "h4"
+      }
+    }
+  },
+  "order": [
+    "17879113078c07c225",
+    "contact_form_aNUKAK",
+    "footer"
+  ]
+}

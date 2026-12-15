@@ -1,0 +1,69 @@
+{% comment %}
+  Visible product FAQs from seo.faqs JSON metafield.
+  Also emits FAQPage JSON-LD from the same source. No AggregateRating.
+{% endcomment %}
+{%- assign faqs = product.metafields.seo.faqs.value -%}
+{%- if faqs != blank and faqs.size > 0 -%}
+  <div class="container container--large container--vertical-space-small seo-faqs">
+    <h2 class="seo-faqs__heading">{{ section.settings.heading | escape }}</h2>
+    <div class="seo-faqs__list">
+      {%- for item in faqs -%}
+        {%- assign q = item.question | default: item['question'] -%}
+        {%- assign a = item.answer | default: item['answer'] -%}
+        {%- if q != blank and a != blank -%}
+          <details class="seo-faqs__item">
+            <summary class="seo-faqs__q">{{ q | escape }}</summary>
+            <div class="seo-faqs__a">{{ a | escape | newline_to_br }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {%- assign first_q = true -%}
+      {%- for item in faqs -%}
+        {%- assign q = item.question | default: item['question'] -%}
+        {%- assign a = item.answer | default: item['answer'] -%}
+        {%- if q != blank and a != blank -%}
+          {%- unless first_q -%},{%- endunless -%}
+          {%- assign first_q = false -%}
+          {
+            "@type": "Question",
+            "name": {{ q | json }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ a | json }}
+            }
+          }
+        {%- endif -%}
+      {%- endfor -%}
+    ]
+  }
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+  .seo-faqs { margin-top: 8px; margin-bottom: 24px; }
+  .seo-faqs__heading { margin: 0 0 12px; font-size: 1.25rem; }
+  .seo-faqs__item { border-bottom: 1px solid #eee; padding: 10px 0; }
+  .seo-faqs__q { cursor: pointer; font-weight: 600; }
+  .seo-faqs__a { margin-top: 8px; line-height: 1.5; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SEO FAQs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "FAQs"
+    }
+  ]
+}
+{% endschema %}

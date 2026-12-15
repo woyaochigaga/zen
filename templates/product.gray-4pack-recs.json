@@ -1,0 +1,242 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "disabled": true,
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "judge_me_reviews_preview_badge_jhXbUt": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "custom_liquid_KMbNqf": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<style>shopify-payment-terms{display:none!important}</style>\n{%- if product.handle == 'linen-type-cloth-foldable-sheet-storage-box-king-queen-size-with-window-and-label-gray-4-pack' -%}\n<style>\n  .g4-fabric-switch{margin:8px 0 12px;}\n  .g4-fabric-switch__row{display:flex;gap:6px;}\n  .g4-fabric-switch button{flex:1;min-width:0;text-align:center;padding:8px 4px;font-size:13px;line-height:1.2;border:1px solid #d8cfc8;border-radius:8px;background:#fff;color:inherit;cursor:pointer;}\n  .g4-fabric-switch button.is-current{border-color:#1a1a1a;font-weight:700;}\n</style>\n<div class=\"g4-fabric-switch\" aria-label=\"Color\">\n  <div class=\"g4-fabric-switch__row\">\n    <button type=\"button\" class=\"is-current\" data-g4=\"gray\">Gray</button>\n    <button type=\"button\" data-g4=\"beige\">Beige</button>\n    <button type=\"button\" data-g4=\"linen\">Linen-blend</button>\n  </div>\n</div>\n<script>\n(function(){\n  var opts={\n    gray:{id:'48984518492377',price:'$24.90',title:'Gray Linen-Type Sheet Organizers for King & Queen Bedding – 4 Pack',img:'https://cdn.shopify.com/s/files/1/0692/0742/5241/files/2_0782ef11-070b-48bf-b3ae-9b251156ecb0.jpg?v=1785486970'},\n    beige:{id:'48969474638041',price:'$24.90',title:'Linen-Type Sheet Organizers (King & Queen Size) - Beige - 4 Pack',img:'https://cdn.shopify.com/s/files/1/0692/0742/5241/files/1_cc526ee4-f415-46b8-b57d-970e16723c4b.jpg?v=1785487013'},\n    linen:{id:'48969490104537',price:'$35.90',title:'Linen-Blend Sheet Organizers for King & Queen Bedding – 4 Pack',img:'https://cdn.shopify.com/s/files/1/0692/0742/5241/files/3_7798c724-448a-454e-8e6a-f7a90288ef66.jpg?v=1785487077'}\n  };\n  var root=document.currentScript && document.currentScript.previousElementSibling;\n  if(!root||!root.classList.contains('g4-fabric-switch')) root=document.querySelector('.g4-fabric-switch');\n  if(!root) return;\n  function setVariant(key){\n    var o=opts[key]; if(!o) return;\n    root.querySelectorAll('button').forEach(function(b){ b.classList.toggle('is-current', b.getAttribute('data-g4')===key); });\n    document.querySelectorAll('form[action=\"/cart/add\"]').forEach(function(form){\n      var id=form.querySelector('input[name=\"id\"]');\n      if(id) id.value=o.id;\n      var q=form.querySelector('[name=\"quantity\"]');\n      if(q) q.value=1;\n    });\n    document.querySelectorAll('[data-js-product-price-original]').forEach(function(el){ el.textContent=o.price; });\n    var heading=document.querySelector('h1, [data-js-product-title], .product-title');\n    if(heading) heading.textContent=o.title;\n    var img=document.querySelector('.product-gallery img, .product__media img, [data-js-product-media] img, .lazy-image img');\n    if(img){ img.src=o.img; if(img.srcset) img.removeAttribute('srcset'); }\n  }\n  root.addEventListener('click', function(e){\n    var b=e.target.closest('button[data-g4]');\n    if(!b) return;\n    e.preventDefault();\n    setVariant(b.getAttribute('data-g4'));\n  });\n})();\n</script>\n<!-- cachebust 2026-08-28-g4-hide-terms -->\n{%- endif -%}"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "heading": "Choose variants",
+            "variants_style": "radio",
+            "variant_labels": true,
+            "color_swatches": true,
+            "style": "outline",
+            "unavailable_variants": "hide"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_preorder": false,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false,
+            "show_price": false,
+            "style": "outline"
+          }
+        },
+        "purchase_trust_20260813": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<style>\n  .product-purchase-trust {\n    margin: 12px 0 18px;\n    padding: 14px 16px;\n    background: #f8f4f2;\n    border-radius: 10px;\n  }\n  .product-purchase-trust ul {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: 10px 14px;\n    margin: 0;\n    padding: 0;\n    list-style: none;\n  }\n  .product-purchase-trust li {\n    display: flex;\n    gap: 7px;\n    align-items: flex-start;\n    font-size: 0.875rem;\n    line-height: 1.35;\n  }\n  .product-purchase-trust a {\n    color: inherit;\n    text-decoration: none;\n  }\n  .product-purchase-trust__icon {\n    flex: none;\n    font-weight: 700;\n  }\n</style>\n<div class=\"product-purchase-trust\" aria-label=\"Shipping, returns and payment information\">\n  <ul>\n    <li><span class=\"product-purchase-trust__icon\" aria-hidden=\"true\">&#10003;</span>\n      {%- assign weekend_free_ship_end = 1787554800 -%}\n      {%- assign now_s = 'now' | date: '%s' | plus: 0 -%}\n      {%- if now_s < weekend_free_ship_end -%}\n        <a href=\"/pages/shipping-policy\">This weekend, U.S. shipping is free.</a>\n      {%- else -%}\n        <a href=\"/pages/shipping-policy\">Free U.S. shipping on $49+ after discounts</a>\n      {%- endif -%}\n    </li>\n    <li><span class=\"product-purchase-trust__icon\" aria-hidden=\"true\">&#10003;</span><a href=\"/pages/shipping-policy\">Ships in 1-2 business days</a></li>\n    <li><span class=\"product-purchase-trust__icon\" aria-hidden=\"true\">&#8617;</span><a href=\"/pages/return-policy\">30-day returns on eligible items</a></li>\n    <li><span class=\"product-purchase-trust__icon\" aria-hidden=\"true\">&#10003;</span><span>Secure checkout</span></li>\n  </ul>\n</div>"
+          }
+        },
+        "custom_liquid_PKGWtC": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% unless product.handle == 'linen-closet-organizer-set-6-piece' or product.handle == 'linen-type-cloth-foldable-sheet-storage-box-king-queen-size-with-window-and-label-gray-4-pack' %}\n<div class=\"product-closet-upsell\" style=\"margin: 0 0 16px; padding: 14px 16px; border: 1px solid #e6ddd6; border-radius: 10px; background: #fffaf6;\">\n  <p style=\"margin:0 0 6px; font-weight:700;\">Need the whole closet in one go?</p>\n  <p style=\"margin:0; font-size:0.95rem; line-height:1.4;\">\n    The <a href=\"/products/linen-closet-organizer-set-6-piece\">Linen Closet Organizer Set</a> is four sheet boxes plus two 66L bins, $59. That order already clears free U.S. shipping.\n  </p>\n</div>\n{% endunless %}"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "product_description_truncated": "full"
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "judge_me_reviews_preview_badge_jhXbUt",
+        "price",
+        "custom_liquid_KMbNqf",
+        "variant_picker",
+        "buy_buttons",
+        "purchase_trust_20260813",
+        "custom_liquid_PKGWtC",
+        "description",
+        "share"
+      ],
+      "settings": {
+        "gallery_layout": "one-col scroll",
+        "gallery_desktop_width": "one-half",
+        "gallery_mobile_width": 100,
+        "gallery_mobile_margin": false,
+        "gallery_aspect_ratio": "1",
+        "gallery_fit": false,
+        "gallery_padding": 0,
+        "gallery_background": "rgba(0,0,0,0)",
+        "gallery_border": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "show_thumbnails": true,
+        "enable_zoom": true,
+        "enable_video_looping": true,
+        "default_to_first_variant": false,
+        "sticky_add_to_cart": true,
+        "sticky_atc_style": "floating",
+        "sticky_bar_bgcolor": "#ffffff",
+        "sticky_bar_txtcolor": "#111111"
+      }
+    },
+    "seo_faqs": {
+      "type": "seo-faqs",
+      "settings": {
+        "heading": "FAQs"
+      }
+    },
+    "image_HKbgDV": {
+      "type": "image",
+      "disabled": true,
+      "name": "t:sections.local-extra-words.sections.image-section.name",
+      "settings": {
+        "image": "shopify://shop_images/23.png",
+        "image_border_radius": 0,
+        "link": "",
+        "open_in_new_window": false,
+        "image_size": "large",
+        "remove_top_margin": false,
+        "remove_bottom_margin": false
+      }
+    },
+    "image_YUTcJz": {
+      "type": "image",
+      "disabled": true,
+      "name": "t:sections.local-extra-words.sections.image-section.name",
+      "settings": {
+        "image": "shopify://shop_images/2_cff1bcc9-c489-449a-a4d3-bf44371ad733.png",
+        "image_border_radius": 0,
+        "link": "",
+        "open_in_new_window": false,
+        "image_size": "large",
+        "remove_top_margin": false,
+        "remove_bottom_margin": false
+      }
+    },
+    "image_EnV4Ry": {
+      "type": "image",
+      "disabled": true,
+      "name": "t:sections.local-extra-words.sections.image-section.name",
+      "settings": {
+        "image": "shopify://shop_images/15.png",
+        "image_border_radius": 0,
+        "link": "",
+        "open_in_new_window": false,
+        "image_size": "large",
+        "remove_top_margin": false,
+        "remove_bottom_margin": false
+      }
+    },
+    "image_WrDr8a": {
+      "type": "image",
+      "disabled": true,
+      "name": "t:sections.local-extra-words.sections.image-section.name",
+      "settings": {
+        "image": "shopify://shop_images/4_2f5b7ecd-5c84-4498-b6f7-bc5b63f57df5.png",
+        "image_border_radius": 0,
+        "link": "",
+        "open_in_new_window": false,
+        "image_size": "large",
+        "remove_top_margin": false,
+        "remove_bottom_margin": false
+      }
+    },
+    "image_mFkD9g": {
+      "type": "image",
+      "disabled": true,
+      "name": "t:sections.local-extra-words.sections.image-section.name",
+      "settings": {
+        "image": "shopify://shop_images/14.png",
+        "image_border_radius": 0,
+        "link": "",
+        "open_in_new_window": false,
+        "image_size": "large",
+        "remove_top_margin": false,
+        "remove_bottom_margin": false
+      }
+    },
+    "product-recommendations": {
+      "type": "zs-gray-4pack-recs",
+      "blocks": {
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "product_link": {
+          "type": "product_link",
+          "settings": {
+            "button_label": "View product"
+          }
+        }
+      },
+      "block_order": [
+        "price",
+        "title",
+        "product_link"
+      ],
+      "settings": {
+        "heading": "Recommended",
+        "subheading": "<p>You may also <strong>like</strong> these products</p>",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--two-rows",
+        "layout_desktop": "three-columns",
+        "layout_mobile": "grid-palm-1",
+        "layout_mobile_less_items": true,
+        "section_background_color": "rgba(0,0,0,0)",
+        "section_background_gradient": "",
+        "section_heading_color": "rgba(0,0,0,0)",
+        "gutter_decrease": true,
+        "remove_bottom_margin": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "seo_faqs",
+    "image_HKbgDV",
+    "image_YUTcJz",
+    "image_EnV4Ry",
+    "image_WrDr8a",
+    "image_mFkD9g",
+    "product-recommendations"
+  ]
+}
