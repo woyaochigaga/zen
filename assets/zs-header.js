@@ -1,6 +1,7 @@
 /* ==========================================================================
    ZenStorage 全局导航交互脚本
-   负责桌面下拉菜单、移动端抽屉菜单，以及桥接主题原生搜索/购物车侧边抽屉
+   负责全宽 Mega-Menu（悬停 + 点击 + 页面遮罩）、移动端抽屉菜单，
+   以及桥接主题原生搜索/购物车侧边抽屉
    ========================================================================== */
 
 (() => {
@@ -12,45 +13,89 @@
       if (header.dataset.zsHeaderInit === 'true') return;
       header.dataset.zsHeaderInit = 'true';
 
-      const navItems = header.querySelectorAll('[data-zs-nav-item]');
-      const closeAllDropdowns = () => {
+      const navItems = [...header.querySelectorAll('[data-zs-nav-item]')];
+      const megaBackdropId = header.getAttribute('data-mega-backdrop-id');
+      const megaBackdrop = megaBackdropId ? document.getElementById(megaBackdropId) : null;
+      let closeTimer = null;
+
+      const updateBackdropTop = () => {
+        if (!megaBackdrop) return;
+        const rect = header.getBoundingClientRect();
+        megaBackdrop.style.setProperty('--zs-header-bottom', `${Math.max(0, Math.round(rect.bottom))}px`);
+      };
+
+      const closeAllMega = () => {
         navItems.forEach((item) => {
           item.classList.remove('is-open');
           const btn = item.querySelector('[data-zs-nav-trigger]');
           if (btn) btn.setAttribute('aria-expanded', 'false');
         });
+        if (megaBackdrop) {
+          megaBackdrop.classList.remove('is-open');
+        }
       };
 
-      // 桌面端下拉菜单点击/键盘切换（适配触屏平板与无障碍访问）
+      const openMega = (targetItem) => {
+        clearTimeout(closeTimer);
+        navItems.forEach((item) => {
+          const isTarget = item === targetItem;
+          item.classList.toggle('is-open', isTarget);
+          const btn = item.querySelector('[data-zs-nav-trigger]');
+          if (btn) btn.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
+        });
+        if (megaBackdrop) {
+          updateBackdropTop();
+          megaBackdrop.classList.add('is-open');
+        }
+      };
+
+      const scheduleCloseMega = () => {
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(closeAllMega, 110);
+      };
+
       navItems.forEach((item) => {
         const trigger = item.querySelector('[data-zs-nav-trigger]');
-        const dropdown = item.querySelector('.zs-hf-dropdown');
-        if (!trigger || !dropdown) return;
+        const mega = item.querySelector('.zs-hf-mega');
+        if (!trigger || !mega) return;
 
+        // 桌面端鼠标悬停展开，留出轻微防抖避免滑入面板时闪断
+        item.addEventListener('mouseenter', () => {
+          if (window.innerWidth >= 1024) openMega(item);
+        });
+        item.addEventListener('mouseleave', () => {
+          if (window.innerWidth >= 1024) scheduleCloseMega();
+        });
+
+        // 点击 / 触屏兼容切换
         trigger.addEventListener('click', (e) => {
-          // 如果本身是按钮或首次点击打开下拉，阻止误跳转以便展开子菜单
           const isOpen = item.classList.contains('is-open');
           if (trigger.tagName === 'BUTTON' || !isOpen) {
             e.preventDefault();
-            closeAllDropdowns();
-            if (!isOpen) {
-              item.classList.add('is-open');
-              trigger.setAttribute('aria-expanded', 'true');
+            if (isOpen) {
+              closeAllMega();
+            } else {
+              openMega(item);
             }
           }
         });
       });
 
+      if (megaBackdrop) {
+        megaBackdrop.addEventListener('click', closeAllMega);
+        megaBackdrop.addEventListener('mouseenter', scheduleCloseMega);
+      }
+
       document.addEventListener('click', (e) => {
         if (!header.contains(e.target)) {
-          closeAllDropdowns();
+          closeAllMega();
         }
       });
 
       // 移动端菜单抽屉控制
       const drawerId = header.getAttribute('data-drawer-id');
       const drawer = drawerId ? document.getElementById(drawerId) : null;
-      const backdrop = drawerId ? document.getElementById(`${drawerId}-backdrop`) : null;
+      const drawerBackdrop = drawerId ? document.getElementById(`${drawerId}-backdrop`) : null;
       const openBtn = header.querySelector('[data-zs-drawer-open]');
       const closeBtn = drawer ? drawer.querySelector('[data-zs-drawer-close]') : null;
 
@@ -58,7 +103,7 @@
         if (!drawer) return;
         drawer.classList.toggle('is-open', open);
         drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-        if (backdrop) backdrop.classList.toggle('is-open', open);
+        if (drawerBackdrop) drawerBackdrop.classList.toggle('is-open', open);
         if (openBtn) openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
         document.body.style.overflow = open ? 'hidden' : '';
       };
@@ -69,8 +114,8 @@
       if (closeBtn) {
         closeBtn.addEventListener('click', () => setDrawerOpen(false));
       }
-      if (backdrop) {
-        backdrop.addEventListener('click', () => setDrawerOpen(false));
+      if (drawerBackdrop) {
+        drawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
       }
 
       if (drawer) {
@@ -86,7 +131,7 @@
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          closeAllDropdowns();
+          closeAllMega();
           setDrawerOpen(false);
         }
       });

@@ -1,7 +1,7 @@
 {% comment %}
-  ZenStorage 优化版顶部导航栏（Header）
-  支持双模式菜单源：优先使用后台 shopify_menu，未选择时读取可独立配置的 nav_item Blocks
-  严格复用主题原有搜索抽屉与购物车抽屉交互钩子
+  ZenStorage 优化版顶部导航栏（参考 StorageWorks 双行 + 公告条 + 全宽 Mega-Menu 设计）
+  结构：3 栏公告条 + 第一行（左内联搜索 / 居中 Logo / 右工具区）+ 第二行（全宽均分导航 + Mega-Menu）
+  保留原生主题搜索抽屉、账户链接与购物车抽屉钩子
 {% endcomment %}
 
 {{ 'zs-header-footer.css' | asset_url | stylesheet_tag }}
@@ -9,220 +9,424 @@
 
 {%- liquid
   assign drawer_id = 'zs-mobile-drawer-' | append: section.id
+  assign mega_backdrop_id = 'zs-mega-backdrop-' | append: section.id
   assign use_shopify_menu = false
   if section.settings.shopify_menu != blank and linklists[section.settings.shopify_menu].links.size > 0
     assign use_shopify_menu = true
   endif
 -%}
 
-<header
-  class="zs-hf-scope zs-hf-header"
+<div
+  class="zs-hf-scope"
   data-zs-header
   data-drawer-id="{{ drawer_id }}"
+  data-mega-backdrop-id="{{ mega_backdrop_id }}"
   style="
+    --zs-ann-bg: {{ section.settings.announcement_bg | default: '#F5F1EA' }};
+    --zs-ann-text: {{ section.settings.announcement_text_color | default: '#333333' }};
     --zs-header-bg: {{ section.settings.bg_color | default: '#FFFFFF' }};
     --zs-header-text: {{ section.settings.text_color | default: '#333333' }};
     --zs-logo-height: {{ section.settings.logo_height | default: 42 }}px;
-    --zs-logo-mobile-height: {{ section.settings.logo_mobile_height | default: 32 }}px;
+    --zs-logo-mobile-height: {{ section.settings.logo_mobile_height | default: 30 }}px;
   "
 >
-  <div class="container--large zs-hf-header__inner">
-    <a class="zs-hf-logo" href="{{ routes.root_url }}" title="{{ shop.name | escape }}">
-      {%- if section.settings.logo != blank -%}
-        {{
-          section.settings.logo
-          | image_url: width: 420
-          | image_tag:
-            widths: '160, 240, 320, 420',
-            sizes: '200px',
-            loading: 'eager',
-            alt: section.settings.logo.alt | default: shop.name,
-            class: 'zs-hf-logo__img'
-        }}
-      {%- else -%}
-        <span class="zs-hf-logo__text">{{ shop.name | escape }}</span>
-      {%- endif -%}
-    </a>
-
-    <nav class="zs-hf-nav" aria-label="Main navigation">
-      <ul class="zs-hf-nav__list">
-        {%- if use_shopify_menu -%}
-          {%- for link in linklists[section.settings.shopify_menu].links -%}
-            <li class="zs-hf-nav__item" {% if link.links != blank %}data-zs-nav-item{% endif %}>
-              <a
-                href="{{ link.url }}"
-                class="zs-hf-nav__trigger {% if link.active or link.child_active %}is-active{% endif %}"
-                {% if link.links != blank %}
-                  data-zs-nav-trigger aria-expanded="false"
-                {% endif %}
-              >
-                <span>{{ link.title | escape }}</span>
-                {%- if link.links != blank -%}
-                  <svg class="zs-hf-nav__chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                {%- endif -%}
+  {%- if section.settings.show_announcement -%}
+    <div class="zs-hf-announcement" role="region" aria-label="Store announcements">
+      <div class="container--large zs-hf-announcement__inner">
+        <div class="zs-hf-announcement__slot zs-hf-announcement__slot--left">
+          {%- if section.settings.announcement_left_text != blank -%}
+            {%- if section.settings.announcement_left_url != blank -%}
+              <a href="{{ section.settings.announcement_left_url }}" class="zs-hf-announcement__link">
+                <span>{{ section.settings.announcement_left_text | escape }}</span>
+                <span aria-hidden="true">›</span>
               </a>
-              {%- if link.links != blank -%}
-                <div class="zs-hf-dropdown">
-                  <ul class="zs-hf-dropdown__list">
-                    {%- for child in link.links -%}
-                      <li>
-                        <a href="{{ child.url }}" class="zs-hf-dropdown__link">{{ child.title | escape }}</a>
-                      </li>
-                    {%- endfor -%}
-                  </ul>
-                </div>
-              {%- endif -%}
-            </li>
-          {%- endfor -%}
-        {%- else -%}
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'nav_item' and block.settings.hide_item != true and block.settings.label != blank -%}
+            {%- else -%}
+              <span class="zs-hf-announcement__text">{{ section.settings.announcement_left_text | escape }}</span>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+
+        <div class="zs-hf-announcement__slot zs-hf-announcement__slot--center">
+          {%- if section.settings.announcement_center_text != blank -%}
+            {%- if section.settings.announcement_center_url != blank -%}
+              <a href="{{ section.settings.announcement_center_url }}" class="zs-hf-announcement__link">
+                <span>{{ section.settings.announcement_center_text | escape }}</span>
+                <span aria-hidden="true">›</span>
+              </a>
+            {%- else -%}
+              <span class="zs-hf-announcement__text">{{ section.settings.announcement_center_text | escape }}</span>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+
+        <div class="zs-hf-announcement__slot zs-hf-announcement__slot--right">
+          {%- if section.settings.announcement_right_text != blank -%}
+            {%- if section.settings.announcement_right_url != blank -%}
+              <a href="{{ section.settings.announcement_right_url }}" class="zs-hf-announcement__link">
+                <span>{{ section.settings.announcement_right_text | escape }}</span>
+                <span aria-hidden="true">›</span>
+              </a>
+            {%- else -%}
+              <span class="zs-hf-announcement__text">{{ section.settings.announcement_right_text | escape }}</span>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <header class="zs-hf-header">
+    {%- comment -%} 第一行：左搜索 + 居中 Logo + 右功能图标 {%- endcomment -%}
+    <div class="zs-hf-header__top">
+      <div class="container--large zs-hf-header__top-inner">
+        <div class="zs-hf-header__left">
+          <button
+            type="button"
+            class="zs-hf-action-btn zs-hf-mobile-only-btn"
+            data-zs-drawer-open
+            aria-controls="{{ drawer_id }}"
+            aria-expanded="false"
+            aria-label="{{ 'general.accessibility_labels.open_menu' | t }}"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+
+          {%- unless section.settings.hide_search -%}
+            <a
+              href="{{ routes.search_url }}"
+              class="zs-hf-action-btn zs-hf-mobile-only-btn"
+              title="{{ 'general.accessibility_labels.open_search' | t }}"
+              aria-label="{{ 'general.accessibility_labels.open_search' | t }}"
+              data-js-open-search-drawer
+              data-js-sidebar-handle
+              aria-controls="site-search-sidebar"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20L16.2 16.2"></path>
+              </svg>
+            </a>
+
+            <form action="{{ routes.search_url }}" method="get" role="search" class="zs-hf-search-form">
+              <input type="hidden" name="options[prefix]" value="last">
+              <button
+                type="submit"
+                class="zs-hf-search-form__btn"
+                aria-label="{{ 'general.accessibility_labels.open_search' | t }}"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20L16.2 16.2"></path>
+                </svg>
+              </button>
+              <label for="zs-header-search-{{ section.id }}" class="visually-hidden">
+                {{ section.settings.search_placeholder | default: 'What can we help you find?' | escape }}
+              </label>
+              <input
+                id="zs-header-search-{{ section.id }}"
+                type="search"
+                name="q"
+                value="{{ search.terms | escape }}"
+                placeholder="{{ section.settings.search_placeholder | default: 'What can we help you find?' | escape }}"
+                class="zs-hf-search-form__input"
+                autocomplete="off"
+              >
+            </form>
+          {%- endunless -%}
+        </div>
+
+        <a class="zs-hf-logo" href="{{ routes.root_url }}" title="{{ shop.name | escape }}">
+          {%- if section.settings.logo != blank -%}
+            {{
+              section.settings.logo
+              | image_url: width: 440
+              | image_tag:
+                widths: '160, 240, 320, 440',
+                sizes: '220px',
+                loading: 'eager',
+                alt: section.settings.logo.alt | default: shop.name,
+                class: 'zs-hf-logo__img'
+            }}
+          {%- else -%}
+            <span class="zs-hf-logo__text">{{ shop.name | escape }}</span>
+          {%- endif -%}
+        </a>
+
+        <div class="zs-hf-actions">
+          {%- if shop.customer_accounts_enabled -%}
+            <a
+              href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
+              class="zs-hf-action-btn"
+              aria-label="{{ 'general.breadcrumb.account.title' | t }}"
+              title="{{ 'general.breadcrumb.account.title' | t }}"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="9.5" r="2.75"></circle>
+                <path d="M6.8 18.8c1.1-2.3 3-3.5 5.2-3.5s4.1 1.2 5.2 3.5"></path>
+              </svg>
+            </a>
+          {%- endif -%}
+
+          {%- unless section.settings.hide_cart -%}
+            <a
+              href="{{ routes.cart_url }}"
+              class="zs-hf-action-btn"
+              title="{{ 'general.accessibility_labels.open_cart' | t }}"
+              aria-label="{{ 'general.accessibility_labels.open_cart' | t }}"
+              {% if settings.cart_action == 'overlay' and template != 'cart' %}
+                data-js-sidebar-handle aria-controls="site-cart-sidebar" aria-expanded="false"
+              {% endif %}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"></path>
+                <circle cx="9.5" cy="19.5" r="1.25"></circle>
+                <circle cx="17.5" cy="19.5" r="1.25"></circle>
+              </svg>
+              <span class="zs-hf-cart-count" data-header-cart-count>{{ cart.item_count }}</span>
+            </a>
+          {%- endunless -%}
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} 第二行：桌面端全宽均分导航条与全宽 Mega-Menu {%- endcomment -%}
+    <nav class="zs-hf-header__nav-bar" aria-label="Main navigation">
+      <div class="container--large">
+        <ul class="zs-hf-nav__list">
+          {%- if use_shopify_menu -%}
+            {%- for link in linklists[section.settings.shopify_menu].links -%}
               {%- liquid
-                assign has_submenu = false
-                if block.settings.sub_menu != blank and linklists[block.settings.sub_menu].links.size > 0
-                  assign has_submenu = true
-                elsif block.settings.sub_links != blank
-                  assign has_submenu = true
+                assign has_mega_cols = false
+                if link.links != blank
+                  for c in link.links
+                    if c.links != blank
+                      assign has_mega_cols = true
+                    endif
+                  endfor
                 endif
               -%}
-              <li class="zs-hf-nav__item" {% if has_submenu %}data-zs-nav-item{% endif %} {{ block.shopify_attributes }}>
-                {%- if block.settings.url != blank -%}
-                  <a
-                    href="{{ block.settings.url }}"
-                    class="zs-hf-nav__trigger {% if request.path == block.settings.url %}is-active{% endif %}"
-                    {% if has_submenu %}data-zs-nav-trigger aria-expanded="false"{% endif %}
-                  >
-                    <span>{{ block.settings.label | escape }}</span>
-                    {%- if block.settings.badge_text != blank -%}
-                      <span class="zs-hf-badge">{{ block.settings.badge_text | escape }}</span>
-                    {%- endif -%}
-                    {%- if has_submenu -%}
-                      <svg class="zs-hf-nav__chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                        <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    {%- endif -%}
-                  </a>
-                {%- else -%}
-                  <button
-                    type="button"
-                    class="zs-hf-nav__trigger"
-                    {% if has_submenu %}data-zs-nav-trigger aria-expanded="false"{% endif %}
-                  >
-                    <span>{{ block.settings.label | escape }}</span>
-                    {%- if block.settings.badge_text != blank -%}
-                      <span class="zs-hf-badge">{{ block.settings.badge_text | escape }}</span>
-                    {%- endif -%}
-                    {%- if has_submenu -%}
-                      <svg class="zs-hf-nav__chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                        <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    {%- endif -%}
-                  </button>
-                {%- endif -%}
+              <li class="zs-hf-nav__item" {% if link.links != blank %}data-zs-nav-item{% endif %}>
+                <a
+                  href="{{ link.url }}"
+                  class="zs-hf-nav__trigger {% if link.active or link.child_active %}is-active{% endif %}"
+                  {% if link.links != blank %}data-zs-nav-trigger aria-expanded="false"{% endif %}
+                >
+                  <span>{{ link.title | escape }}</span>
+                  {%- if link.links != blank -%}
+                    <svg class="zs-hf-nav__chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {%- endif -%}
+                </a>
 
-                {%- if has_submenu -%}
-                  <div class="zs-hf-dropdown">
-                    <ul class="zs-hf-dropdown__list">
-                      {%- if block.settings.sub_menu != blank and linklists[block.settings.sub_menu].links.size > 0 -%}
-                        {%- for child in linklists[block.settings.sub_menu].links -%}
-                          <li>
-                            <a href="{{ child.url }}" class="zs-hf-dropdown__link">{{ child.title | escape }}</a>
-                          </li>
-                        {%- endfor -%}
+                {%- if link.links != blank -%}
+                  <div class="zs-hf-mega">
+                    <div class="container--large">
+                      {%- if has_mega_cols -%}
+                        <div class="zs-hf-mega__cols">
+                          {%- for child in link.links -%}
+                            <div>
+                              <a href="{{ child.url }}" class="zs-hf-mega__col-title">
+                                <span>{{ child.title | escape }}</span>
+                                <span class="zs-hf-mega__arrow" aria-hidden="true">›</span>
+                              </a>
+                              {%- if child.links != blank -%}
+                                <ul class="zs-hf-mega__col-list">
+                                  {%- for grand in child.links -%}
+                                    <li><a href="{{ grand.url }}" class="zs-hf-mega__sublink">{{ grand.title | escape }}</a></li>
+                                  {%- endfor -%}
+                                </ul>
+                              {%- endif -%}
+                            </div>
+                          {%- endfor -%}
+                        </div>
                       {%- else -%}
-                        {%- assign sub_lines = block.settings.sub_links | newline_to_br | split: '<br />' -%}
-                        {%- for raw_line in sub_lines -%}
-                          {%- assign line = raw_line | strip -%}
-                          {%- if line != blank -%}
-                            {%- assign parts = line | split: '|' -%}
-                            {%- assign sub_label = parts[0] | strip -%}
-                            {%- assign sub_url = parts[1] | default: '#' | strip -%}
-                            {%- if sub_label != blank -%}
-                              <li>
-                                <a href="{{ sub_url }}" class="zs-hf-dropdown__link">{{ sub_label | escape }}</a>
-                              </li>
-                            {%- endif -%}
-                          {%- endif -%}
-                        {%- endfor -%}
+                        <div class="zs-hf-mega__flat">
+                          {%- for child in link.links -%}
+                            <a href="{{ child.url }}" class="zs-hf-mega__flat-link">
+                              <span>{{ child.title | escape }}</span>
+                              <span class="zs-hf-mega__arrow" aria-hidden="true">›</span>
+                            </a>
+                          {%- endfor -%}
+                        </div>
                       {%- endif -%}
-                    </ul>
+                    </div>
                   </div>
                 {%- endif -%}
               </li>
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endif -%}
-      </ul>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'nav_item' and block.settings.hide_item != true and block.settings.label != blank -%}
+                {%- liquid
+                  assign has_submenu = false
+                  assign has_sub_menu_obj = false
+                  if block.settings.sub_menu != blank and linklists[block.settings.sub_menu].links.size > 0
+                    assign has_submenu = true
+                    assign has_sub_menu_obj = true
+                  elsif block.settings.sub_links != blank
+                    assign has_submenu = true
+                  endif
+                -%}
+                <li class="zs-hf-nav__item" {% if has_submenu %}data-zs-nav-item{% endif %} {{ block.shopify_attributes }}>
+                  {%- if block.settings.url != blank -%}
+                    <a
+                      href="{{ block.settings.url }}"
+                      class="zs-hf-nav__trigger {% if request.path == block.settings.url %}is-active{% endif %}"
+                      {% if has_submenu %}data-zs-nav-trigger aria-expanded="false"{% endif %}
+                    >
+                      <span>{{ block.settings.label | escape }}</span>
+                      {%- if block.settings.badge_text != blank -%}
+                        <span class="zs-hf-badge">{{ block.settings.badge_text | escape }}</span>
+                      {%- endif -%}
+                      {%- if has_submenu -%}
+                        <svg class="zs-hf-nav__chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                          <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      {%- endif -%}
+                    </a>
+                  {%- else -%}
+                    <button
+                      type="button"
+                      class="zs-hf-nav__trigger"
+                      {% if has_submenu %}data-zs-nav-trigger aria-expanded="false"{% endif %}
+                    >
+                      <span>{{ block.settings.label | escape }}</span>
+                      {%- if block.settings.badge_text != blank -%}
+                        <span class="zs-hf-badge">{{ block.settings.badge_text | escape }}</span>
+                      {%- endif -%}
+                      {%- if has_submenu -%}
+                        <svg class="zs-hf-nav__chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                          <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      {%- endif -%}
+                    </button>
+                  {%- endif -%}
+
+                  {%- if has_submenu -%}
+                    <div class="zs-hf-mega">
+                      <div class="container--large">
+                        {%- if has_sub_menu_obj -%}
+                          {%- assign sub_has_cols = false -%}
+                          {%- for c in linklists[block.settings.sub_menu].links -%}
+                            {%- if c.links != blank -%}{%- assign sub_has_cols = true -%}{%- endif -%}
+                          {%- endfor -%}
+                          {%- if sub_has_cols -%}
+                            <div class="zs-hf-mega__cols">
+                              {%- for child in linklists[block.settings.sub_menu].links -%}
+                                <div>
+                                  <a href="{{ child.url }}" class="zs-hf-mega__col-title">
+                                    <span>{{ child.title | escape }}</span>
+                                    <span class="zs-hf-mega__arrow" aria-hidden="true">›</span>
+                                  </a>
+                                  {%- if child.links != blank -%}
+                                    <ul class="zs-hf-mega__col-list">
+                                      {%- for grand in child.links -%}
+                                        <li><a href="{{ grand.url }}" class="zs-hf-mega__sublink">{{ grand.title | escape }}</a></li>
+                                      {%- endfor -%}
+                                    </ul>
+                                  {%- endif -%}
+                                </div>
+                              {%- endfor -%}
+                            </div>
+                          {%- else -%}
+                            <div class="zs-hf-mega__flat">
+                              {%- for child in linklists[block.settings.sub_menu].links -%}
+                                <a href="{{ child.url }}" class="zs-hf-mega__flat-link">
+                                  <span>{{ child.title | escape }}</span>
+                                  <span class="zs-hf-mega__arrow" aria-hidden="true">›</span>
+                                </a>
+                              {%- endfor -%}
+                            </div>
+                          {%- endif -%}
+                        {%- else -%}
+                          {%- comment -%} 支持 "# 分组标题 | /url" 多列语法及普通 "名称 | /url" 平铺语法 {%- endcomment -%}
+                          {%- assign sub_lines = block.settings.sub_links | newline_to_br | split: '<br />' -%}
+                          {%- assign is_grouped = false -%}
+                          {%- for raw_line in sub_lines -%}
+                            {%- assign chk = raw_line | strip -%}
+                            {%- if chk != blank -%}
+                              {%- assign first_char = chk | slice: 0, 1 -%}
+                              {%- if first_char == '#' -%}
+                                {%- assign is_grouped = true -%}
+                                {%- break -%}
+                              {%- endif -%}
+                            {%- endif -%}
+                          {%- endfor -%}
+
+                          {%- if is_grouped -%}
+                            <div class="zs-hf-mega__cols">
+                              {%- assign col_open = false -%}
+                              {%- for raw_line in sub_lines -%}
+                                {%- assign line = raw_line | strip -%}
+                                {%- if line == blank -%}{%- continue -%}{%- endif -%}
+                                {%- assign first_char = line | slice: 0, 1 -%}
+                                {%- if first_char == '#' -%}
+                                  {%- if col_open -%}</ul></div>{%- endif -%}
+                                  {%- assign col_open = true -%}
+                                  {%- assign header_line = line | remove_first: '#' | strip -%}
+                                  {%- assign h_parts = header_line | split: '|' -%}
+                                  {%- assign h_label = h_parts[0] | strip -%}
+                                  {%- assign h_url = h_parts[1] | strip -%}
+                                  <div>
+                                    {%- if h_url != blank -%}
+                                      <a href="{{ h_url }}" class="zs-hf-mega__col-title">
+                                        <span>{{ h_label | escape }}</span>
+                                        <span class="zs-hf-mega__arrow" aria-hidden="true">›</span>
+                                      </a>
+                                    {%- else -%}
+                                      <p class="zs-hf-mega__col-title">{{ h_label | escape }}</p>
+                                    {%- endif -%}
+                                    <ul class="zs-hf-mega__col-list">
+                                {%- else -%}
+                                  {%- assign parts = line | split: '|' -%}
+                                  {%- assign sub_label = parts[0] | strip -%}
+                                  {%- assign sub_url = parts[1] | default: '#' | strip -%}
+                                  {%- if sub_label != blank -%}
+                                    <li><a href="{{ sub_url }}" class="zs-hf-mega__sublink">{{ sub_label | escape }}</a></li>
+                                  {%- endif -%}
+                                {%- endif -%}
+                              {%- endfor -%}
+                              {%- if col_open -%}</ul></div>{%- endif -%}
+                            </div>
+                          {%- else -%}
+                            <div class="zs-hf-mega__flat">
+                              {%- for raw_line in sub_lines -%}
+                                {%- assign line = raw_line | strip -%}
+                                {%- if line != blank -%}
+                                  {%- assign parts = line | split: '|' -%}
+                                  {%- assign sub_label = parts[0] | strip -%}
+                                  {%- assign sub_url = parts[1] | default: '#' | strip -%}
+                                  {%- if sub_label != blank -%}
+                                    <a href="{{ sub_url }}" class="zs-hf-mega__flat-link">
+                                      <span>{{ sub_label | escape }}</span>
+                                      <span class="zs-hf-mega__arrow" aria-hidden="true">›</span>
+                                    </a>
+                                  {%- endif -%}
+                                {%- endif -%}
+                              {%- endfor -%}
+                            </div>
+                          {%- endif -%}
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </div>
     </nav>
+  </header>
+</div>
 
-    <div class="zs-hf-actions">
-      {%- unless section.settings.hide_search -%}
-        <a
-          href="{{ routes.search_url }}"
-          class="zs-hf-action-btn"
-          title="{{ 'general.accessibility_labels.open_search' | t }}"
-          aria-label="{{ 'general.accessibility_labels.open_search' | t }}"
-          data-js-open-search-drawer
-          data-js-sidebar-handle
-          aria-controls="site-search-sidebar"
-          aria-expanded="false"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="M20 20L16.2 16.2"></path>
-          </svg>
-        </a>
-      {%- endunless -%}
-
-      {%- if shop.customer_accounts_enabled -%}
-        <a
-          href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
-          class="zs-hf-action-btn"
-          aria-label="{{ 'general.breadcrumb.account.title' | t }}"
-          title="{{ 'general.breadcrumb.account.title' | t }}"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"></circle>
-            <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"></path>
-          </svg>
-        </a>
-      {%- endif -%}
-
-      {%- unless section.settings.hide_cart -%}
-        <a
-          href="{{ routes.cart_url }}"
-          class="zs-hf-action-btn"
-          title="{{ 'general.accessibility_labels.open_cart' | t }}"
-          aria-label="{{ 'general.accessibility_labels.open_cart' | t }}"
-          {% if settings.cart_action == 'overlay' and template != 'cart' %}
-            data-js-sidebar-handle aria-controls="site-cart-sidebar" aria-expanded="false"
-          {% endif %}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 7h12l-1 13H7L6 7z"></path>
-            <path d="M9 7V6a3 3 0 0 1 6 0v1"></path>
-          </svg>
-          <span class="zs-hf-cart-count" data-header-cart-count>{{ cart.item_count }}</span>
-        </a>
-      {%- endunless -%}
-
-      <button
-        type="button"
-        class="zs-hf-action-btn zs-hf-menu-toggle"
-        data-zs-drawer-open
-        aria-controls="{{ drawer_id }}"
-        aria-expanded="false"
-        aria-label="{{ 'general.accessibility_labels.open_menu' | t }}"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16"></path>
-        </svg>
-      </button>
-    </div>
-  </div>
-</header>
+{%- comment -%} Mega-Menu 展开时的页面遮罩 {%- endcomment -%}
+<div id="{{ mega_backdrop_id }}" class="zs-hf-scope zs-hf-mega-backdrop" aria-hidden="true"></div>
 
 {%- comment -%} 移动端菜单侧边抽屉 {%- endcomment -%}
 <div id="{{ drawer_id }}-backdrop" class="zs-hf-scope zs-hf-drawer-backdrop" aria-hidden="true"></div>
@@ -266,7 +470,14 @@
             {%- if link.links != blank -%}
               <ul class="zs-hf-mobile-sub">
                 {%- for child in link.links -%}
-                  <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                  {%- if child.links != blank -%}
+                    <li><a href="{{ child.url }}" class="zs-hf-mobile-sub__heading">{{ child.title | escape }}</a></li>
+                    {%- for grand in child.links -%}
+                      <li><a href="{{ grand.url }}">{{ grand.title | escape }}</a></li>
+                    {%- endfor -%}
+                  {%- else -%}
+                    <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                  {%- endif -%}
                 {%- endfor -%}
               </ul>
             {%- endif -%}
@@ -320,11 +531,24 @@
                     {%- for raw_line in sub_lines -%}
                       {%- assign line = raw_line | strip -%}
                       {%- if line != blank -%}
-                        {%- assign parts = line | split: '|' -%}
-                        {%- assign sub_label = parts[0] | strip -%}
-                        {%- assign sub_url = parts[1] | default: '#' | strip -%}
-                        {%- if sub_label != blank -%}
-                          <li><a href="{{ sub_url }}">{{ sub_label | escape }}</a></li>
+                        {%- assign first_char = line | slice: 0, 1 -%}
+                        {%- if first_char == '#' -%}
+                          {%- assign h_line = line | remove_first: '#' | strip -%}
+                          {%- assign h_parts = h_line | split: '|' -%}
+                          {%- assign h_label = h_parts[0] | strip -%}
+                          {%- assign h_url = h_parts[1] | strip -%}
+                          {%- if h_url != blank -%}
+                            <li><a href="{{ h_url }}" class="zs-hf-mobile-sub__heading">{{ h_label | escape }}</a></li>
+                          {%- else -%}
+                            <li><span class="zs-hf-mobile-sub__heading">{{ h_label | escape }}</span></li>
+                          {%- endif -%}
+                        {%- else -%}
+                          {%- assign parts = line | split: '|' -%}
+                          {%- assign sub_label = parts[0] | strip -%}
+                          {%- assign sub_url = parts[1] | default: '#' | strip -%}
+                          {%- if sub_label != blank -%}
+                            <li><a href="{{ sub_url }}">{{ sub_label | escape }}</a></li>
+                          {%- endif -%}
                         {%- endif -%}
                       {%- endif -%}
                     {%- endfor -%}
@@ -345,6 +569,65 @@
   "class": "zs-hf-header-section",
   "max_blocks": 10,
   "settings": [
+    {
+      "type": "header",
+      "content": "Top announcement bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show 3-column announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_left_text",
+      "label": "Left text",
+      "default": "Need help? FAQ"
+    },
+    {
+      "type": "url",
+      "id": "announcement_left_url",
+      "label": "Left link"
+    },
+    {
+      "type": "text",
+      "id": "announcement_center_text",
+      "label": "Center text",
+      "default": "Free Shipping Over $49"
+    },
+    {
+      "type": "url",
+      "id": "announcement_center_url",
+      "label": "Center link"
+    },
+    {
+      "type": "text",
+      "id": "announcement_right_text",
+      "label": "Right text",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "announcement_right_url",
+      "label": "Right link"
+    },
+    {
+      "type": "color",
+      "id": "announcement_bg",
+      "label": "Announcement background",
+      "default": "#F5F1EA"
+    },
+    {
+      "type": "color",
+      "id": "announcement_text_color",
+      "label": "Announcement text color",
+      "default": "#333333"
+    },
+    {
+      "type": "header",
+      "content": "Logo & search"
+    },
     {
       "type": "image_picker",
       "id": "logo",
@@ -368,17 +651,18 @@
       "max": 60,
       "step": 2,
       "unit": "px",
-      "default": 32
+      "default": 30
     },
     {
-      "type": "link_list",
-      "id": "shopify_menu",
-      "label": "Shopify menu (optional, overrides blocks below when selected)"
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search input placeholder",
+      "default": "What can we help you find?"
     },
     {
       "type": "checkbox",
       "id": "hide_search",
-      "label": "Hide search icon",
+      "label": "Hide search",
       "default": false
     },
     {
@@ -386,6 +670,15 @@
       "id": "hide_cart",
       "label": "Hide cart icon",
       "default": false
+    },
+    {
+      "type": "header",
+      "content": "Navigation & colors"
+    },
+    {
+      "type": "link_list",
+      "id": "shopify_menu",
+      "label": "Shopify menu (optional, overrides blocks below when selected)"
     },
     {
       "type": "color",
@@ -435,7 +728,7 @@
         {
           "type": "textarea",
           "id": "sub_links",
-          "label": "Dropdown links (one per line: Label | /collections/handle)"
+          "label": "Dropdown / Mega-menu links (use '# Group | /url' for column headers, or 'Label | /url' per line)"
         }
       ]
     }
