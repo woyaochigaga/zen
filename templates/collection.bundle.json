@@ -1,0 +1,175 @@
+{
+  "sections": {
+    "promo_banner": {
+      "type": "zs-collection-promo-banner",
+      "settings": {
+        "show_breadcrumb": true,
+        "breadcrumb_label": "Bundle",
+        "eyebrow": "Bundle & Save",
+        "heading": "Home Storage Sets & Bundles",
+        "seo_h_tag": "h1",
+        "show_discount": true,
+        "discount_text": "Save Up to XX%",
+        "description": "<p>Organize your home with coordinated storage sets for bedding, clothing and everyday essentials. Shop our storage bundles and save more when you buy together.</p>",
+        "show_promo_period": false,
+        "promo_period": "",
+        "image_alt": "Coordinated home storage sets and closet bundles",
+        "banner_bg_color": "#F5F1EA",
+        "accent_color": "#C78354"
+      }
+    },
+    "listing_heading": {
+      "type": "zs-collection-heading",
+      "settings": {
+        "heading": "Shop Storage Bundles & Sets",
+        "subheading": "",
+        "alignment": "left",
+        "seo_h_tag": "h2"
+      }
+    },
+    "product_grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "quick_buy": {
+          "type": "quick_buy",
+          "settings": {
+            "show_only_available": true,
+            "variant_default": true,
+            "show_price": true,
+            "unavailable_variants": "hide"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "rating",
+        "quick_buy"
+      ],
+      "settings": {
+        "products_number": 24,
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "image_filter_layout": "onecolumn",
+        "filters_position": "sidebar",
+        "layout_desktop": "four-columns",
+        "layout_mobile": "grid-palm-2"
+      }
+    },
+    "faqs": {
+      "type": "zs-collection-faqs",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is included in a storage bundle?",
+            "answer": "<p>The contents vary by bundle. Check the individual product page for the included items, quantities, dimensions and available options.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is it cheaper to buy storage bundles?",
+            "answer": "<p>Our storage bundles are designed to offer better value than purchasing the same items individually. Savings vary depending on the bundle you choose.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I customize my storage bundle?",
+            "answer": "<p>Available colors, quantities and configurations vary by bundle. Please check the individual product page for available options.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I buy items from a storage set separately?",
+            "answer": "<p>Selected items included in our storage sets may also be available for individual purchase. Browse our product collections to explore available options.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I use discount codes on storage bundles?",
+            "answer": "<p>Discount eligibility depends on the terms of each promotion. Please check the applicable offer details before completing your purchase.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I return individual items from a bundle?",
+            "answer": "<p>Return eligibility for individual bundle items depends on our Return Policy. Please review the policy for applicable conditions and instructions.</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do storage bundles qualify for free shipping?",
+            "answer": "<p>Shipping eligibility depends on your order value and the applicable shipping terms. Please refer to our Shipping Policy for details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7"
+      ],
+      "settings": {
+        "hide_section": false,
+        "heading": "FAQs About Storage Sets",
+        "seo_h_tag": "h2",
+        "open_first": true,
+        "single_open": false,
+        "enable_schema": true
+      }
+    },
+    "related_products": {
+      "type": "zs-collection-related-products",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "price"
+      ],
+      "settings": {
+        "hide_section": false,
+        "heading": "You May Also Like",
+        "heading_alignment": "left",
+        "seo_h_tag": "h2",
+        "products_limit": 4,
+        "show_placeholders": true
+      }
+    }
+  },
+  "order": [
+    "promo_banner",
+    "listing_heading",
+    "product_grid",
+    "faqs",
+    "related_products"
+  ]
+}
