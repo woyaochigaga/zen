@@ -1,26 +1,28 @@
 /* ==========================================================================
    ZenStorage 全局导航交互脚本
-   负责全宽 Mega-Menu（悬停 + 点击 + 页面遮罩）、移动端抽屉菜单，
-   以及桥接主题原生搜索/购物车侧边抽屉
+   负责全宽 Mega-Menu（悬停 + 点击 + 页面遮罩）、智能滚动显隐、
+   移动端抽屉菜单，以及桥接主题原生搜索/购物车侧边抽屉
    ========================================================================== */
 
 (() => {
   const initZsHeader = () => {
-    const headers = document.querySelectorAll('[data-zs-header]');
-    if (!headers.length) return;
+    const roots = document.querySelectorAll('[data-zs-header]');
+    if (!roots.length) return;
 
-    headers.forEach((header) => {
-      if (header.dataset.zsHeaderInit === 'true') return;
-      header.dataset.zsHeaderInit = 'true';
+    roots.forEach((root) => {
+      if (root.dataset.zsHeaderInit === 'true') return;
+      root.dataset.zsHeaderInit = 'true';
 
-      const navItems = [...header.querySelectorAll('[data-zs-nav-item]')];
-      const megaBackdropId = header.getAttribute('data-mega-backdrop-id');
+      const headerWrap = root.querySelector('[data-zs-header-wrap]');
+      const stickyHeader = root.querySelector('[data-zs-sticky-header]');
+      const navItems = [...root.querySelectorAll('[data-zs-nav-item]')];
+      const megaBackdropId = root.getAttribute('data-mega-backdrop-id');
       const megaBackdrop = megaBackdropId ? document.getElementById(megaBackdropId) : null;
       let closeTimer = null;
 
       const updateBackdropTop = () => {
-        if (!megaBackdrop) return;
-        const rect = header.getBoundingClientRect();
+        if (!megaBackdrop || !stickyHeader) return;
+        const rect = stickyHeader.getBoundingClientRect();
         megaBackdrop.style.setProperty('--zs-header-bottom', `${Math.max(0, Math.round(rect.bottom))}px`);
       };
 
@@ -59,15 +61,15 @@
         const mega = item.querySelector('.zs-hf-mega');
         if (!trigger || !mega) return;
 
-        // 桌面端鼠标悬停展开，留出轻微防抖避免滑入面板时闪断
         item.addEventListener('mouseenter', () => {
-          if (window.innerWidth >= 1024) openMega(item);
+          if (window.innerWidth >= 1024 && !stickyHeader?.classList.contains('is-sticky-mode')) {
+            openMega(item);
+          }
         });
         item.addEventListener('mouseleave', () => {
           if (window.innerWidth >= 1024) scheduleCloseMega();
         });
 
-        // 点击 / 触屏兼容切换
         trigger.addEventListener('click', (e) => {
           const isOpen = item.classList.contains('is-open');
           if (trigger.tagName === 'BUTTON' || !isOpen) {
@@ -87,16 +89,16 @@
       }
 
       document.addEventListener('click', (e) => {
-        if (!header.contains(e.target)) {
+        if (!root.contains(e.target)) {
           closeAllMega();
         }
       });
 
-      // 移动端菜单抽屉控制
-      const drawerId = header.getAttribute('data-drawer-id');
+      // 移动端 / 吸顶汉堡菜单抽屉控制
+      const drawerId = root.getAttribute('data-drawer-id');
       const drawer = drawerId ? document.getElementById(drawerId) : null;
       const drawerBackdrop = drawerId ? document.getElementById(`${drawerId}-backdrop`) : null;
-      const openBtn = header.querySelector('[data-zs-drawer-open]');
+      const openBtns = root.querySelectorAll('[data-zs-drawer-open]');
       const closeBtn = drawer ? drawer.querySelector('[data-zs-drawer-close]') : null;
 
       const setDrawerOpen = (open) => {
@@ -104,13 +106,13 @@
         drawer.classList.toggle('is-open', open);
         drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
         if (drawerBackdrop) drawerBackdrop.classList.toggle('is-open', open);
-        if (openBtn) openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        openBtns.forEach((btn) => btn.setAttribute('aria-expanded', open ? 'true' : 'false'));
         document.body.style.overflow = open ? 'hidden' : '';
       };
 
-      if (openBtn && drawer) {
-        openBtn.addEventListener('click', () => setDrawerOpen(true));
-      }
+      openBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setDrawerOpen(true));
+      });
       if (closeBtn) {
         closeBtn.addEventListener('click', () => setDrawerOpen(false));
       }
@@ -127,6 +129,62 @@
             btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
           });
         });
+      }
+
+      // 智能滚动显隐（参考 StorageWorks：下滚全隐藏，上滚呼出单行+汉堡菜单，回顶还原完整双行）
+      if (headerWrap && stickyHeader) {
+        let lastScrollY = window.scrollY || window.pageYOffset || 0;
+        let fullHeaderHeight = stickyHeader.offsetHeight || 110;
+        let ticking = false;
+
+        const updateHeaderMetrics = () => {
+          if (!stickyHeader.classList.contains('is-sticky-mode')) {
+            fullHeaderHeight = stickyHeader.offsetHeight || 110;
+          }
+        };
+
+        const handleScroll = () => {
+          ticking = false;
+          const currentY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+          const wrapTop = headerWrap.getBoundingClientRect().top + currentY;
+          const enterThreshold = wrapTop + fullHeaderHeight;
+          const delta = currentY - lastScrollY;
+
+          // 搜索输入中或抽屉打开时不隐藏
+          const activeSearch = root.contains(document.activeElement) && document.activeElement?.tagName === 'INPUT';
+          const drawerOpen = drawer?.classList.contains('is-open');
+
+          if (currentY <= wrapTop + 4) {
+            stickyHeader.classList.remove('is-sticky-mode', 'is-sticky-visible');
+            headerWrap.style.minHeight = '';
+          } else if (currentY > enterThreshold) {
+            if (!stickyHeader.classList.contains('is-sticky-mode')) {
+              headerWrap.style.minHeight = `${fullHeaderHeight}px`;
+              stickyHeader.classList.add('is-sticky-mode');
+            }
+            if (delta > 6 && !activeSearch && !drawerOpen) {
+              stickyHeader.classList.remove('is-sticky-visible');
+              closeAllMega();
+            } else if (delta < -6) {
+              stickyHeader.classList.add('is-sticky-visible');
+            }
+          }
+
+          lastScrollY = currentY;
+        };
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              ticking = true;
+              window.requestAnimationFrame(handleScroll);
+            }
+          },
+          { passive: true }
+        );
+
+        window.addEventListener('resize', updateHeaderMetrics, { passive: true });
       }
 
       document.addEventListener('keydown', (e) => {

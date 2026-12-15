@@ -75,14 +75,15 @@
     </div>
   {%- endif -%}
 
-  <header class="zs-hf-header">
+  <div class="zs-hf-header-wrap" data-zs-header-wrap>
+  <header class="zs-hf-header" data-zs-sticky-header>
     {%- comment -%} 第一行：左搜索 + 居中 Logo + 右功能图标 {%- endcomment -%}
     <div class="zs-hf-header__top">
       <div class="container--large zs-hf-header__top-inner">
         <div class="zs-hf-header__left">
           <button
             type="button"
-            class="zs-hf-action-btn zs-hf-mobile-only-btn"
+            class="zs-hf-action-btn zs-hf-sticky-menu-btn"
             data-zs-drawer-open
             aria-controls="{{ drawer_id }}"
             aria-expanded="false"
@@ -140,14 +141,15 @@
 
         <a class="zs-hf-logo" href="{{ routes.root_url }}" title="{{ shop.name | escape }}">
           {%- if section.settings.logo != blank -%}
+            {%- assign logo_alt = section.settings.logo.alt | default: shop.name -%}
             {{
               section.settings.logo
-              | image_url: width: 440
+              | image_url: width: 360
               | image_tag:
-                widths: '160, 240, 320, 440',
-                sizes: '220px',
+                widths: '140, 200, 280, 360',
+                sizes: '180px',
                 loading: 'eager',
-                alt: section.settings.logo.alt | default: shop.name,
+                alt: logo_alt,
                 class: 'zs-hf-logo__img'
             }}
           {%- else -%}
@@ -423,6 +425,7 @@
       </div>
     </nav>
   </header>
+  </div>
 </div>
 
 {%- comment -%} Mega-Menu 展开时的页面遮罩 {%- endcomment -%}
@@ -637,21 +640,21 @@
       "type": "range",
       "id": "logo_height",
       "label": "Desktop logo height",
-      "min": 24,
-      "max": 80,
+      "min": 20,
+      "max": 60,
       "step": 2,
       "unit": "px",
-      "default": 42
+      "default": 34
     },
     {
       "type": "range",
       "id": "logo_mobile_height",
       "label": "Mobile logo height",
-      "min": 20,
-      "max": 60,
+      "min": 18,
+      "max": 48,
       "step": 2,
       "unit": "px",
-      "default": 30
+      "default": 26
     },
     {
       "type": "text",
