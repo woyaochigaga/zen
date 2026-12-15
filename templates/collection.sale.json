@@ -1,0 +1,183 @@
+{
+  "sections": {
+    "promo_banner": {
+      "type": "zs-collection-promo-banner",
+      "settings": {
+        "show_breadcrumb": true,
+        "breadcrumb_label": "Sale",
+        "eyebrow": "Limited Time Offer",
+        "heading": "Home Storage Clearance",
+        "seo_h_tag": "h1",
+        "show_discount": true,
+        "discount_text": "Up to XX% Off",
+        "description": "<p>Shop home storage on sale and save on everyday essentials for a more organized home.</p>",
+        "show_promo_period": true,
+        "promo_period": "[Start Date] to [End Date]",
+        "image_alt": "Home storage clearance bins and closet organizers",
+        "banner_bg_color": "#F5F1EA",
+        "accent_color": "#C78354"
+      }
+    },
+    "listing_heading": {
+      "type": "zs-collection-heading",
+      "settings": {
+        "heading": "Shop Storage Deals",
+        "subheading": "",
+        "alignment": "left",
+        "seo_h_tag": "h2"
+      }
+    },
+    "product_grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "quick_buy": {
+          "type": "quick_buy",
+          "settings": {
+            "show_only_available": true,
+            "variant_default": true,
+            "show_price": true,
+            "unavailable_variants": "hide"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "rating",
+        "quick_buy"
+      ],
+      "settings": {
+        "products_number": 24,
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "image_filter_layout": "onecolumn",
+        "filters_position": "sidebar",
+        "layout_desktop": "four-columns",
+        "layout_mobile": "grid-palm-2"
+      }
+    },
+    "faqs": {
+      "type": "zs-collection-faqs",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What products are included in the storage clearance?",
+            "answer": "<p>Our sale collection features selected storage boxes, baskets, bedding organizers and drawer organizers. You can also find storage bins on clearance, subject to availability.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does the home storage sale last?",
+            "answer": "<p>Check the offer at the top of this page for the current promotion dates and discounts.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How often are new storage deals added?",
+            "answer": "<p>Check this page for the latest offers and available products.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are storage clearance items brand new?",
+            "answer": "<p>Yes. Our clearance items are brand new and meet the same quality standards as our regular priced products.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I use discount codes on sale or clearance items?",
+            "answer": "<p>Discount eligibility depends on the terms of each promotion. Please check the applicable offer details before completing your purchase.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will sold out clearance items be restocked?",
+            "answer": "<p>Restock availability varies by product. Some clearance items may not be restocked once sold out.</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I return sale or clearance items?",
+            "answer": "<p>Yes, sale and clearance items are eligible for returns under our standard Return Policy. Please refer to our Return Policy for return conditions and instructions.</p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do sale items qualify for free shipping?",
+            "answer": "<p>Shipping eligibility depends on your order value and the applicable shipping terms. Please refer to our Shipping Policy for details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8"
+      ],
+      "settings": {
+        "hide_section": false,
+        "heading": "Frequently Asked Questions",
+        "seo_h_tag": "h2",
+        "open_first": true,
+        "single_open": false,
+        "enable_schema": true
+      }
+    },
+    "related_products": {
+      "type": "zs-collection-related-products",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "price"
+      ],
+      "settings": {
+        "hide_section": false,
+        "heading": "You May Also Like",
+        "heading_alignment": "left",
+        "seo_h_tag": "h2",
+        "products_limit": 4,
+        "show_placeholders": true
+      }
+    }
+  },
+  "order": [
+    "promo_banner",
+    "listing_heading",
+    "product_grid",
+    "faqs",
+    "related_products"
+  ]
+}

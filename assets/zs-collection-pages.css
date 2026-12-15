@@ -1,0 +1,430 @@
+/* ==========================================================================
+   ZenStorage 集合页专属样式（Sale / Bundle 复用）
+   所有选择器均以 .zs-cp- 为作用域前缀，避免影响共享样式与其他页面
+   ========================================================================== */
+
+.zs-cp-scope {
+  --zs-sand: #C78354;
+  --zs-taupe: #6E554C;
+  --zs-linen: #F5F1EA;
+  --zs-black: #333333;
+  --zs-border: rgba(110, 85, 76, 0.16);
+  --zs-radius: 16px;
+}
+
+/* 面包屑导航 */
+.zs-cp-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--zs-taupe);
+}
+
+.zs-cp-breadcrumb a {
+  color: var(--zs-taupe);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.zs-cp-breadcrumb a:hover {
+  color: var(--zs-sand);
+  text-decoration: underline;
+}
+
+.zs-cp-breadcrumb__sep {
+  opacity: 0.6;
+}
+
+.zs-cp-breadcrumb__current {
+  color: var(--zs-black);
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   01. 促销 / 组合集合页 Banner（左文右图，无 CTA）
+   ========================================================================== */
+
+.zs-cp-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-radius: var(--zs-radius);
+  overflow: hidden;
+  background-color: var(--zs-banner-bg, var(--zs-linen));
+  border: 1px solid var(--zs-border);
+}
+
+.zs-cp-banner__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  padding: clamp(28px, 4.5vw, 56px);
+  color: var(--zs-black);
+}
+
+.zs-cp-banner__eyebrow {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--zs-taupe);
+}
+
+.zs-cp-banner__heading {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--zs-black);
+}
+
+.zs-cp-banner__discount {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.3vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--zs-banner-accent, var(--zs-sand));
+}
+
+.zs-cp-banner__desc {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--zs-black);
+}
+
+.zs-cp-banner__desc p {
+  margin: 0;
+}
+
+.zs-cp-banner__desc p + p {
+  margin-top: 8px;
+}
+
+.zs-cp-banner__period {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--zs-taupe);
+}
+
+.zs-cp-banner__media {
+  position: relative;
+  min-height: 360px;
+  max-height: 460px;
+  background-color: #EAE4DA;
+  overflow: hidden;
+}
+
+.zs-cp-banner__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zs-cp-banner__placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: var(--zs-taupe);
+  text-align: center;
+}
+
+.zs-cp-banner__placeholder svg {
+  width: 44px;
+  height: 44px;
+  opacity: 0.65;
+}
+
+.zs-cp-banner__placeholder span {
+  font-size: 0.875rem;
+  font-weight: 300;
+}
+
+@media screen and (max-width: 767px) {
+  .zs-cp-banner {
+    grid-template-columns: 1fr;
+    border-radius: 12px;
+  }
+
+  .zs-cp-banner__content {
+    padding: 22px 20px;
+    gap: 8px;
+  }
+
+  .zs-cp-banner__heading {
+    font-size: 1.5rem;
+  }
+
+  .zs-cp-banner__discount {
+    font-size: 1.25rem;
+  }
+
+  .zs-cp-banner__desc {
+    font-size: 0.9375rem;
+  }
+
+  .zs-cp-banner__media {
+    min-height: 200px;
+    max-height: 240px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .zs-cp-banner__placeholder {
+    min-height: 200px;
+  }
+}
+
+/* ==========================================================================
+   02. 列表区独立小标题（衔接 main-collection-product-grid）
+   ========================================================================== */
+
+.zs-cp-heading {
+  padding-top: clamp(28px, 4vw, 48px);
+  padding-bottom: 16px;
+}
+
+.zs-cp-heading--center {
+  text-align: center;
+}
+
+.zs-cp-heading__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--zs-black);
+}
+
+.zs-cp-heading__sub {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--zs-taupe);
+}
+
+/* ==========================================================================
+   03. FAQ 折叠手风琴组件
+   ========================================================================== */
+
+.zs-cp-faqs-wrap {
+  padding-top: clamp(40px, 5vw, 68px);
+  padding-bottom: clamp(20px, 3vw, 36px);
+}
+
+.zs-cp-faqs {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.zs-cp-faqs__title {
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--zs-black);
+}
+
+.zs-cp-faqs__list {
+  border-top: 1px solid var(--zs-border);
+}
+
+.zs-cp-faq-item {
+  border-bottom: 1px solid var(--zs-border);
+}
+
+.zs-cp-faq-item__q {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--zs-black);
+  transition: color 180ms ease;
+}
+
+.zs-cp-faq-item__q::-webkit-details-marker {
+  display: none;
+}
+
+.zs-cp-faq-item__q:hover,
+.zs-cp-faq-item[open] .zs-cp-faq-item__q {
+  color: var(--zs-sand);
+}
+
+.zs-cp-faq-item__icon {
+  position: relative;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.zs-cp-faq-item__icon::before,
+.zs-cp-faq-item__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: translateY(-50%);
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.zs-cp-faq-item__icon::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.zs-cp-faq-item[open] .zs-cp-faq-item__icon::after {
+  transform: translateY(-50%) rotate(0deg);
+  opacity: 0;
+}
+
+.zs-cp-faq-item__a {
+  padding: 0 28px 20px 0;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(51, 51, 51, 0.86);
+}
+
+.zs-cp-faq-item__a p {
+  margin: 0;
+}
+
+.zs-cp-faq-item__a p + p {
+  margin-top: 10px;
+}
+
+.zs-cp-faq-item__a a {
+  color: var(--zs-sand);
+  text-decoration: underline;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   04. You May Also Like 推荐商品区块（PC 4 列 + 移动端横滑）
+   ========================================================================== */
+
+.zs-cp-related {
+  padding-top: clamp(32px, 4.5vw, 56px);
+  padding-bottom: clamp(48px, 6vw, 80px);
+}
+
+.zs-cp-related__title {
+  margin: 0 0 24px;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--zs-black);
+}
+
+.zs-cp-related__title--center {
+  text-align: center;
+}
+
+.zs-cp-related__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.zs-cp-related__card {
+  min-width: 0;
+}
+
+@media screen and (max-width: 1023px) {
+  .zs-cp-related__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .zs-cp-related__grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .zs-cp-related__card {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+}
+
+/* 推荐商品卡片作用域内品牌视觉映射 */
+.zs-cp-related .product-item__image {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.zs-cp-related .product-item__title .text-animation--underline-thin {
+  font-weight: 400;
+  color: var(--zs-black);
+}
+
+.zs-cp-related .product-item__badge {
+  background-color: var(--zs-sand);
+  color: var(--zs-linen);
+  font-weight: 400;
+}
+
+.zs-cp-related .product-price--original {
+  color: var(--zs-black);
+  font-weight: 500;
+}
+
+.zs-cp-related .product-item:has(.product-price--compare span) .product-price--original {
+  color: var(--zs-sand);
+}
+
+.zs-cp-related .product-price--compare {
+  color: var(--zs-taupe);
+  font-weight: 300;
+}
+
+.zs-cp-related .button--solid {
+  background-color: var(--zs-sand);
+  border: 1px solid var(--zs-sand);
+  color: var(--zs-linen);
+  font-weight: 400;
+  border-radius: 999px;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.zs-cp-related .button--solid:hover {
+  background-color: transparent;
+  color: var(--zs-sand);
+  border-color: var(--zs-sand);
+}

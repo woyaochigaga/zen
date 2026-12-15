@@ -1,0 +1,208 @@
+{% comment %}
+  ZenStorage 集合页推荐商品区块（You May Also Like，Sale / Bundle 共用）
+  PC 端 4 列展示，移动端支持横向滑动；复用 product-item 卡片，不传 product_collection 以保证标准 /products/xxx URL
+{% endcomment %}
+
+{{ 'zs-collection-pages.css' | asset_url | stylesheet_tag }}
+
+{%- unless section.settings.hide_section -%}
+  {%- liquid
+    assign heading_tag = section.settings.seo_h_tag | default: 'h2'
+    assign limit = section.settings.products_limit | default: 4
+    assign has_manual_products = false
+    if section.settings.recommended_products != blank
+      assign has_manual_products = true
+    endif
+    assign has_fallback_collection = false
+    if section.settings.fallback_collection != blank and collections[section.settings.fallback_collection].products.size > 0
+      assign has_fallback_collection = true
+    endif
+  -%}
+
+  {%- if has_manual_products or has_fallback_collection or section.settings.show_placeholders -%}
+    <div class="container--large zs-cp-scope zs-cp-related">
+      {%- if section.settings.heading != blank -%}
+        <{{ heading_tag }} class="zs-cp-related__title {% if section.settings.heading_alignment == 'center' %}zs-cp-related__title--center{% endif %}">
+          {{ section.settings.heading | escape }}
+        </{{ heading_tag }}>
+      {%- endif -%}
+
+      <div class="zs-cp-related__grid">
+        {%- if has_manual_products -%}
+          {%- for prod in section.settings.recommended_products limit: limit -%}
+            <div class="zs-cp-related__card">
+              {%- render 'product-item',
+                product: prod,
+                section_blocks: section.blocks,
+                index: forloop.index,
+                layout: 'grid-4',
+                mobile_layout: 'grid-palm-2',
+                show_badges: settings.show_badges,
+                section_id: section.id
+              -%}
+            </div>
+          {%- endfor -%}
+        {%- elsif has_fallback_collection -%}
+          {%- for prod in collections[section.settings.fallback_collection].products limit: limit -%}
+            <div class="zs-cp-related__card">
+              {%- render 'product-item',
+                product: prod,
+                section_blocks: section.blocks,
+                index: forloop.index,
+                layout: 'grid-4',
+                mobile_layout: 'grid-palm-2',
+                show_badges: settings.show_badges,
+                section_id: section.id
+              -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..limit) -%}
+            <div class="zs-cp-related__card">
+              {%- render 'product-item',
+                blank_product: true,
+                section_blocks: section.blocks,
+                index: forloop.index,
+                layout: 'grid-4',
+                mobile_layout: 'grid-palm-2'
+              -%}
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "ZS You May Also Like",
+  "class": "zs-collection-related-products mount-quick-buy mount-css-slider",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_section",
+      "label": "Hide section",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You May Also Like"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "seo_h_tag",
+      "label": "Heading tag",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "product_list",
+      "id": "recommended_products",
+      "label": "Recommended products (order preserved)",
+      "limit": 8
+    },
+    {
+      "type": "collection",
+      "id": "fallback_collection",
+      "label": "Fallback collection (used when product list is empty)"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "label": "Maximum products to show",
+      "min": 4,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_placeholders",
+      "label": "Show placeholder cards when no products are selected",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "name": "t:sections.local-extra-words.sections.product-card.blocks.title",
+      "limit": 1
+    },
+    {
+      "type": "price",
+      "name": "t:sections.local-extra-words.sections.product-card.blocks.price",
+      "limit": 1
+    },
+    {
+      "type": "rating",
+      "name": "t:sections.local-extra-words.sections.product-card.blocks.rating",
+      "limit": 1
+    },
+    {
+      "type": "quick_buy",
+      "name": "t:sections.local-extra-words.sections.product-card.blocks.quick_buy",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_only_available",
+          "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.show_only_available.label",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "variant_default",
+          "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.variant_default.label",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_price",
+          "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.show_price.label",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "unavailable_variants",
+          "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.unavailable_variants.label",
+          "options": [
+            { "value": "disable", "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.unavailable_variants.option_2" },
+            { "value": "hide", "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.unavailable_variants.option_1" },
+            { "value": "show", "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.unavailable_variants.option_3" }
+          ],
+          "default": "hide"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZS You May Also Like",
+      "blocks": [
+        { "type": "title" },
+        { "type": "price" }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  }
+}
+{% endschema %}

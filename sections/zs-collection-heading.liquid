@@ -1,0 +1,72 @@
+{% comment %}
+  ZenStorage 集合列表区标题（置于 main-collection-product-grid 上方，不改动公共网格文件）
+{% endcomment %}
+
+{{ 'zs-collection-pages.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign heading_tag = section.settings.seo_h_tag | default: 'h2'
+-%}
+
+{%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+  <div class="container--large zs-cp-scope">
+    <div class="zs-cp-heading {% if section.settings.alignment == 'center' %}zs-cp-heading--center{% endif %}">
+      {%- if section.settings.heading != blank -%}
+        <{{ heading_tag }} class="zs-cp-heading__title">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="zs-cp-heading__sub">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ZS Collection Heading",
+  "class": "zs-collection-heading container--remove-margin-after",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop Storage Deals"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "seo_h_tag",
+      "label": "Heading tag",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "p", "label": "p" }
+      ],
+      "default": "h2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZS Collection Heading"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  }
+}
+{% endschema %}

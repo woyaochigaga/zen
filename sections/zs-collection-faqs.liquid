@@ -1,0 +1,177 @@
+{% comment %}
+  ZenStorage 集合页通用 FAQ 折叠组件（Sale / Bundle / Materials 共用）
+  支持默认展开第一题、独立隐藏开关、可选手风琴互斥展开及 FAQPage JSON-LD
+{% endcomment %}
+
+{{ 'zs-collection-pages.css' | asset_url | stylesheet_tag }}
+
+{%- unless section.settings.hide_section or section.blocks.size == 0 -%}
+  {%- liquid
+    assign heading_tag = section.settings.seo_h_tag | default: 'h2'
+    assign valid_count = 0
+    for block in section.blocks
+      if block.settings.question != blank and block.settings.answer != blank
+        assign valid_count = valid_count | plus: 1
+      endif
+    endfor
+  -%}
+
+  {%- if valid_count > 0 -%}
+    <div class="container--large zs-cp-scope zs-cp-faqs-wrap">
+      <div class="zs-cp-faqs" id="zs-faqs-{{ section.id }}">
+        {%- if section.settings.heading != blank -%}
+          <{{ heading_tag }} class="zs-cp-faqs__title">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+        {%- endif -%}
+
+        <div class="zs-cp-faqs__list">
+          {%- assign rendered_index = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.question != blank and block.settings.answer != blank -%}
+              {%- assign rendered_index = rendered_index | plus: 1 -%}
+              <details
+                class="zs-cp-faq-item"
+                {% if rendered_index == 1 and section.settings.open_first %}open{% endif %}
+                {{ block.shopify_attributes }}
+              >
+                <summary class="zs-cp-faq-item__q">
+                  <span>{{ block.settings.question | escape }}</span>
+                  <span class="zs-cp-faq-item__icon" aria-hidden="true"></span>
+                </summary>
+                <div class="zs-cp-faq-item__a rte">
+                  {{ block.settings.answer }}
+                </div>
+              </details>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    {%- if section.settings.single_open -%}
+      <script>
+        /* 手风琴互斥展开：仅作用于当前 FAQ 区块内部 */
+        (() => {
+          const root = document.getElementById('zs-faqs-{{ section.id }}');
+          if (!root) return;
+          const items = root.querySelectorAll('details.zs-cp-faq-item');
+          items.forEach((item) => {
+            item.addEventListener('toggle', () => {
+              if (!item.open) return;
+              items.forEach((other) => {
+                if (other !== item && other.open) other.open = false;
+              });
+            });
+          });
+        })();
+      </script>
+    {%- endif -%}
+
+    {%- if section.settings.enable_schema -%}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {%- assign first_faq = true -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.question != blank and block.settings.answer != blank -%}
+                {%- unless first_faq -%},{%- endunless -%}
+                {%- assign first_faq = false -%}
+                {
+                  "@type": "Question",
+                  "name": {{ block.settings.question | strip_html | json }},
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": {{ block.settings.answer | strip_html | strip | json }}
+                  }
+                }
+              {%- endif -%}
+            {%- endfor -%}
+          ]
+        }
+      </script>
+    {%- endif -%}
+  {%- endif -%}
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "ZS Collection FAQs",
+  "class": "zs-collection-faqs",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_section",
+      "label": "Hide section",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "select",
+      "id": "seo_h_tag",
+      "label": "Heading tag",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open first question by default",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "single_open",
+      "label": "Allow only one open item at a time",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_schema",
+      "label": "Output FAQPage JSON-LD",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What is included in this collection?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Add your detailed answer here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZS Collection FAQs",
+      "blocks": [
+        { "type": "faq_item" },
+        { "type": "faq_item" }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  }
+}
+{% endschema %}
