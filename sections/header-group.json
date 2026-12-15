@@ -1,18 +1,103 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "header",
   "name": "t:sections.refactor_words.labels.header_group",
   "sections": {
+    "zs_header": {
+      "type": "zs-header",
+      "blocks": {
+        "nav_bundle": {
+          "type": "nav_item",
+          "settings": {
+            "label": "Bundle",
+            "url": "/collections/storage-sets",
+            "hide_item": false,
+            "badge_text": "",
+            "sub_links": ""
+          }
+        },
+        "nav_categories": {
+          "type": "nav_item",
+          "settings": {
+            "label": "Categories",
+            "url": "/collections/all",
+            "hide_item": false,
+            "badge_text": "",
+            "sub_links": ""
+          }
+        },
+        "nav_materials": {
+          "type": "nav_item",
+          "settings": {
+            "label": "Materials",
+            "url": "",
+            "hide_item": false,
+            "badge_text": "",
+            "sub_links": "Linen Storage | /collections/linen-storage\nWooden Storage | /collections/wooden-storage"
+          }
+        },
+        "nav_rooms": {
+          "type": "nav_item",
+          "settings": {
+            "label": "Rooms",
+            "url": "",
+            "hide_item": false,
+            "badge_text": "",
+            "sub_links": "Kitchen | /collections/kitchen\nBedroom | /collections/bedroom\nLaundry & Bathroom | /collections/laundry-bathroom\nLiving & Workspace | /collections/living-workspace\nBaby & Nursery | /collections/nursery-storage\nLinen Closet | /collections/linen-closet"
+          }
+        },
+        "nav_sale": {
+          "type": "nav_item",
+          "settings": {
+            "label": "Sale",
+            "url": "/collections/storage-clearance",
+            "hide_item": false,
+            "badge_text": "",
+            "sub_links": ""
+          }
+        },
+        "nav_blog": {
+          "type": "nav_item",
+          "settings": {
+            "label": "Blog",
+            "url": "/blogs/news",
+            "hide_item": false,
+            "badge_text": "",
+            "sub_links": ""
+          }
+        },
+        "nav_about": {
+          "type": "nav_item",
+          "settings": {
+            "label": "About Us",
+            "url": "/pages/about-us",
+            "hide_item": false,
+            "badge_text": "",
+            "sub_links": ""
+          }
+        }
+      },
+      "block_order": [
+        "nav_bundle",
+        "nav_categories",
+        "nav_materials",
+        "nav_rooms",
+        "nav_sale",
+        "nav_blog",
+        "nav_about"
+      ],
+      "settings": {
+        "logo": "shopify://shop_images/1__1.png",
+        "logo_height": 42,
+        "logo_mobile_height": 32,
+        "hide_search": false,
+        "hide_cart": false,
+        "bg_color": "#FFFFFF",
+        "text_color": "#333333"
+      }
+    },
     "header": {
       "type": "header",
+      "disabled": true,
       "blocks": {
         "menu": {
           "type": "menu",
@@ -54,6 +139,7 @@
     }
   },
   "order": [
+    "zs_header",
     "header"
   ]
 }
