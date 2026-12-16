@@ -18,54 +18,23 @@
         "accent_color": "#C78354"
       }
     },
-    "listing_heading": {
-      "type": "zs-collection-heading",
+    "product_grid": {
+      "type": "zs-collection-product-grid",
       "settings": {
         "heading": "Shop Storage Bundles & Sets",
-        "subheading": "",
-        "alignment": "left",
-        "seo_h_tag": "h2"
-      }
-    },
-    "product_grid": {
-      "type": "main-collection-product-grid",
-      "blocks": {
-        "title": {
-          "type": "title",
-          "settings": {}
-        },
-        "price": {
-          "type": "price",
-          "settings": {}
-        },
-        "rating": {
-          "type": "rating",
-          "settings": {}
-        },
-        "quick_buy": {
-          "type": "quick_buy",
-          "settings": {
-            "show_only_available": true,
-            "variant_default": true,
-            "show_price": true,
-            "unavailable_variants": "hide"
-          }
-        }
-      },
-      "block_order": [
-        "title",
-        "price",
-        "rating",
-        "quick_buy"
-      ],
-      "settings": {
+        "seo_h_tag": "h2",
         "products_number": 24,
+        "columns_desktop": "4",
+        "columns_mobile": "2",
         "enable_filtering": true,
         "enable_sorting": true,
-        "image_filter_layout": "onecolumn",
-        "filters_position": "sidebar",
-        "layout_desktop": "four-columns",
-        "layout_mobile": "grid-palm-2"
+        "show_secondary_image": true,
+        "show_discount_badge": true,
+        "badge_bg_color": "#C78354",
+        "badge_text_color": "#F5F1EA",
+        "show_rating": true,
+        "show_quick_add": true,
+        "show_swatches": false
       }
     },
     "faqs": {
@@ -167,7 +136,6 @@
   },
   "order": [
     "promo_banner",
-    "listing_heading",
     "product_grid",
     "faqs",
     "related_products"

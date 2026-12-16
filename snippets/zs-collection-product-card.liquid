@@ -1,0 +1,295 @@
+{% comment %}
+  ZenStorage 集合页专属商品卡片（供 zs-collection-product-grid 使用）
+  特性：
+  - 统一输出标准商品路径 product.url（/products/xxx）
+  - 品牌色折扣角标（Save XX% / Sold Out）
+  - 右下角悬停浮现 + 快速加购按钮（悬浮旋转动效 + 触屏常驻）
+  - 可选双图悬停切换、真实评分展示与颜色色块切换
+{% endcomment %}
+
+{%- liquid
+  assign active_variant = product.selected_or_first_available_variant
+  assign product_url = product.url
+  assign primary_image = product.featured_media.preview_image | default: product.featured_image
+  assign secondary_image = blank
+  if show_secondary_image and product.images.size > 1
+    for img in product.images
+      if img.id != primary_image.id
+        assign secondary_image = img
+        break
+      endif
+    endfor
+  endif
+
+  assign card_price = active_variant.price | default: product.price
+  assign card_compare = active_variant.compare_at_price | default: product.compare_at_price
+  assign has_discount = false
+  assign discount_percent = 0
+
+  if card_compare != blank and card_compare > card_price
+    assign has_discount = true
+    assign discount_percent = card_compare | minus: card_price | times: 100.0 | divided_by: card_compare | round
+  elsif product.compare_at_price_varies or product.price_varies
+    assign best_percent = 0
+    for variant in product.variants
+      if variant.compare_at_price > variant.price
+        assign v_percent = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round
+        if v_percent > best_percent
+          assign best_percent = v_percent
+          assign card_compare = variant.compare_at_price
+          assign card_price = variant.price
+        endif
+      endif
+    endfor
+    if best_percent > 0
+      assign has_discount = true
+      assign discount_percent = best_percent
+    endif
+  endif
+
+  assign card_sizes = '(max-width: 767px) 50vw, (max-width: 1199px) 33vw, 25vw'
+  assign primary_alt = primary_image.alt | default: product.title | escape
+  assign primary_loading = 'lazy'
+  assign primary_fetchpriority = 'auto'
+  if index <= 4
+    assign primary_loading = 'eager'
+    assign primary_fetchpriority = 'high'
+  endif
+
+  assign rating_value = 0.0
+  assign reviews_count = 0
+  if product.metafields.reviews.rating.value != blank
+    assign rating_value = product.metafields.reviews.rating.value.rating | plus: 0.0
+    assign reviews_count = product.metafields.reviews.rating_count | plus: 0
+  elsif product.metafields.loox.num_reviews != blank
+    assign rating_value = product.metafields.loox.avg_rating | plus: 0.0
+    assign reviews_count = product.metafields.loox.num_reviews | plus: 0
+  elsif product.metafields.air_reviews_product.review_count != blank
+    assign rating_value = product.metafields.air_reviews_product.review_avg | plus: 0.0
+    assign reviews_count = product.metafields.air_reviews_product.review_count | plus: 0
+  elsif product.metafields.rapid_reviews.counts.value.r.counts.core.total != blank
+    assign rating_value = product.metafields.rapid_reviews.counts.value.r.rating.avg | plus: 0.0
+    assign reviews_count = product.metafields.rapid_reviews.counts.value.r.counts.core.total | plus: 0
+  endif
+
+  assign rating_floor = rating_value | floor
+  assign rating_mod = rating_value | modulo: 1
+  assign rating_decimal = 0
+  if rating_mod >= 0.3 and rating_mod <= 0.7
+    assign rating_decimal = 0.5
+  elsif rating_mod > 0.7
+    assign rating_decimal = 1
+  endif
+  assign active_stars_percent = rating_floor | plus: rating_decimal | times: 20
+  if active_stars_percent > 100
+    assign active_stars_percent = 100
+  endif
+
+  assign badge_bg = badge_bg_color | default: '#C78354'
+  assign badge_txt = badge_text_color | default: '#F5F1EA'
+-%}
+
+<article class="zs-cg-card" data-zs-product-card data-product-id="{{ product.id }}">
+  <div class="zs-cg-card__media">
+    {%- if product.available == false -%}
+      <div class="zs-cg-card__badges">
+        <span class="zs-cg-badge zs-cg-badge--soldout">Sold Out</span>
+      </div>
+    {%- elsif show_discount_badge and has_discount and discount_percent > 0 -%}
+      <div class="zs-cg-card__badges">
+        <span
+          class="zs-cg-badge zs-cg-badge--sale"
+          data-zs-card-badge
+          style="--zs-badge-bg: {{ badge_bg }}; --zs-badge-txt: {{ badge_txt }};"
+        >
+          Save {{ discount_percent }}%
+        </span>
+      </div>
+    {%- endif -%}
+
+    <a class="zs-cg-card__media-link" href="{{ product_url }}" tabindex="-1" aria-hidden="true">
+      {%- if primary_image != blank -%}
+        {{
+          primary_image
+          | image_url: width: 900
+          | image_tag:
+            widths: '360, 540, 720, 900',
+            sizes: card_sizes,
+            loading: primary_loading,
+            fetchpriority: primary_fetchpriority,
+            alt: primary_alt,
+            class: 'zs-cg-card__img zs-cg-card__img--primary'
+        }}
+        {%- if secondary_image != blank -%}
+          {%- assign secondary_alt = secondary_image.alt | default: product.title | escape -%}
+          {{
+            secondary_image
+            | image_url: width: 900
+            | image_tag:
+              widths: '360, 540, 720, 900',
+              sizes: card_sizes,
+              loading: 'lazy',
+              alt: secondary_alt,
+              class: 'zs-cg-card__img zs-cg-card__img--secondary'
+          }}
+        {%- endif -%}
+      {%- else -%}
+        <div class="zs-cg-card__placeholder">
+          {{ 'product-1' | placeholder_svg_tag: 'zs-cg-card__placeholder-svg' }}
+        </div>
+      {%- endif -%}
+    </a>
+
+    {%- if show_quick_add and product.available and active_variant != blank -%}
+      {%- assign quick_add_label = 'Add ' | append: product.title | append: ' to cart' -%}
+      <button
+        type="button"
+        class="zs-cg-quick-add"
+        data-zs-quick-add
+        data-variant-id="{{ active_variant.id }}"
+        aria-label="{{ quick_add_label | escape }}"
+        title="Quick add to cart"
+      >
+        <svg class="zs-cg-quick-add__plus" aria-hidden="true" focusable="false" fill="none" width="13" height="13" viewBox="0 0 12 12">
+          <path d="M6 0v12M0 6h12" stroke="currentColor" stroke-width="1.5"></path>
+        </svg>
+        <span class="zs-cg-quick-add__spinner" aria-hidden="true"></span>
+      </button>
+    {%- endif -%}
+  </div>
+
+  <div class="zs-cg-card__info">
+    {%- if show_swatches and product.has_only_default_variant == false -%}
+      {%- liquid
+        assign color_labels = 'color,colour,couleur,cor,colore,culoare,farbe,색,色,カラー,färg,farve,szín,barva' | split: ','
+        assign color_option = blank
+        for opt in product.options_with_values
+          assign opt_down = opt.name | downcase
+          if color_labels contains opt_down
+            assign color_option = opt
+            break
+          endif
+        endfor
+      -%}
+      {%- if color_option != blank and color_option.values.size > 1 -%}
+        <div class="zs-cg-card__swatches" role="list" aria-label="Color options">
+          {%- assign option_key = 'option' | append: color_option.position -%}
+          {%- for val in color_option.values limit: 6 -%}
+            {%- liquid
+              assign matched_variant = blank
+              for v in product.variants
+                if v[option_key] == val and v.available
+                  assign matched_variant = v
+                  break
+                endif
+              endfor
+              if matched_variant == blank
+                for v in product.variants
+                  if v[option_key] == val
+                    assign matched_variant = v
+                    break
+                  endif
+                endfor
+              endif
+
+              assign swatch_bg = val | downcase | replace: ' ', ''
+              assign swatch_img = blank
+              if val.swatch.image
+                assign swatch_img = val.swatch.image | image_url: width: 48
+              elsif val.swatch.color
+                assign swatch_bg = val.swatch.color
+              else
+                assign val_down = val | downcase | strip
+                if val_down contains 'beige' or val_down contains 'oatmeal' or val_down contains 'linen'
+                  assign swatch_bg = '#DFD6C7'
+                elsif val_down contains 'cream' or val_down contains 'ivory'
+                  assign swatch_bg = '#F3EFE6'
+                elsif val_down contains 'taupe'
+                  assign swatch_bg = '#9A8E83'
+                elsif val_down contains 'sage' or val_down contains 'olive'
+                  assign swatch_bg = '#8E9B87'
+                elsif val_down contains 'navy'
+                  assign swatch_bg = '#27374D'
+                elsif val_down contains 'charcoal'
+                  assign swatch_bg = '#43464B'
+                elsif val_down contains 'grey' or val_down contains 'gray'
+                  assign swatch_bg = '#B5B2AC'
+                elsif val_down contains 'white'
+                  assign swatch_bg = '#FFFFFF'
+                elsif val_down contains 'black'
+                  assign swatch_bg = '#222222'
+                elsif val_down contains 'brown' or val_down contains 'walnut' or val_down contains 'wood'
+                  assign swatch_bg = '#7A5C48'
+                elsif val_down contains 'sand' or val_down contains 'tan' or val_down contains 'khaki'
+                  assign swatch_bg = '#C78354'
+                endif
+              endif
+
+              assign variant_media = matched_variant.featured_media.preview_image | default: primary_image
+              assign variant_img_url = ''
+              if variant_media != blank
+                assign variant_img_url = variant_media | image_url: width: 900
+              endif
+              assign v_price_fmt = matched_variant.price | money
+              assign v_compare_fmt = ''
+              if matched_variant.compare_at_price > matched_variant.price
+                assign v_compare_fmt = matched_variant.compare_at_price | money
+              endif
+              assign is_current_swatch = false
+              if val == color_option.selected_value
+                assign is_current_swatch = true
+              endif
+            -%}
+            {%- if matched_variant != blank -%}
+              <button
+                type="button"
+                class="zs-cg-card__swatch {% if is_current_swatch %}is-active{% endif %}"
+                data-zs-card-swatch
+                data-variant-id="{{ matched_variant.id }}"
+                data-variant-available="{{ matched_variant.available }}"
+                data-variant-price="{{ v_price_fmt | escape }}"
+                data-variant-compare="{{ v_compare_fmt | escape }}"
+                data-variant-image="{{ variant_img_url | escape }}"
+                aria-label="{{ val | escape }}"
+                title="{{ val | escape }}"
+                style="{% if swatch_img != blank %}background-image:url('{{ swatch_img }}');{% else %}background-color:{{ swatch_bg }};{% endif %}"
+              ></button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    <a class="zs-cg-card__title" href="{{ product_url }}" title="{{ product.title | escape }}">
+      {{ product.title | escape }}
+    </a>
+
+    <div class="zs-cg-card__price" data-zs-card-price>
+      {%- if has_discount and card_compare > card_price -%}
+        <span class="zs-cg-price__sale">{{ card_price | money }}</span>
+        <del class="zs-cg-price__compare">{{ card_compare | money }}</del>
+      {%- else -%}
+        <span class="zs-cg-price__regular">{{ card_price | money }}</span>
+      {%- endif -%}
+    </div>
+
+    {%- if show_rating and reviews_count > 0 -%}
+      {%- assign rating_aria = rating_value | append: ' out of 5 stars, ' | append: reviews_count | append: ' reviews' -%}
+      <div class="zs-cg-card__rating" aria-label="{{ rating_aria | escape }}">
+        <span class="zs-cg-stars" aria-hidden="true">
+          <span class="zs-cg-stars__track">
+            {%- for i in (1..5) -%}
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.58 5.23 5.77.84-4.17 4.07.98 5.75L10 14.68l-5.16 2.71.98-5.75L1.65 7.57l5.77-.84L10 1.5z"/></svg>
+            {%- endfor -%}
+          </span>
+          <span class="zs-cg-stars__fill" style="width: {{ active_stars_percent }}%;">
+            {%- for i in (1..5) -%}
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.58 5.23 5.77.84-4.17 4.07.98 5.75L10 14.68l-5.16 2.71.98-5.75L1.65 7.57l5.77-.84L10 1.5z"/></svg>
+            {%- endfor -%}
+          </span>
+        </span>
+        <span class="zs-cg-rating__count">({{ reviews_count }})</span>
+      </div>
+    {%- endif -%}
+  </div>
+</article>

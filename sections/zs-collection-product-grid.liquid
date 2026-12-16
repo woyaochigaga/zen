@@ -1,0 +1,877 @@
+{% comment %}
+  ZenStorage 集合页专属商品网格区块（Sale / Bundle 使用）
+  特性：
+  - 独立 .zs-cg- 作用域样式与交互，不依赖或修改公共 main-collection-product-grid
+  - 桌面端左侧圆角手风琴筛选卡片 + 右侧商品数/Sort by + 4列商品网格
+  - 移动端/平板端侧滑筛选抽屉
+  - 支持悬停淡入右下角 + 快速加购，直接加入购物车并呼出原购物车抽屉
+{% endcomment %}
+
+{{ 'zs-collection-grid.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign heading_tag = section.settings.seo_h_tag | default: 'h2'
+  assign has_filters = false
+  if section.settings.enable_filtering and collection.filters.size > 0
+    assign has_filters = true
+  endif
+
+  assign active_filter_count = 0
+  for filter in collection.filters
+    assign active_filter_count = active_filter_count | plus: filter.active_values.size
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign active_filter_count = active_filter_count | plus: 1
+      endif
+    endif
+  endfor
+
+  assign color_labels = 'color,colour,couleur,cor,colore,culoare,farbe,색,色,カラー,färg,farve,szín,barva' | split: ','
+  assign current_sort = collection.sort_by | default: collection.default_sort_by
+  assign products_per_page = section.settings.products_number | default: 24
+  assign clear_url = collection.url
+  if current_sort != blank
+    assign clear_url = collection.url | append: '?sort_by=' | append: current_sort
+  endif
+-%}
+
+<section
+  id="zs-collection-grid-{{ section.id }}"
+  class="zs-cg-scope"
+  data-zs-collection-grid
+  data-section-id="{{ section.id }}"
+  data-collection-url="{{ collection.url }}"
+>
+  <div class="container--large zs-cg-container">
+    {%- if section.settings.heading != blank -%}
+      <{{ heading_tag }} class="zs-cg-heading">
+        {{ section.settings.heading | escape }}
+      </{{ heading_tag }}>
+    {%- endif -%}
+
+    {%- paginate collection.products by products_per_page -%}
+      <div class="zs-cg-layout {% if has_filters %}zs-cg-layout--with-sidebar{% endif %}">
+        {%- if has_filters -%}
+          <aside class="zs-cg-sidebar" aria-label="Product filters">
+            <form class="zs-cg-facets-form" data-zs-facets-form="desktop">
+              <input type="hidden" name="sort_by" value="{{ current_sort | escape }}" data-zs-hidden-sort>
+              <div class="zs-cg-filter-card" data-zs-filter-groups="desktop">
+                {%- for filter in collection.filters -%}
+                  {%- liquid
+                    assign filter_down = filter.label | downcase | strip
+                    assign is_color = false
+                    if filter.presentation == 'swatch' or color_labels contains filter_down
+                      assign is_color = true
+                    endif
+
+                    assign group_has_active = false
+                    if filter.active_values.size > 0
+                      assign group_has_active = true
+                    elsif filter.type == 'price_range'
+                      if filter.min_value.value != nil or filter.max_value.value != nil
+                        assign group_has_active = true
+                      endif
+                    endif
+
+                    assign is_open = false
+                    if forloop.first or is_color or group_has_active
+                      assign is_open = true
+                    endif
+                  -%}
+
+                  <details
+                    class="zs-cg-filter-group"
+                    data-filter-key="{{ filter.param_name | escape }}"
+                    {% if is_open %}open{% endif %}
+                  >
+                    <summary class="zs-cg-filter-group__summary">
+                      <span>{{ filter.label | escape }}</span>
+                      <svg class="zs-cg-filter-group__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </summary>
+
+                    <div class="zs-cg-filter-group__body">
+                      {%- case filter.type -%}
+                        {%- when 'boolean' or 'list' -%}
+                          {%- if is_color -%}
+                            <ul class="zs-cg-swatch-list" role="list">
+                              {%- for value in filter.values -%}
+                                {%- liquid
+                                  assign input_id = 'zs-desktop-' | append: filter.param_name | handleize | append: '-' | append: forloop.index
+                                  assign swatch_bg = value.value | downcase | replace: ' ', ''
+                                  assign swatch_img = blank
+                                  assign val_handle_png = value.value | handle | append: '.png'
+                                  assign theme_swatch_img = images[val_handle_png]
+
+                                  if value.swatch.image
+                                    assign swatch_img = value.swatch.image | image_url: width: 64
+                                  elsif value.swatch.color
+                                    assign swatch_bg = value.swatch.color
+                                  elsif theme_swatch_img != blank
+                                    assign swatch_img = theme_swatch_img | image_url: width: 64
+                                  else
+                                    assign val_down = value.value | downcase | strip
+                                    if val_down contains 'beige' or val_down contains 'oatmeal' or val_down contains 'linen'
+                                      assign swatch_bg = '#DFD6C7'
+                                    elsif val_down contains 'cream' or val_down contains 'ivory'
+                                      assign swatch_bg = '#F3EFE6'
+                                    elsif val_down contains 'taupe'
+                                      assign swatch_bg = '#9A8E83'
+                                    elsif val_down contains 'sage' or val_down contains 'olive'
+                                      assign swatch_bg = '#8E9B87'
+                                    elsif val_down contains 'navy'
+                                      assign swatch_bg = '#27374D'
+                                    elsif val_down contains 'charcoal'
+                                      assign swatch_bg = '#43464B'
+                                    elsif val_down contains 'grey' or val_down contains 'gray'
+                                      assign swatch_bg = '#B5B2AC'
+                                    elsif val_down contains 'white'
+                                      assign swatch_bg = '#FFFFFF'
+                                    elsif val_down contains 'black'
+                                      assign swatch_bg = '#222222'
+                                    elsif val_down contains 'brown' or val_down contains 'walnut' or val_down contains 'wood'
+                                      assign swatch_bg = '#7A5C48'
+                                    elsif val_down contains 'sand' or val_down contains 'tan' or val_down contains 'khaki'
+                                      assign swatch_bg = '#C78354'
+                                    elsif val_down contains 'blue'
+                                      assign swatch_bg = '#6A8CAF'
+                                    elsif val_down contains 'green'
+                                      assign swatch_bg = '#6E8B74'
+                                    elsif val_down contains 'pink' or val_down contains 'blush'
+                                      assign swatch_bg = '#DFB6B2'
+                                    endif
+                                  endif
+                                  assign is_disabled = false
+                                  if value.count == 0 and value.active == false
+                                    assign is_disabled = true
+                                  endif
+                                -%}
+                                <li class="zs-cg-swatch-item">
+                                  <input
+                                    type="checkbox"
+                                    class="zs-cg-swatch-input"
+                                    id="{{ input_id }}"
+                                    name="{{ value.param_name }}"
+                                    value="{{ value.value | escape }}"
+                                    {% if value.active %}checked{% endif %}
+                                    {% if is_disabled %}disabled{% endif %}
+                                  >
+                                  <label
+                                    for="{{ input_id }}"
+                                    class="zs-cg-swatch-btn {% if is_disabled %}is-disabled{% endif %}"
+                                    title="{{ value.label | escape }} ({{ value.count }})"
+                                    aria-label="{{ value.label | escape }} ({{ value.count }})"
+                                    style="{% if swatch_img != blank %}background-image:url('{{ swatch_img }}');{% else %}background-color:{{ swatch_bg }};{% endif %}"
+                                  ></label>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          {%- else -%}
+                            {%- assign list_limit = 7 -%}
+                            <ul class="zs-cg-filter-list" role="list" data-zs-filter-list>
+                              {%- for value in filter.values -%}
+                                {%- liquid
+                                  assign input_id = 'zs-desktop-' | append: filter.param_name | handleize | append: '-' | append: forloop.index
+                                  assign is_disabled = false
+                                  if value.count == 0 and value.active == false
+                                    assign is_disabled = true
+                                  endif
+                                  assign is_extra = false
+                                  if forloop.index > list_limit and value.active == false
+                                    assign is_extra = true
+                                  endif
+                                -%}
+                                <li class="zs-cg-filter-item {% if is_extra %}is-extra is-hidden{% endif %}">
+                                  <label
+                                    for="{{ input_id }}"
+                                    class="zs-cg-checkbox {% if is_disabled %}is-disabled{% endif %}"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      class="zs-cg-checkbox__input"
+                                      id="{{ input_id }}"
+                                      name="{{ value.param_name }}"
+                                      value="{{ value.value | escape }}"
+                                      {% if value.active %}checked{% endif %}
+                                      {% if is_disabled %}disabled{% endif %}
+                                    >
+                                    <span class="zs-cg-checkbox__box" aria-hidden="true">
+                                      <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                                        <path d="M1.5 4L3.8 6.3L8.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                      </svg>
+                                    </span>
+                                    <span class="zs-cg-checkbox__label">{{ value.label | escape }}</span>
+                                    <span class="zs-cg-checkbox__count">({{ value.count }})</span>
+                                  </label>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                            {%- if filter.values.size > list_limit -%}
+                              {%- assign extra_count = filter.values.size | minus: list_limit -%}
+                              <button
+                                type="button"
+                                class="zs-cg-show-more"
+                                data-zs-show-more
+                                data-more-label="Show more ({{ extra_count }})"
+                                data-less-label="Show less"
+                                aria-expanded="false"
+                              >
+                                Show more ({{ extra_count }})
+                              </button>
+                            {%- endif -%}
+                          {%- endif -%}
+
+                        {%- when 'price_range' -%}
+                          {%- liquid
+                            assign min_val = filter.min_value.value | default: 0 | divided_by: 100.0 | floor
+                            assign range_max = filter.range_max | divided_by: 100.0 | ceil
+                            if range_max < 1
+                              assign range_max = 100
+                            endif
+                            assign max_val = filter.max_value.value | default: filter.range_max | divided_by: 100.0 | ceil
+                            assign min_input_val = ''
+                            if filter.min_value.value != nil
+                              assign min_input_val = min_val
+                            endif
+                            assign max_input_val = ''
+                            if filter.max_value.value != nil
+                              assign max_input_val = max_val
+                            endif
+                          -%}
+                          <div class="zs-cg-price" data-zs-price-range data-max="{{ range_max }}">
+                            <div class="zs-cg-price__inputs">
+                              <div class="zs-cg-price__field">
+                                <span class="zs-cg-price__currency">{{ cart.currency.symbol }}</span>
+                                <input
+                                  type="number"
+                                  class="zs-cg-price__input"
+                                  name="{{ filter.min_value.param_name }}"
+                                  id="zs-desktop-price-min"
+                                  min="0"
+                                  max="{{ range_max }}"
+                                  placeholder="0"
+                                  value="{{ min_input_val }}"
+                                  inputmode="numeric"
+                                  aria-label="Minimum price"
+                                  data-zs-price-min
+                                >
+                              </div>
+                              <span class="zs-cg-price__sep">–</span>
+                              <div class="zs-cg-price__field">
+                                <span class="zs-cg-price__currency">{{ cart.currency.symbol }}</span>
+                                <input
+                                  type="number"
+                                  class="zs-cg-price__input"
+                                  name="{{ filter.max_value.param_name }}"
+                                  id="zs-desktop-price-max"
+                                  min="0"
+                                  max="{{ range_max }}"
+                                  placeholder="{{ range_max }}"
+                                  value="{{ max_input_val }}"
+                                  inputmode="numeric"
+                                  aria-label="Maximum price"
+                                  data-zs-price-max
+                                >
+                              </div>
+                            </div>
+                            <div class="zs-cg-price__slider" data-zs-price-slider>
+                              <div class="zs-cg-price__track"></div>
+                              <div class="zs-cg-price__fill" data-zs-price-fill></div>
+                              <input
+                                type="range"
+                                class="zs-cg-price__range zs-cg-price__range--min"
+                                min="0"
+                                max="{{ range_max }}"
+                                value="{{ min_val }}"
+                                aria-label="Minimum price slider"
+                                data-zs-range-min
+                              >
+                              <input
+                                type="range"
+                                class="zs-cg-price__range zs-cg-price__range--max"
+                                min="0"
+                                max="{{ range_max }}"
+                                value="{{ max_val }}"
+                                aria-label="Maximum price slider"
+                                data-zs-range-max
+                              >
+                            </div>
+                          </div>
+                      {%- endcase -%}
+                    </div>
+                  </details>
+                {%- endfor -%}
+              </div>
+            </form>
+          </aside>
+        {%- endif -%}
+
+        <div class="zs-cg-main" data-zs-grid-main>
+          <div class="zs-cg-toolbar">
+            <div class="zs-cg-toolbar__left">
+              {%- if has_filters -%}
+                <button
+                  type="button"
+                  class="zs-cg-mobile-filter-btn"
+                  data-zs-drawer-open
+                  aria-controls="zs-cg-drawer-{{ section.id }}"
+                  aria-expanded="false"
+                >
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2 4H14M4 8H12M6.5 12H9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <span>Filter</span>
+                  {%- if active_filter_count > 0 -%}
+                    <span class="zs-cg-mobile-filter-btn__badge">{{ active_filter_count }}</span>
+                  {%- endif -%}
+                </button>
+              {%- endif -%}
+
+              <span class="zs-cg-count" data-zs-product-count role="status">
+                {%- if collection.products_count == collection.all_products_count -%}
+                  {%- if collection.products_count == 1 -%}
+                    1 product
+                  {%- else -%}
+                    {{ collection.products_count }} products
+                  {%- endif -%}
+                {%- else -%}
+                  {{ collection.products_count }} of {{ collection.all_products_count }} products
+                {%- endif -%}
+              </span>
+            </div>
+
+            {%- if section.settings.enable_sorting -%}
+              <div class="zs-cg-toolbar__right">
+                <label class="zs-cg-sort-label" for="zs-sort-{{ section.id }}">Sort by:</label>
+                <div class="zs-cg-sort-wrap">
+                  <select
+                    id="zs-sort-{{ section.id }}"
+                    class="zs-cg-sort-select"
+                    name="sort_by"
+                    data-zs-sort-select
+                    aria-label="Sort products"
+                  >
+                    {%- for option in collection.sort_options -%}
+                      <option
+                        value="{{ option.value | escape }}"
+                        {% if option.value == current_sort %}selected="selected"{% endif %}
+                      >
+                        {{ option.name | escape }}
+                      </option>
+                    {%- endfor -%}
+                  </select>
+                  <svg class="zs-cg-sort-wrap__arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="zs-cg-active-facets" data-zs-active-facets>
+            {%- if active_filter_count > 0 -%}
+              {%- for filter in collection.filters -%}
+                {%- for value in filter.active_values -%}
+                  <a href="{{ value.url_to_remove }}" class="zs-cg-facet-pill" data-zs-facet-remove>
+                    <span>
+                      {%- if filter.type == 'boolean' -%}
+                        {{ filter.label | escape }}:
+                      {%- endif -%}
+                      {{ value.label | escape }}
+                    </span>
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                      <path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                  </a>
+                {%- endfor -%}
+                {%- if filter.type == 'price_range' -%}
+                  {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+                    <a href="{{ filter.url_to_remove }}" class="zs-cg-facet-pill" data-zs-facet-remove>
+                      <span>
+                        {%- if filter.min_value.value -%}{{ filter.min_value.value | money }}{%- else -%}{{ 0 | money }}{%- endif -%}
+                        –
+                        {%- if filter.max_value.value -%}{{ filter.max_value.value | money }}{%- else -%}{{ filter.range_max | money }}{%- endif -%}
+                      </span>
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                        <path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                      </svg>
+                    </a>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+              <a href="{{ clear_url }}" class="zs-cg-clear-all" data-zs-facet-remove>Clear all</a>
+            {%- endif -%}
+          </div>
+
+          <div
+            class="zs-cg-grid zs-cg-grid--cols-{{ section.settings.columns_desktop }} zs-cg-grid--m-cols-{{ section.settings.columns_mobile }}"
+            data-zs-product-grid-list
+          >
+            {%- for product in collection.products -%}
+              {%- render 'zs-collection-product-card',
+                product: product,
+                index: forloop.index,
+                show_secondary_image: section.settings.show_secondary_image,
+                show_rating: section.settings.show_rating,
+                show_discount_badge: section.settings.show_discount_badge,
+                show_quick_add: section.settings.show_quick_add,
+                show_swatches: section.settings.show_swatches,
+                badge_bg_color: section.settings.badge_bg_color,
+                badge_text_color: section.settings.badge_text_color
+              -%}
+            {%- else -%}
+              <div class="zs-cg-empty">
+                <p class="zs-cg-empty__title">No products match your selected filters.</p>
+                {%- if active_filter_count > 0 -%}
+                  <a href="{{ clear_url }}" class="zs-cg-empty__btn" data-zs-facet-remove>
+                    Clear all filters
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+
+          {%- if paginate.pages > 1 -%}
+            <nav class="zs-cg-pagination" aria-label="Pagination" data-zs-pagination>
+              <ul class="zs-cg-pagination__list" role="list">
+                {%- if paginate.previous -%}
+                  <li>
+                    <a
+                      href="{{ paginate.previous.url }}"
+                      class="zs-cg-pagination__item zs-cg-pagination__arrow"
+                      aria-label="Previous page"
+                      data-zs-page-link
+                    >
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                        <path d="M8.5 3.5L5 7L8.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </a>
+                  </li>
+                {%- endif -%}
+
+                {%- for part in paginate.parts -%}
+                  <li>
+                    {%- if part.is_link -%}
+                      <a href="{{ part.url }}" class="zs-cg-pagination__item" data-zs-page-link>{{ part.title }}</a>
+                    {%- elsif part.title == paginate.current_page -%}
+                      <span class="zs-cg-pagination__item is-current" aria-current="page">{{ part.title }}</span>
+                    {%- else -%}
+                      <span class="zs-cg-pagination__ellipsis">{{ part.title }}</span>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+
+                {%- if paginate.next -%}
+                  <li>
+                    <a
+                      href="{{ paginate.next.url }}"
+                      class="zs-cg-pagination__item zs-cg-pagination__arrow"
+                      aria-label="Next page"
+                      data-zs-page-link
+                    >
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                        <path d="M5.5 3.5L9 7L5.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </a>
+                  </li>
+                {%- endif -%}
+              </ul>
+            </nav>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if has_filters -%}
+        <div class="zs-cg-drawer-backdrop" data-zs-drawer-backdrop hidden></div>
+        <div
+          id="zs-cg-drawer-{{ section.id }}"
+          class="zs-cg-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Filter products"
+          aria-hidden="true"
+          data-zs-filter-drawer
+        >
+          <div class="zs-cg-drawer__header">
+            <span class="zs-cg-drawer__title">Filter</span>
+            <button type="button" class="zs-cg-drawer__close" data-zs-drawer-close aria-label="Close filters">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <form class="zs-cg-drawer__body zs-cg-facets-form" data-zs-facets-form="mobile">
+            <input type="hidden" name="sort_by" value="{{ current_sort | escape }}" data-zs-hidden-sort>
+            <div class="zs-cg-filter-groups-mobile" data-zs-filter-groups="mobile">
+              {%- for filter in collection.filters -%}
+                {%- liquid
+                  assign filter_down = filter.label | downcase | strip
+                  assign is_color = false
+                  if filter.presentation == 'swatch' or color_labels contains filter_down
+                    assign is_color = true
+                  endif
+
+                  assign group_has_active = false
+                  if filter.active_values.size > 0
+                    assign group_has_active = true
+                  elsif filter.type == 'price_range'
+                    if filter.min_value.value != nil or filter.max_value.value != nil
+                      assign group_has_active = true
+                    endif
+                  endif
+
+                  assign is_open = false
+                  if forloop.first or is_color or group_has_active
+                    assign is_open = true
+                  endif
+                -%}
+
+                <details
+                  class="zs-cg-filter-group"
+                  data-filter-key="{{ filter.param_name | escape }}"
+                  {% if is_open %}open{% endif %}
+                >
+                  <summary class="zs-cg-filter-group__summary">
+                    <span>{{ filter.label | escape }}</span>
+                    <svg class="zs-cg-filter-group__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </summary>
+
+                  <div class="zs-cg-filter-group__body">
+                    {%- case filter.type -%}
+                      {%- when 'boolean' or 'list' -%}
+                        {%- if is_color -%}
+                          <ul class="zs-cg-swatch-list" role="list">
+                            {%- for value in filter.values -%}
+                              {%- liquid
+                                assign input_id = 'zs-mobile-' | append: filter.param_name | handleize | append: '-' | append: forloop.index
+                                assign swatch_bg = value.value | downcase | replace: ' ', ''
+                                assign swatch_img = blank
+                                assign val_handle_png = value.value | handle | append: '.png'
+                                assign theme_swatch_img = images[val_handle_png]
+
+                                if value.swatch.image
+                                  assign swatch_img = value.swatch.image | image_url: width: 64
+                                elsif value.swatch.color
+                                  assign swatch_bg = value.swatch.color
+                                elsif theme_swatch_img != blank
+                                  assign swatch_img = theme_swatch_img | image_url: width: 64
+                                else
+                                  assign val_down = value.value | downcase | strip
+                                  if val_down contains 'beige' or val_down contains 'oatmeal' or val_down contains 'linen'
+                                    assign swatch_bg = '#DFD6C7'
+                                  elsif val_down contains 'cream' or val_down contains 'ivory'
+                                    assign swatch_bg = '#F3EFE6'
+                                  elsif val_down contains 'taupe'
+                                    assign swatch_bg = '#9A8E83'
+                                  elsif val_down contains 'sage' or val_down contains 'olive'
+                                    assign swatch_bg = '#8E9B87'
+                                  elsif val_down contains 'navy'
+                                    assign swatch_bg = '#27374D'
+                                  elsif val_down contains 'charcoal'
+                                    assign swatch_bg = '#43464B'
+                                  elsif val_down contains 'grey' or val_down contains 'gray'
+                                    assign swatch_bg = '#B5B2AC'
+                                  elsif val_down contains 'white'
+                                    assign swatch_bg = '#FFFFFF'
+                                  elsif val_down contains 'black'
+                                    assign swatch_bg = '#222222'
+                                  elsif val_down contains 'brown' or val_down contains 'walnut' or val_down contains 'wood'
+                                    assign swatch_bg = '#7A5C48'
+                                  elsif val_down contains 'sand' or val_down contains 'tan' or val_down contains 'khaki'
+                                    assign swatch_bg = '#C78354'
+                                  elsif val_down contains 'blue'
+                                    assign swatch_bg = '#6A8CAF'
+                                  elsif val_down contains 'green'
+                                    assign swatch_bg = '#6E8B74'
+                                  elsif val_down contains 'pink' or val_down contains 'blush'
+                                    assign swatch_bg = '#DFB6B2'
+                                  endif
+                                endif
+                                assign is_disabled = false
+                                if value.count == 0 and value.active == false
+                                  assign is_disabled = true
+                                endif
+                              -%}
+                              <li class="zs-cg-swatch-item">
+                                <input
+                                  type="checkbox"
+                                  class="zs-cg-swatch-input"
+                                  id="{{ input_id }}"
+                                  name="{{ value.param_name }}"
+                                  value="{{ value.value | escape }}"
+                                  {% if value.active %}checked{% endif %}
+                                  {% if is_disabled %}disabled{% endif %}
+                                >
+                                <label
+                                  for="{{ input_id }}"
+                                  class="zs-cg-swatch-btn {% if is_disabled %}is-disabled{% endif %}"
+                                  title="{{ value.label | escape }} ({{ value.count }})"
+                                  aria-label="{{ value.label | escape }} ({{ value.count }})"
+                                  style="{% if swatch_img != blank %}background-image:url('{{ swatch_img }}');{% else %}background-color:{{ swatch_bg }};{% endif %}"
+                                ></label>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        {%- else -%}
+                          <ul class="zs-cg-filter-list" role="list">
+                            {%- for value in filter.values -%}
+                              {%- liquid
+                                assign input_id = 'zs-mobile-' | append: filter.param_name | handleize | append: '-' | append: forloop.index
+                                assign is_disabled = false
+                                if value.count == 0 and value.active == false
+                                  assign is_disabled = true
+                                endif
+                              -%}
+                              <li class="zs-cg-filter-item">
+                                <label
+                                  for="{{ input_id }}"
+                                  class="zs-cg-checkbox {% if is_disabled %}is-disabled{% endif %}"
+                                >
+                                  <input
+                                    type="checkbox"
+                                    class="zs-cg-checkbox__input"
+                                    id="{{ input_id }}"
+                                    name="{{ value.param_name }}"
+                                    value="{{ value.value | escape }}"
+                                    {% if value.active %}checked{% endif %}
+                                    {% if is_disabled %}disabled{% endif %}
+                                  >
+                                  <span class="zs-cg-checkbox__box" aria-hidden="true">
+                                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                                      <path d="M1.5 4L3.8 6.3L8.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                  </span>
+                                  <span class="zs-cg-checkbox__label">{{ value.label | escape }}</span>
+                                  <span class="zs-cg-checkbox__count">({{ value.count }})</span>
+                                </label>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        {%- endif -%}
+
+                      {%- when 'price_range' -%}
+                        {%- liquid
+                          assign min_val = filter.min_value.value | default: 0 | divided_by: 100.0 | floor
+                          assign range_max = filter.range_max | divided_by: 100.0 | ceil
+                          if range_max < 1
+                            assign range_max = 100
+                          endif
+                          assign max_val = filter.max_value.value | default: filter.range_max | divided_by: 100.0 | ceil
+                          assign min_input_val = ''
+                          if filter.min_value.value != nil
+                            assign min_input_val = min_val
+                          endif
+                          assign max_input_val = ''
+                          if filter.max_value.value != nil
+                            assign max_input_val = max_val
+                          endif
+                        -%}
+                        <div class="zs-cg-price" data-zs-price-range data-max="{{ range_max }}">
+                          <div class="zs-cg-price__inputs">
+                            <div class="zs-cg-price__field">
+                              <span class="zs-cg-price__currency">{{ cart.currency.symbol }}</span>
+                              <input
+                                type="number"
+                                class="zs-cg-price__input"
+                                name="{{ filter.min_value.param_name }}"
+                                id="zs-mobile-price-min"
+                                min="0"
+                                max="{{ range_max }}"
+                                placeholder="0"
+                                value="{{ min_input_val }}"
+                                inputmode="numeric"
+                                aria-label="Minimum price"
+                                data-zs-price-min
+                              >
+                            </div>
+                            <span class="zs-cg-price__sep">–</span>
+                            <div class="zs-cg-price__field">
+                              <span class="zs-cg-price__currency">{{ cart.currency.symbol }}</span>
+                              <input
+                                type="number"
+                                class="zs-cg-price__input"
+                                name="{{ filter.max_value.param_name }}"
+                                id="zs-mobile-price-max"
+                                min="0"
+                                max="{{ range_max }}"
+                                placeholder="{{ range_max }}"
+                                value="{{ max_input_val }}"
+                                inputmode="numeric"
+                                aria-label="Maximum price"
+                                data-zs-price-max
+                              >
+                            </div>
+                          </div>
+                          <div class="zs-cg-price__slider" data-zs-price-slider>
+                            <div class="zs-cg-price__track"></div>
+                            <div class="zs-cg-price__fill" data-zs-price-fill></div>
+                            <input
+                              type="range"
+                              class="zs-cg-price__range zs-cg-price__range--min"
+                              min="0"
+                              max="{{ range_max }}"
+                              value="{{ min_val }}"
+                              aria-label="Minimum price slider"
+                              data-zs-range-min
+                            >
+                            <input
+                              type="range"
+                              class="zs-cg-price__range zs-cg-price__range--max"
+                              min="0"
+                              max="{{ range_max }}"
+                              value="{{ max_val }}"
+                              aria-label="Maximum price slider"
+                              data-zs-range-max
+                            >
+                          </div>
+                        </div>
+                    {%- endcase -%}
+                  </div>
+                </details>
+              {%- endfor -%}
+            </div>
+          </form>
+
+          <div class="zs-cg-drawer__footer">
+            <a href="{{ clear_url }}" class="zs-cg-drawer__clear" data-zs-facet-remove>Clear all</a>
+            <button type="button" class="zs-cg-drawer__apply" data-zs-drawer-close data-zs-drawer-apply>
+              View {{ collection.products_count }} products
+            </button>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+<script src="{{ 'zs-collection-grid.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "ZS Collection Grid",
+  "class": "zs-collection-product-grid container--remove-margin-before container--remove-margin-after",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Shop Storage Deals"
+    },
+    {
+      "type": "select",
+      "id": "seo_h_tag",
+      "label": "Heading tag",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "p", "label": "p" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "range",
+      "id": "products_number",
+      "label": "Products per page",
+      "min": 12,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile columns",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Filtering & Sorting"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Product Card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "label": "Show second image on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_discount_badge",
+      "label": "Show Save % discount badge",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "badge_bg_color",
+      "label": "Discount badge background",
+      "default": "#C78354"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Discount badge text color",
+      "default": "#F5F1EA"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show product rating",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show quick add (+) button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_swatches",
+      "label": "Show color swatches on card",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZS Collection Grid"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  }
+}
+{% endschema %}
