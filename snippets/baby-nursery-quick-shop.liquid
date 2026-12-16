@@ -1,0 +1,95 @@
+{%- liquid
+  assign product_variant = product.selected_or_first_available_variant
+  assign quick_shop_id = 'baby-quick-shop-' | append: product.id | append: '-' | append: id
+-%}
+
+<button
+  type="button"
+  class="baby-quick-shop-trigger"
+  data-baby-quick-shop-trigger
+  data-baby-quick-shop-target="{{ quick_shop_id }}"
+  aria-controls="{{ quick_shop_id }}"
+  aria-expanded="false"
+  title="Quick shop {{ product.title | escape }}"
+>
+  <span class="visually-hidden">Quick shop {{ product.title | escape }}</span>
+  {%- render 'icon-pack', icon: 'paper-bag' -%}
+</button>
+
+<sidebar-drawer
+  id="{{ quick_shop_id }}"
+  class="sidebar sidebar--right baby-quick-shop"
+  tabindex="-1"
+  data-baby-quick-shop
+  data-baby-card-drawer
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="{{ quick_shop_id }}-title"
+  style="display:none"
+>
+  <div class="sidebar__header">
+    <span id="{{ quick_shop_id }}-title" class="sidebar__title">Quick Shop</span>
+    <button class="sidebar__close" data-js-close type="button">
+      <span class="visually-hidden">Close</span>
+      <span aria-hidden="true">{%- render 'theme-symbols', icon: 'close' -%}</span>
+    </button>
+  </div>
+
+  <div class="sidebar__body baby-quick-shop__body">
+    <a href="{{ product.url }}" class="baby-quick-shop__image">
+      {%- if product.featured_media -%}
+        <img
+          data-baby-quick-shop-image
+          data-default-src="{{ product.featured_media | image_url: width: 800 }}"
+          data-default-alt="{{ product.featured_media.alt | default: product.title | escape }}"
+          src="{{ product.featured_media | image_url: width: 800 }}"
+          alt="{{ product.featured_media.alt | default: product.title | escape }}"
+          width="800"
+          height="800"
+          loading="lazy"
+        >
+      {%- endif -%}
+    </a>
+
+    <div class="baby-quick-shop__content">
+      <a href="{{ product.url }}" class="baby-quick-shop__title">{{ product.title | escape }}</a>
+      <div class="baby-quick-shop__price" data-baby-quick-shop-price>
+        {%- render 'product-price', variant: product.selected_or_first_available_variant, target: product.selected_or_first_available_variant -%}
+      </div>
+
+      <div class="baby-quick-shop__availability" data-baby-quick-shop-availability role="status">
+        {%- if product_variant.available -%}In stock{%- else -%}Sold out{%- endif -%}
+      </div>
+
+      {%- render 'baby-nursery-rating', product: product -%}
+
+      <div class="baby-quick-shop__form">
+        {%- capture quick_buy_markup -%}
+          {%- render 'quick-buy', product: product, variants_style: settings.variants_style, show_color_swatches: true, change_variant_images: false, default_to_first_variant: true, add_to_cart_price: false, show_variant_quantities: 'no', unavailable_variants: 'disable', id: quick_shop_id -%}
+        {%- endcapture -%}
+        {%- comment -%} 单默认规格没有选择器，跳过主题对不存在选项的禁用逻辑；购买按钮仍按真实库存禁用。 {%- endcomment -%}
+        {%- if product.has_only_default_variant -%}
+          {{ quick_buy_markup | replace: 'data-hide-variants="disable"', 'data-hide-variants="false"' }}
+        {%- else -%}
+          {{ quick_buy_markup }}
+        {%- endif -%}
+        <div class="baby-quick-shop__quantity">
+          <label for="baby-quick-shop-quantity-{{ quick_shop_id }}">Quantity</label>
+          <button type="button" data-baby-quantity-change="decrease" aria-label="Decrease quantity">−</button>
+          <input id="baby-quick-shop-quantity-{{ quick_shop_id }}" form="product-form-{{ quick_shop_id }}" type="number" name="quantity" value="{{ product_variant.quantity_rule.min | default: 1 }}" min="{{ product_variant.quantity_rule.min | default: 1 }}" step="{{ product_variant.quantity_rule.increment | default: 1 }}" inputmode="numeric" required>
+          <button type="button" data-baby-quantity-change="increase" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <a href="{{ product.url }}" data-product-url="{{ product.url }}" class="button button--outline button--fullwidth baby-quick-shop__details">
+        View full product details
+      </a>
+    </div>
+  </div>
+
+  {%- for variant in product.variants -%}
+    {%- if variant.featured_media -%}
+      <span hidden data-baby-variant-image="{{ variant.id }}" data-src="{{ variant.featured_media | image_url: width: 800 }}" data-alt="{{ variant.featured_media.alt | default: product.title | escape }}"></span>
+    {%- endif -%}
+  {%- endfor -%}
+</sidebar-drawer>

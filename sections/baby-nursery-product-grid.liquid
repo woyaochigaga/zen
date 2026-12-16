@@ -1,0 +1,109 @@
+{{ 'section-main-collection-product-grid.css' | asset_url | stylesheet_tag }}
+{{ 'component-swatch.css' | asset_url | stylesheet_tag }}
+
+{%- paginate collection.products by section.settings.products_number -%}
+  <div class="baby-nursery-product-grid container--large">
+    <div class="baby-nursery-product-grid__layout">
+      <aside class="baby-nursery-product-grid__filters facets-sidebar element--is-sticky">
+        {%- comment -%} 保留原生筛选逻辑，只补充参考稿中的筛选标题和清除入口。 {%- endcomment -%}
+        <div class="baby-nursery-product-grid__filter-heading">
+          <span>Filter</span>
+          <a class="js-facet-remove" href="{{ collection.url }}?view=baby-nursery">Clear All</a>
+        </div>
+        {%- render 'baby-nursery-filters', results: collection, enable_filtering: section.settings.enable_filtering, location: 'desktop' -%}
+      </aside>
+
+      <div id="CollectionProductGrid" class="baby-nursery-product-grid__content">
+        <div class="baby-nursery-product-grid__toolbar">
+          {%- comment -%} 仅替换本页计数文案，保留共享组件的筛选标签和 AJAX 更新节点。 {%- endcomment -%}
+          {%- capture collection_header -%}{%- render 'facets-header', results: collection -%}{%- endcapture -%}
+          {%- capture original_count -%}
+            {%- if collection.products_count == collection.all_products_count -%}
+              {{ 'collections.product_count_simple' | t: count: collection.products_count }}
+            {%- else -%}
+              {{ 'collections.product_count' | t: product_count: collection.products_count, count: collection.all_products_count }}
+            {%- endif -%}
+          {%- endcapture -%}
+          {%- capture compact_count -%}{{ collection.products_count }} Products{%- endcapture -%}
+          {{ collection_header | replace: original_count, compact_count }}
+
+          <facet-filters-form class="baby-nursery-product-grid__sort" data-location="desktop">
+            <form id="FacetSortForm" class="facets__form">
+              <label for="BabyNurserySortBy">Sort by:</label>
+              <select name="sort_by" class="select__select collection-filters__sort" id="BabyNurserySortBy" aria-label="Sort by">
+                {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                {%- for option in collection.sort_options -%}
+                  <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+                {%- endfor -%}
+              </select>
+            </form>
+          </facet-filters-form>
+        </div>
+
+        <div id="main-collection-product-grid" data-id="{{ section.id }}" class="baby-nursery-product-grid__items">
+          {%- for product in collection.products -%}
+            {%- render 'baby-nursery-product-card', product: product, index: forloop.index, section_id: section.id -%}
+          {%- else -%}
+            <p class="no-content-message">{{ 'products.grid.no_products_text' | t }}</p>
+          {%- endfor -%}
+
+          {%- if paginate.pages > 1 -%}
+            <div class="baby-nursery-product-grid__pagination">
+              {%- render 'pagination', paginate: paginate -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endpaginate -%}
+
+<sidebar-drawer id="site-filters-sidebar" class="sidebar sidebar--right" tabindex="-1" role="dialog" aria-modal="true" style="display:none">
+  <div class="sidebar__header">
+    <span class="sidebar__title">{{ 'collections.filter_and_sort' | t }}</span>
+    <button class="sidebar__close" data-js-close type="button">
+      <span class="visually-hidden">{{ 'general.accessibility_labels.close_sidebar' | t }}</span>
+      <span aria-hidden="true">{%- render 'theme-symbols', icon: 'close' -%}</span>
+    </button>
+  </div>
+  <div class="sidebar__body">
+    <a class="js-facet-remove" href="{{ collection.url }}?view=baby-nursery">Clear All</a>
+    {%- render 'baby-nursery-filters', results: collection, enable_filtering: section.settings.enable_filtering, location: 'mobile' -%}
+  </div>
+</sidebar-drawer>
+
+<script src="{{ 'component-facets.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Baby & Nursery 商品列表",
+  "class": "container--vertical-space container--remove-margin-before no-inert",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_number",
+      "label": "Products per page",
+      "min": 12,
+      "max": 64,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "image_filter_layout",
+      "label": "Filter image layout",
+      "options": [
+        { "value": "onecolumn", "label": "One column" },
+        { "value": "twocolumns", "label": "Two columns" }
+      ],
+      "default": "onecolumn"
+    }
+  ]
+}
+{% endschema %}

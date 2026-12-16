@@ -1,0 +1,33 @@
+{% comment %} 独立场景模块，图片 Alt 来自专用配置，不依赖共享 rich-text 的标题字段。 {% endcomment %}
+<section class="baby-solutions container--large" aria-labelledby="BabySolutions-{{ section.id }}">
+  <div class="baby-solutions__layout">
+    <div class="baby-solutions__copy">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'title' -%}
+            <h2 id="BabySolutions-{{ section.id }}" {{ block.shopify_attributes }}>{{ block.settings.title | escape }}</h2>
+          {%- when 'text' -%}
+            <div class="rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.image -%}
+      {{ section.settings.image | image_url: width: 1400 | image_tag: class: 'baby-solutions__image', sizes: '(max-width: 767px) 100vw, 50vw', widths: '480, 800, 1400', loading: 'lazy', alt: section.settings.image_alt }}
+    {%- elsif request.design_mode -%}
+      <div class="baby-image-placeholder">请在此模块选择母婴房场景图</div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Baby & Nursery 场景介绍",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "场景图片" },
+    { "type": "text", "id": "image_alt", "label": "图片替代文本", "default": "Nursery storage solutions for baby clothes, toys and books" }
+  ],
+  "blocks": [
+    { "type": "title", "name": "标题", "limit": 1, "settings": [{ "type": "text", "id": "title", "label": "标题", "default": "Nursery Storage Solutions for Every Need" }] },
+    { "type": "text", "name": "正文", "limit": 1, "settings": [{ "type": "richtext", "id": "text", "label": "正文" }] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,74 @@
+{%- comment -%} results 是当前集合，location 区分桌面与抽屉；参数和计数全部取 Shopify 原生 filters。 {%- endcomment -%}
+<facet-filters-form class="baby-filters" data-location="{{ location }}">
+  <form id="FacetFiltersForm{% if location == 'mobile' %}Mobile{% endif %}" action="{{ results.url }}" method="get">
+    <input type="hidden" name="view" value="baby-nursery">
+    {%- if location == 'mobile' -%}
+      <label for="BabySortMobile">Sort by</label>
+      <select name="sort_by" id="BabySortMobile">
+        {%- assign sort_by = results.sort_by | default: results.default_sort_by -%}
+        {%- for option in results.sort_options -%}
+          <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+        {%- endfor -%}
+      </select>
+    {%- endif -%}
+    {%- if enable_filtering -%}
+      {%- comment -%} 按类型、颜色、其他属性、价格、库存排列；保留原始索引供原生筛选刷新使用。 {%- endcomment -%}
+      {%- for filter_group in (1..5) -%}
+      {%- for filter in results.filters -%}
+        {%- liquid
+          assign group = 3
+          assign filter_name = filter.label | downcase
+          if filter.param_name == 'filter.p.product_type'
+            assign group = 1
+          elsif filter_name == 'color' or filter_name == 'colour'
+            assign group = 2
+          elsif filter.type == 'price_range'
+            assign group = 4
+          elsif filter.param_name == 'filter.v.availability'
+            assign group = 5
+          endif
+          if group != filter_group
+            continue
+          endif
+        -%}
+        <details class="baby-filter js-filter" data-index="{{ forloop.index }}-{{ location }}"{% if filter.operator == 'AND' %} data-and-operator{% endif %} open>
+          <summary>{{ filter.label | escape }}<span aria-hidden="true">⌄</span></summary>
+          {%- case filter.type -%}
+            {%- when 'price_range' -%}
+              {%- comment -%} 预设价格段只转换原生 min/max 参数，不伪造价格段商品数量。 {%- endcomment -%}
+              <div class="baby-filter__price-presets">
+                {%- assign price_starts = '0,20,40,60' | split: ',' -%}
+                {%- for start in price_starts -%}
+                  {%- liquid
+                    assign lower = start | plus: 0
+                    assign upper = lower | plus: 20
+                    assign lower_cents = lower | times: 100
+                    assign upper_cents = upper | times: 100
+                    assign current_min = filter.min_value.value | default: 0
+                    assign selected_range = false
+                    if current_min == lower_cents and filter.max_value.value == upper_cents
+                      assign selected_range = true
+                    elsif forloop.last and current_min == lower_cents and filter.max_value.value == blank
+                      assign selected_range = true
+                    endif
+                  -%}
+                  <label class="baby-filter__preset"><input type="radio" name="baby-price-{{ location }}" data-baby-price-range data-min="{{ lower }}" data-max="{% unless forloop.last %}{{ upper }}{% endunless %}"{% if selected_range %} checked{% endif %}>
+                    <span>{% if forloop.first %}Under {{ upper_cents | money_without_trailing_zeros }}{% elsif forloop.last %}{{ lower_cents | money_without_trailing_zeros }}+{% else %}{{ lower_cents | money_without_trailing_zeros }} – {{ upper_cents | money_without_trailing_zeros }}{% endif %}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+              <details class="baby-filter__custom-price"><summary>Custom range</summary><div class="baby-filter__price-inputs">
+                <label>Min<input aria-label="Minimum price" type="number" min="0" step="0.01" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100.0 }}{% endif %}" data-baby-price-min></label>
+                <label>Max<input aria-label="Maximum price" type="number" min="0" step="0.01" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100.0 }}{% endif %}" data-baby-price-max></label>
+              </div></details>
+            {%- when 'list' or 'boolean' -%}
+              {%- assign color_labels = settings.color_swatches_labels | downcase | split: ',' -%}
+              {%- render 'filter-blocks', filter: filter, color_label: color_labels, location: location, image_filter_layout: 'onecolumn' -%}
+          {%- endcase -%}
+        </details>
+      {%- endfor -%}
+      {%- endfor -%}
+    {%- endif -%}
+    <noscript><button class="button" type="submit">Apply filters</button></noscript>
+  </form>
+</facet-filters-form>

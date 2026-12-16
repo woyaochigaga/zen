@@ -1,0 +1,46 @@
+{% comment %}仅在母婴模板加载品牌字体；独立字体名避免覆盖同事维护的全站字体。{% endcomment %}
+{% if template.name == 'collection' and template.suffix == 'baby-nursery' %}
+  {% style %}
+    @font-face {
+      font-family: 'Zen Baby Poppins';
+      src: url('{{ 'zen-baby-poppins-extralight.ttf' | asset_url }}') format('truetype');
+      font-weight: 275;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Zen Baby Poppins';
+      src: url('{{ 'zen-baby-poppins-light.ttf' | asset_url }}') format('truetype');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Zen Baby Poppins';
+      src: url('{{ 'zen-baby-poppins-regular.otf' | asset_url }}') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Zen Baby Poppins';
+      src: url('{{ 'zen-baby-poppins-medium.ttf' | asset_url }}') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+  {% endstyle %}
+  {{ 'baby-nursery.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'baby-nursery-quick-shop.js' | asset_url }}" defer></script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Baby & Nursery 品牌样式",
+  "class": "zen-baby-styles",
+  "settings": [],
+  "enabled_on": {
+    "templates": ["collection"]
+  }
+}
+{% endschema %}

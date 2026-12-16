@@ -1,0 +1,195 @@
+/*
+ * ------------------------------------------------------------
+ * Baby & Nursery 集合页独立模板
+ * URL: /collections/nursery-storage
+ * 依据: ZenStorage_Baby_Nursery_集合页优化方案.docx
+ *
+ * 注意: 本文件为 Shopify JSON 模板，主题编辑器保存后会写回，
+ * 配置完成后需 shopify theme pull 拉回本地再提交。
+ * 图片与集合 handle 暂留空 = 可替换占位区（内容依赖）。
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brand-styles": {
+      "type": "baby-nursery-styles",
+      "settings": {}
+    },
+    "banner": {
+      "type": "baby-nursery-banner",
+      "custom_css": [],
+      "settings": {
+        "heading": "Baby & Nursery Storage",
+        "description": "Find practical nursery storage for baby clothes, blankets, toys and everyday essentials.",
+        "image_alt": "Baby and nursery storage solutions",
+        "overlay_color": "#F5F1EA",
+        "text_color": "#333333"
+      }
+    },
+    "product-grid": {
+      "type": "baby-nursery-product-grid",
+      "settings": {
+        "products_number": 24,
+        "enable_filtering": true,
+        "image_filter_layout": "onecolumn"
+      }
+    },
+    "solutions": {
+      "type": "baby-nursery-solutions",
+      "blocks": {
+        "solutions_title": {
+          "type": "title",
+          "settings": {
+            "title": "Nursery Storage Solutions for Every Need"
+          }
+        },
+        "solutions_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Find practical nursery storage solutions for baby clothes, blankets, toys and books. Use a nursery closet organizer to sort clothing by size and season, a baby storage organizer to keep daily essentials within reach, and toy storage racks and bookshelves to create an organized play area.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "solutions_title",
+        "solutions_text"
+      ],
+      "settings": {
+        "image_alt": "Nursery storage solutions for baby clothes, toys and books"
+      }
+    },
+    "shop-by-room": {
+      "type": "baby-nursery-rooms",
+      "blocks": {
+        "room_kitchen": {
+          "type": "collection",
+          "settings": { "title": "Kitchen" }
+        },
+        "room_bedroom": {
+          "type": "collection",
+          "settings": { "title": "Bedroom" }
+        },
+        "room_laundry": {
+          "type": "collection",
+          "settings": { "title": "Laundry & Bathroom" }
+        },
+        "room_living": {
+          "type": "collection",
+          "settings": { "title": "Living & Workspace" }
+        },
+        "room_baby": {
+          "type": "collection",
+          "settings": { "title": "Baby & Nursery" }
+        },
+        "room_linen": {
+          "type": "collection",
+          "settings": { "title": "Linen Closet" }
+        }
+      },
+      "block_order": [
+        "room_kitchen",
+        "room_bedroom",
+        "room_laundry",
+        "room_living",
+        "room_baby",
+        "room_linen"
+      ],
+      "settings": {
+        "heading": "Shop by Room"
+      }
+    },
+    "faq": {
+      "type": "content-toggles",
+      "blocks": {
+        "faq_q1": {
+          "type": "text",
+          "settings": {
+            "title": "What types of storage are best for a nursery?",
+            "icon": "no-icon",
+            "body": "<p>A combination of storage boxes, toy storage racks and bookshelves can help create an organized nursery. Use storage boxes for baby clothes, blankets and everyday essentials, toy racks for playtime items, and bookshelves to keep books easy to find.</p>"
+          }
+        },
+        "faq_q2": {
+          "type": "text",
+          "settings": {
+            "title": "How can I maximize storage in a small nursery?",
+            "icon": "no-icon",
+            "body": "<p>Make the most of vertical space with compact storage racks and bookshelves. Use a nursery closet organizer to group similar items and keep frequently used essentials within easy reach for caregivers.</p>"
+          }
+        },
+        "faq_q3": {
+          "type": "text",
+          "settings": {
+            "title": "What is the best way to organize baby clothes and toys?",
+            "icon": "no-icon",
+            "body": "<p>Sort baby clothes by size, season or type using storage boxes and drawer organizers. A baby storage organizer can help separate everyday essentials, while toy racks keep playtime items neatly arranged.</p>"
+          }
+        },
+        "faq_q4": {
+          "type": "text",
+          "settings": {
+            "title": "What should I look for when choosing nursery storage for children?",
+            "icon": "no-icon",
+            "body": "<p>Look for sturdy construction, smooth edges, suitable materials and a design that fits your child's age and needs. Follow the manufacturer's assembly, placement and weight limit instructions, and secure storage furniture to the wall where recommended.</p>"
+          }
+        },
+        "faq_q5": {
+          "type": "text",
+          "settings": {
+            "title": "How do I clean and maintain nursery storage products?",
+            "icon": "no-icon",
+            "body": "<p>Cleaning methods vary depending on the material. Fabric storage boxes can generally be maintained with gentle spot cleaning, while wooden storage racks and bookshelves can be wiped with a soft cloth. Always follow the specific care instructions provided for each product.</p>"
+          }
+        },
+        "faq_q6": {
+          "type": "text",
+          "settings": {
+            "title": "Do nursery storage racks and bookshelves require assembly?",
+            "icon": "no-icon",
+            "body": "<p>Yes, our nursery storage racks and bookshelves require assembly, which typically takes around 30 minutes. Please refer to the individual product page for specific assembly requirements, included components and installation instructions.</p>"
+          }
+        },
+        "faq_q7": {
+          "type": "text",
+          "settings": {
+            "title": "What is your return and exchange policy?",
+            "icon": "no-icon",
+            "body": "<p>We accept returns for eligible items within 30 days of purchase, provided they are unused and in their original packaging. Customers cover return shipping for personal reasons. For damaged, defective or incorrect items, please contact us within 7 days of delivery. Approved refunds are processed within 10 business days of inspection.</p><p>For exchange options and full details, please refer to our <a href=\"/pages/return-policy\">Return Policy</a> and <a href=\"/pages/refund-policy\">Refund Policy</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_q1",
+        "faq_q2",
+        "faq_q3",
+        "faq_q4",
+        "faq_q5",
+        "faq_q6",
+        "faq_q7"
+      ],
+      "settings": {
+        "heading": "Baby & Nursery Storage FAQs",
+        "subheading": "",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "cta_label": "",
+        "cta_url": "",
+        "form_enable": false,
+        "form_title": "Contact form",
+        "style": "outline",
+        "open_first": false,
+        "gutter_decrease": false,
+        "remove_bottom_margin": false,
+        "seo_h_tag": "h2"
+      }
+    }
+  },
+  "order": [
+    "brand-styles",
+    "banner",
+    "product-grid",
+    "solutions",
+    "shop-by-room",
+    "faq"
+  ]
+}

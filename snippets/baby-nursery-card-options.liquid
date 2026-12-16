@@ -1,0 +1,32 @@
+{%- comment -%} 按真实选项顺序匹配变体；短名称只用于展示，不改变提交值。 {%- endcomment -%}
+{%- unless product.has_only_default_variant -%}
+  <div class="baby-product-card__options" data-baby-card-options>
+    {%- for option in product.options_with_values -%}
+      {%- assign option_name = option.name | downcase -%}
+      {%- assign is_color = false -%}
+      {%- if option_name contains 'color' or option_name contains 'colour' -%}{%- assign is_color = true -%}{%- endif -%}
+      <div class="baby-product-card__option {% if is_color %}baby-product-card__colors{% else %}baby-product-card__specs{% endif %}" role="group" aria-label="{{ option.name | escape }}">
+        {%- for value in option.values -%}
+          {%- unless is_color or forloop.first -%}<span class="baby-product-card__separator" aria-hidden="true">/</span>{%- endunless -%}
+          {%- liquid
+            assign swatch_image = value.swatch.image
+            assign swatch_color = value.swatch.color | default: value | downcase | remove: ' '
+            if is_color and swatch_image == blank
+              assign swatch_filename = value | handle | append: '.png'
+              assign swatch_image = images[swatch_filename]
+            endif
+          -%}
+          <button type="button" data-baby-card-option data-option-index="{{ option.position | minus: 1 }}" data-option-value="{{ value | escape }}" aria-pressed="false" aria-label="{{ option.name | escape }}: {{ value | escape }}" title="{{ value | escape }}" class="{% if is_color %}baby-product-card__swatch{% else %}baby-product-card__size{% endif %}"{% if is_color %} style="background-color: {{ swatch_color | escape }}"{% endif %}>
+            {%- if is_color -%}
+              {%- if swatch_image -%}{{ swatch_image | image_url: width: 60 | image_tag: width: 24, height: 24, loading: 'lazy', alt: '' }}{%- endif -%}
+              <span class="visually-hidden">{{ value | escape }}</span>
+            {%- else -%}
+              {{ value | split: '(' | first | strip | escape }}
+            {%- endif -%}
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+    <span class="visually-hidden" data-baby-card-status role="status"></span>
+  </div>
+{%- endunless -%}

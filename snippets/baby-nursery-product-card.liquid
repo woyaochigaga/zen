@@ -1,0 +1,33 @@
+{%- comment -%} 卡片展示最低价及该变体的真实促销价；抽屉独立维护已选规格价格。 {%- endcomment -%}
+{%- assign product_variant = product.variants | sort: 'price' | first -%}
+{%- assign card_quick_shop_id = section_id | append: '-' | append: product.id -%}
+
+<article class="baby-product-card product-item" data-js-product-item data-baby-product-url="{{ product.url }}">
+  <div class="baby-product-card__media" data-js-product-item-image>
+    <a href="{{ product.url }}" class="baby-product-card__image-link" aria-label="{{ product.title | escape }}">
+      {%- if product.featured_media -%}
+        {%- comment -%} 专用图片容器固定比例，避免公共懒加载组件的裁切和层级覆盖促销标记。 {%- endcomment -%}
+        {{ product.featured_media | image_url: width: 900 | image_tag: class: 'baby-product-card__image', widths: '240,360,480,640,900', sizes: '(max-width: 767px) 45vw, (max-width: 1023px) 25vw, 280px', loading: 'lazy', alt: product.title }}
+      {%- endif -%}
+    </a>
+
+    <span class="baby-product-card__badge"{% unless product_variant.compare_at_price > product_variant.price %} hidden{% endunless %}>On Sale</span>
+
+    {%- render 'baby-nursery-quick-shop', product: product, id: card_quick_shop_id -%}
+  </div>
+
+  <div class="baby-product-card__content">
+    <a href="{{ product.url }}" class="baby-product-card__title">{{ product.title | escape }}</a>
+
+    <div class="baby-product-card__price{% if product_variant.compare_at_price > product_variant.price %} baby-product-card__price--sale{% endif %}">
+      {%- if product.price_varies -%}<span class="baby-product-card__from">From </span>{%- endif -%}
+      {%- render 'product-price', id: card_quick_shop_id, product: product, target: product_variant, variant: product_variant, product_price_varies: false -%}
+    </div>
+
+    <div class="baby-product-card__rating">
+      {%- render 'baby-nursery-rating', product: product -%}
+    </div>
+
+    {%- render 'baby-nursery-card-options', product: product -%}
+  </div>
+</article>

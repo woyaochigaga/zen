@@ -1,0 +1,30 @@
+{%- assign banner_image = section.settings.image | default: collection.image -%}
+
+<section class="baby-nursery-banner" style="--baby-banner-overlay: {{ section.settings.overlay_color }}; --baby-banner-text: {{ section.settings.text_color }};">
+  <div class="baby-nursery-banner__content container--large">
+    <div class="baby-nursery-banner__copy">
+      <h1>{{ section.settings.heading | escape }}</h1>
+      <div class="baby-nursery-banner__description">{{ section.settings.description | escape }}</div>
+    </div>
+    {%- if banner_image -%}
+      <div class="baby-nursery-banner__image">
+        {{ banner_image | image_url: width: 1600 | image_tag: sizes: '(max-width: 767px) 100vw, 45vw', widths: '480, 800, 1200, 1600', loading: 'eager', alt: section.settings.image_alt }}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Baby & Nursery Banner",
+  "class": "baby-nursery-banner-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Baby & Nursery Storage" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Find practical nursery storage for baby clothes, blankets, toys and everyday essentials." },
+    { "type": "image_picker", "id": "image", "label": "Banner image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Baby and nursery storage solutions" },
+    { "type": "color", "id": "overlay_color", "label": "Overlay color", "default": "#F5F1EA" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#333333" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,26 @@
+{%- comment -%} 入参 product：仅展示已接入的真实评分；第三方小部件仍由原组件渲染。 {%- endcomment -%}
+{%- liquid
+  assign rating = product.metafields.reviews.rating.value.rating
+  assign rating_count = product.metafields.reviews.rating_count.value
+  assign rating_max = product.metafields.reviews.rating.value.scale_max | default: 5
+  case settings.reviews_app
+    when 'rapid'
+      assign rating = product.metafields.rapid_reviews.counts.value.r.rating.avg
+      assign rating_count = product.metafields.rapid_reviews.counts.value.r.counts.core.total
+    when 'loox'
+      assign rating = product.metafields.loox.avg_rating
+      assign rating_count = product.metafields.loox.num_reviews
+    when 'air'
+      assign rating = product.metafields.air_reviews_product.review_avg
+      assign rating_count = product.metafields.air_reviews_product.review_count
+  endcase
+  assign rating_count = rating_count | plus: 0
+-%}
+{%- if rating != blank and rating_count > 0 -%}
+  <div class="baby-rating" aria-label="{{ rating }} out of {{ rating_max }} stars, {{ rating_count }} reviews">
+    <span class="baby-rating__stars" aria-hidden="true"><span style="width: {{ rating | times: 100.0 | divided_by: rating_max | at_most: 100 }}%">★★★★★</span>★★★★★</span>
+    <span>{{ rating | round: 1 }} ({{ rating_count }})</span>
+  </div>
+{%- else -%}
+  {%- render 'product-rating', vendor: settings.reviews_app, product: product, hide_no_reviews_on_mobile: false -%}
+{%- endif -%}
