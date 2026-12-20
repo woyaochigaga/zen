@@ -27,6 +27,16 @@
   endfor
 
   assign color_labels = 'color,colour,couleur,cor,colore,culoare,farbe,색,色,カラー,färg,farve,szín,barva' | split: ','
+  assign excluded_filter_labels_str = ''
+  if section.settings.excluded_filter_labels != blank
+    assign raw_excluded = section.settings.excluded_filter_labels | split: ','
+    for lbl in raw_excluded
+      assign norm_lbl = lbl | downcase | strip
+      if norm_lbl != blank
+        assign excluded_filter_labels_str = excluded_filter_labels_str | append: '|' | append: norm_lbl | append: '|'
+      endif
+    endfor
+  endif
   assign current_sort = collection.sort_by | default: collection.default_sort_by
   assign products_per_page = section.settings.products_number | default: 24
   assign clear_url = collection.url
@@ -68,6 +78,10 @@
                 {%- for filter in collection.filters -%}
                   {%- liquid
                     assign filter_down = filter.label | downcase | strip
+                    assign filter_token = '|' | append: filter_down | append: '|'
+                    if excluded_filter_labels_str contains filter_token
+                      continue
+                    endif
                     assign is_color = false
                     if filter.presentation == 'swatch' or color_labels contains filter_down
                       assign is_color = true
@@ -539,6 +553,10 @@
               {%- for filter in collection.filters -%}
                 {%- liquid
                   assign filter_down = filter.label | downcase | strip
+                  assign filter_token = '|' | append: filter_down | append: '|'
+                  if excluded_filter_labels_str contains filter_token
+                    continue
+                  endif
                   assign is_color = false
                   if filter.presentation == 'swatch' or color_labels contains filter_down
                     assign is_color = true
@@ -874,6 +892,12 @@
       "type": "text",
       "id": "sidebar_title",
       "label": "Sidebar title (optional)"
+    },
+    {
+      "type": "text",
+      "id": "excluded_filter_labels",
+      "label": "Hide filter groups (comma-separated)",
+      "info": "Example: Material, Materials"
     },
     {
       "type": "checkbox",

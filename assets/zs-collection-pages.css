@@ -436,3 +436,311 @@
   color: var(--zs-sand);
   border-color: var(--zs-sand);
 }
+
+/* ==========================================================================
+   05. Materials SEO Content 图文并排区块（55% / 45%，支持左右切换）
+   ========================================================================== */
+
+.zs-cp-split-wrap {
+  padding-top: clamp(28px, 4vw, 48px);
+  padding-bottom: clamp(20px, 3vw, 36px);
+}
+
+.zs-cp-split {
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  background-color: var(--zs-split-bg, #FFFFFF);
+  border-radius: var(--zs-split-radius, 0px);
+}
+
+.zs-cp-split--image-right {
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+}
+
+.zs-cp-split--image-right .zs-cp-split__media {
+  order: 2;
+}
+
+.zs-cp-split--image-right .zs-cp-split__content {
+  order: 1;
+}
+
+.zs-cp-split__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--zs-split-img-radius, 14px);
+  overflow: hidden;
+  background-color: #EAE4DA;
+}
+
+.zs-cp-split__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .zs-cp-split__media:hover .zs-cp-split__img {
+    transform: scale(1.03);
+  }
+}
+
+.zs-cp-split__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: var(--zs-taupe);
+  text-align: center;
+}
+
+.zs-cp-split__placeholder svg {
+  width: 44px;
+  height: 44px;
+  opacity: 0.65;
+}
+
+.zs-cp-split__placeholder span {
+  font-size: 0.875rem;
+  font-weight: 300;
+}
+
+.zs-cp-split__content {
+  min-width: 0;
+}
+
+.zs-cp-split__eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.78125rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--zs-taupe);
+}
+
+.zs-cp-split__heading {
+  margin: 0 0 14px;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--zs-black);
+}
+
+.zs-cp-split__desc {
+  font-size: 0.96875rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(51, 51, 51, 0.88);
+}
+
+.zs-cp-split__desc p {
+  margin: 0;
+}
+
+.zs-cp-split__desc p + p {
+  margin-top: 12px;
+}
+
+.zs-cp-split__desc a {
+  color: var(--zs-sand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 400;
+}
+
+.zs-cp-split__desc a:hover {
+  color: var(--zs-taupe);
+}
+
+@media screen and (max-width: 767px) {
+  .zs-cp-split,
+  .zs-cp-split--image-right {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .zs-cp-split--image-right .zs-cp-split__media {
+    order: 1;
+  }
+
+  .zs-cp-split--image-right .zs-cp-split__content {
+    order: 2;
+  }
+
+  .zs-cp-split__heading {
+    font-size: 1.375rem;
+  }
+
+  .zs-cp-split__desc {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ==========================================================================
+   06. Explore More Storage Solutions 横向互推卡片（整卡可点击）
+   ========================================================================== */
+
+.zs-cp-explore-wrap {
+  padding-top: clamp(32px, 4.5vw, 56px);
+  padding-bottom: clamp(44px, 6vw, 76px);
+}
+
+.zs-cp-explore__heading {
+  margin: 0 0 24px;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--zs-black);
+}
+
+.zs-cp-explore__heading--center {
+  text-align: center;
+}
+
+.zs-cp-explore-card {
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 56px);
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--zs-border);
+  border-radius: var(--zs-explore-radius, 16px);
+  background-color: #FFFFFF;
+  color: var(--zs-black);
+  text-decoration: none;
+  transition: border-color 180ms ease;
+}
+
+.zs-cp-explore-card:hover {
+  border-color: var(--zs-sand);
+}
+
+.zs-cp-explore-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--zs-explore-img-radius, 14px);
+  overflow: hidden;
+  background-color: #EAE4DA;
+}
+
+.zs-cp-explore-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+.zs-cp-explore-card:hover .zs-cp-explore-card__img {
+  transform: scale(1.035);
+}
+
+.zs-cp-explore-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: var(--zs-taupe);
+  text-align: center;
+}
+
+.zs-cp-explore-card__placeholder svg {
+  width: 44px;
+  height: 44px;
+  opacity: 0.65;
+}
+
+.zs-cp-explore-card__placeholder span {
+  font-size: 0.875rem;
+  font-weight: 300;
+}
+
+.zs-cp-explore-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 12px clamp(12px, 2vw, 28px);
+}
+
+.zs-cp-explore-card__title {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--zs-black);
+  transition: color 180ms ease;
+}
+
+.zs-cp-explore-card:hover .zs-cp-explore-card__title {
+  color: var(--zs-sand);
+}
+
+.zs-cp-explore-card__desc {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--zs-taupe);
+}
+
+.zs-cp-explore-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--zs-explore-btn-radius, 10px);
+  border: 1px solid var(--zs-border);
+  background-color: transparent;
+  color: var(--zs-black);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.2;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.zs-cp-explore-card__arrow {
+  display: inline-block;
+  transition: transform 180ms ease;
+}
+
+.zs-cp-explore-card:hover .zs-cp-explore-card__cta {
+  background-color: var(--zs-sand);
+  border-color: var(--zs-sand);
+  color: var(--zs-linen);
+}
+
+.zs-cp-explore-card:hover .zs-cp-explore-card__arrow {
+  transform: translateX(3px);
+}
+
+@media screen and (max-width: 767px) {
+  .zs-cp-explore-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 14px;
+  }
+
+  .zs-cp-explore-card__body {
+    padding: 4px 8px 10px;
+    gap: 10px;
+  }
+}

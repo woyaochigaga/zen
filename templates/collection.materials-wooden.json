@@ -1,0 +1,142 @@
+{
+  "sections": {
+    "promo_banner": {
+      "type": "zs-collection-promo-banner",
+      "settings": {
+        "show_breadcrumb": true,
+        "breadcrumb_label": "Wooden Storage",
+        "eyebrow": "Shop by Material",
+        "heading": "Wooden Storage",
+        "seo_h_tag": "h1",
+        "show_discount": false,
+        "discount_text": "",
+        "description": "<p>Warm, durable wooden storage shelves, bookcases and nursery racks crafted for everyday family organization.</p>",
+        "show_promo_period": false,
+        "promo_period": "",
+        "image_alt": "Wooden toy storage racks, bookshelves and nursery organizers",
+        "banner_radius": 14,
+        "banner_bg_color": "#F5F1EA",
+        "accent_color": "#C78354"
+      }
+    },
+    "product_grid": {
+      "type": "zs-collection-product-grid",
+      "settings": {
+        "heading": "Shop Wooden Storage",
+        "seo_h_tag": "h2",
+        "products_number": 24,
+        "columns_desktop": "4",
+        "columns_mobile": "2",
+        "enable_filtering": true,
+        "expand_all_filters": true,
+        "sidebar_title": "Wooden Storage",
+        "excluded_filter_labels": "Material, Materials",
+        "enable_sorting": true,
+        "card_radius": 10,
+        "badge_radius": 4,
+        "input_radius": 8,
+        "button_radius": 50,
+        "show_secondary_image": true,
+        "show_discount_badge": true,
+        "badge_bg_color": "#C78354",
+        "badge_text_color": "#F5F1EA",
+        "show_rating": true,
+        "show_quick_add": true,
+        "show_swatches": true
+      }
+    },
+    "seo_content_1": {
+      "type": "zs-material-seo-split",
+      "settings": {
+        "hide_section": false,
+        "image_position": "left",
+        "placeholder_label": "Material Detail Image",
+        "eyebrow": "Material Benefits",
+        "heading": "Why Choose Wooden Storage",
+        "seo_h_tag": "h2",
+        "description": "<p>Natural wood brings lasting warmth, stability and timeless appeal to family spaces. Built with smooth edges and sturdy construction, our wooden organizers hold toys, books and daily essentials reliably while blending cleanly into modern home decor.</p>",
+        "section_bg": "#FFFFFF",
+        "card_radius": 0,
+        "image_radius": 14
+      }
+    },
+    "seo_content_2": {
+      "type": "zs-material-seo-split",
+      "settings": {
+        "hide_section": false,
+        "image_position": "right",
+        "placeholder_label": "Lifestyle Image",
+        "eyebrow": "Everyday Spaces",
+        "heading": "Built for Playrooms, Nurseries & Family Rooms",
+        "seo_h_tag": "h2",
+        "description": "<p>Encourage easy access and independent tidying with open wooden shelving, low-height bookshelves and coordinated toy racks. Measure your wall or floor space beforehand and follow assembly guidelines for safe, long-term use.</p>",
+        "section_bg": "#FFFFFF",
+        "card_radius": 0,
+        "image_radius": 14
+      }
+    },
+    "faqs": {
+      "type": "zs-collection-faqs",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I clean and maintain wooden storage furniture?",
+            "answer": "<p>Wipe surfaces gently with a soft, dry or slightly damp cloth and avoid harsh chemical cleaners or excessive moisture. Always check individual product pages for specific care guidelines.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do wooden storage racks require assembly?",
+            "answer": "<p>Most wooden shelves and racks arrive flat-packed with clear instructions and hardware included. Follow the recommended assembly steps and secure taller pieces to the wall where advised.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are wooden organizers suitable for nurseries and kids' rooms?",
+            "answer": "<p>Yes. Our nursery and playroom wooden storage pieces are designed with practical heights and smooth finishes for everyday child-friendly organization. Please review weight limits and safety details on each product page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3"
+      ],
+      "settings": {
+        "hide_section": false,
+        "heading": "Frequently Asked Questions",
+        "seo_h_tag": "h2",
+        "open_first": true,
+        "single_open": false,
+        "enable_schema": true
+      }
+    },
+    "explore_more": {
+      "type": "zs-material-explore-card",
+      "settings": {
+        "hide_section": false,
+        "heading": "Explore More Storage Solutions",
+        "seo_h_tag": "h2",
+        "heading_alignment": "center",
+        "custom_url": "/collections/linen-storage",
+        "card_title": "Linen Storage",
+        "card_description": "Browse breathable linen-blend and linen-type bins, baskets and bed sheet organizers for every room.",
+        "cta_label": "Explore Collection",
+        "card_radius": 16,
+        "image_radius": 14,
+        "button_radius": 10
+      }
+    }
+  },
+  "order": [
+    "promo_banner",
+    "product_grid",
+    "seo_content_1",
+    "seo_content_2",
+    "faqs",
+    "explore_more"
+  ]
+}

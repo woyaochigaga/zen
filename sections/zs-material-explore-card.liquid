@@ -1,0 +1,200 @@
+{% comment %}
+  ZenStorage Materials 集合页横向互推卡片区块（Explore More Storage Solutions）
+  特性：
+  - 整张横向卡片可点击跳转对应标准集合页 URL
+  - 桌面端左图（55%）右文（45%），移动端上图下文
+  - Linen Storage 页仅推荐 Wooden Storage；Wooden Storage 页仅推荐 Linen Storage
+  - 图片悬停微放大、CTA 悬停切换品牌色 #C78354，圆角均支持后台调整
+{% endcomment %}
+
+{{ 'zs-collection-pages.css' | asset_url | stylesheet_tag }}
+
+{%- unless section.settings.hide_section -%}
+  {%- liquid
+    assign heading_tag = section.settings.seo_h_tag | default: 'h2'
+    assign target_col = section.settings.target_collection
+    assign card_url = target_col.url | default: section.settings.custom_url | default: '#'
+    assign card_title = section.settings.card_title | default: target_col.title | default: 'Wooden Storage'
+    assign card_img = section.settings.image | default: target_col.image
+    assign card_img_alt = section.settings.image_alt | default: card_img.alt | default: card_title
+    assign cta_text = section.settings.cta_label | default: 'Explore Collection'
+  -%}
+
+  <section
+    class="container--large zs-cp-scope zs-cp-explore-wrap"
+    style="
+      --zs-explore-radius: {{ section.settings.card_radius | default: 16 }}px;
+      --zs-explore-img-radius: {{ section.settings.image_radius | default: 14 }}px;
+      --zs-explore-btn-radius: {{ section.settings.button_radius | default: 10 }}px;
+    "
+  >
+    {%- if section.settings.heading != blank -%}
+      <{{ heading_tag }} class="zs-cp-explore__heading {% if section.settings.heading_alignment == 'center' %}zs-cp-explore__heading--center{% endif %}">
+        {{ section.settings.heading | escape }}
+      </{{ heading_tag }}>
+    {%- endif -%}
+
+    <a href="{{ card_url }}" class="zs-cp-explore-card">
+      <div class="zs-cp-explore-card__media">
+        {%- if card_img != blank -%}
+          {{
+            card_img
+            | image_url: width: 1400
+            | image_tag:
+              widths: '480, 720, 960, 1200, 1400',
+              sizes: '(max-width: 767px) 100vw, 55vw',
+              loading: 'lazy',
+              alt: card_img_alt,
+              class: 'zs-cp-explore-card__img'
+          }}
+        {%- else -%}
+          <div class="zs-cp-explore-card__placeholder" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <circle cx="8.5" cy="9.5" r="1.5"></circle>
+              <path d="M21 15l-5-5L5 20"></path>
+            </svg>
+            <span>{{ card_title | escape }} Image</span>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="zs-cp-explore-card__body">
+        <h3 class="zs-cp-explore-card__title">{{ card_title | escape }}</h3>
+
+        {%- if section.settings.card_description != blank -%}
+          <p class="zs-cp-explore-card__desc">{{ section.settings.card_description | escape }}</p>
+        {%- endif -%}
+
+        <span class="zs-cp-explore-card__cta">
+          <span>{{ cta_text | escape }}</span>
+          <span class="zs-cp-explore-card__arrow" aria-hidden="true">&rarr;</span>
+        </span>
+      </div>
+    </a>
+  </section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "ZS Material Explore Card",
+  "class": "zs-material-explore-card",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_section",
+      "label": "Hide section",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Explore More Storage Solutions"
+    },
+    {
+      "type": "select",
+      "id": "seo_h_tag",
+      "label": "Heading tag",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Recommended Collection Card"
+    },
+    {
+      "type": "collection",
+      "id": "target_collection",
+      "label": "Target collection (recommended)"
+    },
+    {
+      "type": "url",
+      "id": "custom_url",
+      "label": "Fallback URL when collection is not set"
+    },
+    {
+      "type": "text",
+      "id": "card_title",
+      "label": "Collection title override"
+    },
+    {
+      "type": "text",
+      "id": "card_description",
+      "label": "Short description (optional)"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA text",
+      "default": "Explore Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Card image (defaults to collection image)"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text"
+    },
+    {
+      "type": "header",
+      "content": "Corner Radius"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "CTA button corner radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZS Material Explore Card"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  }
+}
+{% endschema %}
