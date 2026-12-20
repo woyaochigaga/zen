@@ -1,6 +1,6 @@
 {% comment %}
-  ZenStorage 优化版顶部导航栏（参考 StorageWorks 双行 + 公告条 + 全宽 Mega-Menu 设计）
-  结构：3 栏公告条 + 第一行（左内联搜索 / 居中 Logo / 右工具区）+ 第二行（全宽均分导航 + Mega-Menu）
+  ZenStorage 优化版顶部导航栏（左 Logo + 右胶囊搜索紧邻购物车 + 全宽导航 & Mega-Menu）
+  结构：3 栏公告条 + 第一行（左 Logo / 右胶囊搜索框含联想下拉 / 账户与购物车）+ 第二行（全宽导航 + Mega-Menu）
   保留原生主题搜索抽屉、账户链接与购物车抽屉钩子
 {% endcomment %}
 
@@ -77,7 +77,7 @@
 
   <div class="zs-hf-header-wrap" data-zs-header-wrap>
   <header class="zs-hf-header" data-zs-sticky-header>
-    {%- comment -%} 第一行：左搜索 + 居中 Logo + 右功能图标 {%- endcomment -%}
+    {%- comment -%} 第一行：左 Logo + 右胶囊搜索框（紧邻账户/购物车图标） {%- endcomment -%}
     <div class="zs-hf-header__top">
       <div class="container--large zs-hf-header__top-inner">
         <div class="zs-hf-header__left">
@@ -94,24 +94,35 @@
             </svg>
           </button>
 
-          {%- unless section.settings.hide_search -%}
-            <a
-              href="{{ routes.search_url }}"
-              class="zs-hf-action-btn zs-hf-mobile-only-btn"
-              title="{{ 'general.accessibility_labels.open_search' | t }}"
-              aria-label="{{ 'general.accessibility_labels.open_search' | t }}"
-              data-js-open-search-drawer
-              data-js-sidebar-handle
-              aria-controls="site-search-sidebar"
-              aria-expanded="false"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="M20 20L16.2 16.2"></path>
-              </svg>
-            </a>
+          <a class="zs-hf-logo" href="{{ routes.root_url }}" title="{{ shop.name | escape }}">
+            {%- if section.settings.logo != blank -%}
+              {%- assign logo_alt = section.settings.logo.alt | default: shop.name -%}
+              {{
+                section.settings.logo
+                | image_url: width: 360
+                | image_tag:
+                  widths: '140, 200, 280, 360',
+                  sizes: '180px',
+                  loading: 'eager',
+                  alt: logo_alt,
+                  class: 'zs-hf-logo__img'
+              }}
+            {%- else -%}
+              <span class="zs-hf-logo__text">{{ shop.name | escape }}</span>
+            {%- endif -%}
+          </a>
+        </div>
 
-            <form action="{{ routes.search_url }}" method="get" role="search" class="zs-hf-search-form">
+        {%- unless section.settings.hide_search -%}
+          {%- assign popular_terms = section.settings.popular_searches | default: 'Bed Sheet Organizers, Drawer Organizers, Bedding, Linen Blend, 6 Piece Set' -%}
+          <div
+            class="zs-hf-search-host"
+            data-zs-search-host
+            data-popular-searches="{{ popular_terms | escape }}"
+            data-search-url="{{ routes.search_url }}"
+            data-predictive-url="{{ routes.predictive_search_url }}"
+          >
+            <form action="{{ routes.search_url }}" method="get" role="search" class="zs-hf-search-form" data-zs-search-form>
               <input type="hidden" name="options[prefix]" value="last">
               <button
                 type="submit"
@@ -134,30 +145,45 @@
                 placeholder="{{ section.settings.search_placeholder | default: 'What can we help you find?' | escape }}"
                 class="zs-hf-search-form__input"
                 autocomplete="off"
+                enterkeyhint="search"
+                role="combobox"
+                aria-expanded="false"
+                aria-haspopup="dialog"
+                aria-autocomplete="list"
+                aria-controls="zs-search-panel-{{ section.id }}"
+                data-zs-search-input
               >
             </form>
-          {%- endunless -%}
-        </div>
-
-        <a class="zs-hf-logo" href="{{ routes.root_url }}" title="{{ shop.name | escape }}">
-          {%- if section.settings.logo != blank -%}
-            {%- assign logo_alt = section.settings.logo.alt | default: shop.name -%}
-            {{
-              section.settings.logo
-              | image_url: width: 360
-              | image_tag:
-                widths: '140, 200, 280, 360',
-                sizes: '180px',
-                loading: 'eager',
-                alt: logo_alt,
-                class: 'zs-hf-logo__img'
-            }}
-          {%- else -%}
-            <span class="zs-hf-logo__text">{{ shop.name | escape }}</span>
-          {%- endif -%}
-        </a>
+            <div
+              id="zs-search-panel-{{ section.id }}"
+              class="zs-hf-search-panel"
+              role="dialog"
+              aria-label="Search suggestions"
+              data-zs-search-panel
+              hidden
+            ></div>
+          </div>
+        {%- endunless -%}
 
         <div class="zs-hf-actions">
+          {%- unless section.settings.hide_search -%}
+            <a
+              href="{{ routes.search_url }}"
+              class="zs-hf-action-btn zs-hf-mobile-only-btn"
+              title="{{ 'general.accessibility_labels.open_search' | t }}"
+              aria-label="{{ 'general.accessibility_labels.open_search' | t }}"
+              data-js-open-search-drawer
+              data-js-sidebar-handle
+              aria-controls="site-search-sidebar"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20L16.2 16.2"></path>
+              </svg>
+            </a>
+          {%- endunless -%}
+
           {%- if shop.customer_accounts_enabled -%}
             <a
               href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
@@ -661,6 +687,13 @@
       "id": "search_placeholder",
       "label": "Search input placeholder",
       "default": "What can we help you find?"
+    },
+    {
+      "type": "text",
+      "id": "popular_searches",
+      "label": "Popular search terms",
+      "info": "Comma-separated terms shown when search box is focused",
+      "default": "Bed Sheet Organizers, Drawer Organizers, Bedding, Linen Blend, 6 Piece Set"
     },
     {
       "type": "checkbox",

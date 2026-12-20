@@ -1,10 +1,288 @@
 /* ==========================================================================
    ZenStorage 全局导航交互脚本
-   负责全宽 Mega-Menu（悬停 + 点击 + 页面遮罩）、智能滚动显隐、
+   负责全宽 Mega-Menu（悬停 + 点击 + 页面遮罩）、右侧胶囊搜索联想面板
+   （最近搜索 + 热门搜索 + Shopify Predictive Search）、智能滚动显隐、
    移动端抽屉菜单，以及桥接主题原生搜索/购物车侧边抽屉
    ========================================================================== */
 
 (() => {
+  const escapeHtml = (str) =>
+    String(str ?? '').replace(/[&<>"']/g, (ch) => {
+      switch (ch) {
+        case '&': return '&amp;';
+        case '<': return '&lt;';
+        case '>': return '&gt;';
+        case '"': return '&quot;';
+        case "'": return '&#39;';
+        default: return ch;
+      }
+    });
+
+  const stripCollectionFromProductUrl = (rawUrl) => {
+    if (!rawUrl) return '#';
+    try {
+      const u = new URL(rawUrl, window.location.origin);
+      const match = u.pathname.match(/\/products\/([^/]+)/);
+      if (match) return `/products/${match[1]}`;
+      return `${u.pathname}${u.search}`;
+    } catch (_) {
+      return rawUrl;
+    }
+  };
+
+  const initHeaderSearch = (root) => {
+    const host = root.querySelector('[data-zs-search-host]');
+    if (!host || host.dataset.zsSearchInit === 'true') return;
+    host.dataset.zsSearchInit = 'true';
+
+    const form = host.querySelector('[data-zs-search-form]');
+    const input = host.querySelector('[data-zs-search-input]');
+    const panel = host.querySelector('[data-zs-search-panel]');
+    if (!form || !input || !panel) return;
+
+    const searchUrl = host.dataset.searchUrl || '/search';
+    const predictiveUrl = host.dataset.predictiveUrl || window.KROWN?.settings?.routes?.predictive_search_url || '/search/suggest';
+    const popularTerms = (host.dataset.popularSearches || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const historyKey = 'zenstorage.header.recent_searches.v1';
+
+    let recentTerms = [];
+    try {
+      const stored = JSON.parse(localStorage.getItem(historyKey) || '[]');
+      if (Array.isArray(stored)) {
+        recentTerms = stored.filter((v) => typeof v === 'string' && v.trim() && v.length <= 100).slice(0, 4);
+      }
+    } catch (_) {
+      recentTerms = [];
+    }
+
+    const saveRecentTerms = (terms) => {
+      recentTerms = terms.slice(0, 4);
+      try {
+        if (recentTerms.length) localStorage.setItem(historyKey, JSON.stringify(recentTerms));
+        else localStorage.removeItem(historyKey);
+      } catch (_) {
+        // 隐私模式下忽略 localStorage 异常
+      }
+    };
+
+    const recordSearch = (value) => {
+      const cleaned = value.trim();
+      if (!cleaned) return;
+      saveRecentTerms([cleaned, ...recentTerms.filter((t) => t.toLowerCase() !== cleaned.toLowerCase())]);
+    };
+
+    const iconSearch = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20L16.2 16.2"></path></svg>';
+    const iconRecent = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>';
+
+    const navigateSearch = (query) => {
+      const cleaned = query.trim();
+      if (!cleaned) {
+        input.focus();
+        openPanel();
+        return;
+      }
+      recordSearch(cleaned);
+      const url = new URL(searchUrl, window.location.origin);
+      url.searchParams.set('options[prefix]', 'last');
+      url.searchParams.set('q', cleaned);
+      window.location.href = `${url.pathname}${url.search}`;
+    };
+
+    const hidePanel = () => {
+      panel.hidden = true;
+      host.classList.remove('is-open');
+      input.setAttribute('aria-expanded', 'false');
+    };
+
+    const renderDefaultPanel = () => {
+      let html = '';
+      if (recentTerms.length) {
+        html += '<div class="zs-hf-search-panel__section">';
+        html += '<div class="zs-hf-search-panel__head"><h3 class="zs-hf-search-panel__title">Recent searches</h3><button type="button" class="zs-hf-search-panel__clear" data-zs-clear-history>Clear all</button></div>';
+        html += '<div class="zs-hf-search-rows">';
+        recentTerms.forEach((term) => {
+          html += `<button type="button" class="zs-hf-search-row" data-zs-search-term="${escapeHtml(term)}">${iconRecent}<span>${escapeHtml(term)}</span></button>`;
+        });
+        html += '</div></div>';
+      }
+
+      if (popularTerms.length) {
+        html += '<div class="zs-hf-search-panel__section">';
+        html += '<h3 class="zs-hf-search-panel__title">Popular searches</h3>';
+        html += '<div class="zs-hf-search-tags">';
+        popularTerms.forEach((term) => {
+          html += `<button type="button" class="zs-hf-search-tag" data-zs-search-term="${escapeHtml(term)}">${escapeHtml(term)}</button>`;
+        });
+        html += '</div></div>';
+      }
+
+      panel.innerHTML = html;
+      if (!html) hidePanel();
+    };
+
+    const renderFallbackMatches = (query) => {
+      const needle = query.toLowerCase();
+      const matched = popularTerms.filter((t) => t.toLowerCase().includes(needle) && t.toLowerCase() !== needle).slice(0, 4);
+      let html = '<div class="zs-hf-search-panel__section"><h3 class="zs-hf-search-panel__title">Search suggestions</h3><div class="zs-hf-search-rows">';
+      matched.forEach((t) => {
+        html += `<button type="button" class="zs-hf-search-row" data-zs-search-term="${escapeHtml(t)}">${iconSearch}<span>${escapeHtml(t)}</span></button>`;
+      });
+      html += `<button type="button" class="zs-hf-search-row" data-zs-search-term="${escapeHtml(query)}">${iconSearch}<span>Search for &ldquo;${escapeHtml(query)}&rdquo;</span></button>`;
+      html += '</div></div>';
+      panel.innerHTML = html;
+    };
+
+    let fetchTimer = null;
+    let activeAbort = null;
+
+    const fetchPredictive = (query) => {
+      clearTimeout(fetchTimer);
+      if (activeAbort) activeAbort.abort();
+
+      fetchTimer = setTimeout(async () => {
+        const currentVal = input.value.trim();
+        if (!currentVal) {
+          renderDefaultPanel();
+          return;
+        }
+
+        activeAbort = new AbortController();
+        const endpoint = `${predictiveUrl}.json?q=${encodeURIComponent(currentVal)}&resources[type]=product,query&resources[limit]=5&resources[options][unavailable_products]=last`;
+
+        try {
+          const res = await fetch(endpoint, { signal: activeAbort.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const queries = data?.resources?.results?.queries || [];
+          const products = data?.resources?.results?.products || [];
+
+          if (input.value.trim() !== currentVal) return;
+
+          if (!queries.length && !products.length) {
+            renderFallbackMatches(currentVal);
+            return;
+          }
+
+          let html = '';
+          if (queries.length) {
+            html += '<div class="zs-hf-search-panel__section"><h3 class="zs-hf-search-panel__title">Suggestions</h3><div class="zs-hf-search-rows">';
+            queries.slice(0, 4).forEach((q) => {
+              const text = q.text || '';
+              if (text) {
+                html += `<button type="button" class="zs-hf-search-row" data-zs-search-term="${escapeHtml(text)}">${iconSearch}<span>${escapeHtml(text)}</span></button>`;
+              }
+            });
+            html += '</div></div>';
+          }
+
+          if (products.length) {
+            html += '<div class="zs-hf-search-panel__section"><h3 class="zs-hf-search-panel__title">Products</h3><div class="zs-hf-search-rows">';
+            products.slice(0, 5).forEach((prod) => {
+              const href = stripCollectionFromProductUrl(prod.url);
+              const imgUrl = prod.image || prod.featured_image?.url || '';
+              const priceText = prod.price ? `$${Number(prod.price).toFixed(2)}` : '';
+              html += `<a href="${escapeHtml(href)}" class="zs-hf-search-product">`;
+              html += '<span class="zs-hf-search-product__thumb">';
+              if (imgUrl) {
+                html += `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(prod.title)}" loading="lazy">`;
+              }
+              html += '</span><span class="zs-hf-search-product__meta">';
+              html += `<span class="zs-hf-search-product__title">${escapeHtml(prod.title)}</span>`;
+              if (priceText) html += `<span class="zs-hf-search-product__price">${escapeHtml(priceText)}</span>`;
+              html += '</span></a>';
+            });
+            html += '</div></div>';
+          }
+
+          html += `<div class="zs-hf-search-panel__section"><div class="zs-hf-search-rows"><button type="button" class="zs-hf-search-row" data-zs-search-term="${escapeHtml(currentVal)}">${iconSearch}<span>Search for &ldquo;${escapeHtml(currentVal)}&rdquo;</span></button></div></div>`;
+          panel.innerHTML = html;
+        } catch (err) {
+          if (err.name !== 'AbortError') {
+            renderFallbackMatches(currentVal);
+          }
+        }
+      }, 220);
+    };
+
+    const openPanel = () => {
+      const q = input.value.trim();
+      panel.hidden = false;
+      host.classList.add('is-open');
+      input.setAttribute('aria-expanded', 'true');
+      if (!q) {
+        renderDefaultPanel();
+      } else {
+        renderFallbackMatches(q);
+        fetchPredictive(q);
+      }
+    };
+
+    input.addEventListener('focus', openPanel);
+    input.addEventListener('click', openPanel);
+    input.addEventListener('input', () => {
+      const q = input.value.trim();
+      panel.hidden = false;
+      host.classList.add('is-open');
+      input.setAttribute('aria-expanded', 'true');
+      if (!q) {
+        clearTimeout(fetchTimer);
+        if (activeAbort) activeAbort.abort();
+        renderDefaultPanel();
+      } else {
+        fetchPredictive(q);
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      navigateSearch(input.value);
+    });
+
+    panel.addEventListener('click', (e) => {
+      const clearBtn = e.target.closest('[data-zs-clear-history]');
+      if (clearBtn) {
+        saveRecentTerms([]);
+        renderDefaultPanel();
+        input.focus({ preventScroll: true });
+        return;
+      }
+
+      const termBtn = e.target.closest('[data-zs-search-term]');
+      if (termBtn) {
+        navigateSearch(termBtn.dataset.zsSearchTerm || '');
+      }
+    });
+
+    host.addEventListener('keydown', (e) => {
+      if (e.isComposing) return;
+      if (e.key === 'Escape' && !panel.hidden) {
+        e.preventDefault();
+        hidePanel();
+        input.focus({ preventScroll: true });
+        return;
+      }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      if (panel.hidden) openPanel();
+      const focusables = [input, ...panel.querySelectorAll('button, a[href]')];
+      if (focusables.length <= 1) return;
+      e.preventDefault();
+      const idx = focusables.indexOf(document.activeElement);
+      const next = (idx + (e.key === 'ArrowDown' ? 1 : -1) + focusables.length) % focusables.length;
+      focusables[next].focus();
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (!host.contains(e.target)) hidePanel();
+    });
+
+    document.addEventListener('focusin', (e) => {
+      if (!host.contains(e.target)) hidePanel();
+    });
+  };
+
   const initZsHeader = () => {
     const roots = document.querySelectorAll('[data-zs-header]');
     if (!roots.length) return;
@@ -12,6 +290,8 @@
     roots.forEach((root) => {
       if (root.dataset.zsHeaderInit === 'true') return;
       root.dataset.zsHeaderInit = 'true';
+
+      initHeaderSearch(root);
 
       const headerWrap = root.querySelector('[data-zs-header-wrap]');
       const stickyHeader = root.querySelector('[data-zs-sticky-header]');

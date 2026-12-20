@@ -20,7 +20,7 @@
           "settings": {
             "label": "Categories",
             "url": "/collections/all",
-            "hide_item": false,
+            "hide_item": true,
             "badge_text": "",
             "sub_links": ""
           }
@@ -30,7 +30,7 @@
           "settings": {
             "label": "Materials",
             "url": "",
-            "hide_item": false,
+            "hide_item": true,
             "badge_text": "",
             "sub_links": "Linen Storage | /collections/linen-storage\nWooden Storage | /collections/wooden-storage"
           }
@@ -99,6 +99,7 @@
         "logo_height": 34,
         "logo_mobile_height": 26,
         "search_placeholder": "What can we help you find?",
+        "popular_searches": "Bed Sheet Organizers, Drawer Organizers, Bedding, Linen Blend, 6 Piece Set",
         "hide_search": false,
         "hide_cart": false,
         "bg_color": "#FFFFFF",
