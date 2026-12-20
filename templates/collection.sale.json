@@ -34,7 +34,7 @@
         "badge_text_color": "#F5F1EA",
         "show_rating": true,
         "show_quick_add": true,
-        "show_swatches": false
+        "show_swatches": true
       }
     },
     "faqs": {

@@ -1,10 +1,11 @@
 {% comment %}
-  ZenStorage 集合页专属商品卡片（供 zs-collection-product-grid 使用）
+  ZenStorage 集合页专属商品卡片（供 zs-collection-product-grid 与 zs-collection-related-products 共用）
   特性：
   - 统一输出标准商品路径 product.url（/products/xxx）
   - 品牌色折扣角标（Save XX% / Sold Out）
-  - 右下角悬停浮现 + 快速加购按钮（悬浮旋转动效 + 触屏常驻）
-  - 可选双图悬停切换、真实评分展示与颜色色块切换
+  - 右下角圆形无投影 + 快速加购/Quick Shop 按钮（悬停浮现、移至按钮变品牌色 + 180° 旋转）
+  - 多变体商品点击弹出 Quick Shop 右侧抽屉；单变体商品点击直接加购
+  - 支持价格下方颜色色块悬停预览与点击锁定切换（同步主图、价格、折扣角标与 Quick Add 变体）
 {% endcomment %}
 
 {%- liquid
@@ -47,6 +48,11 @@
     endif
   endif
 
+  assign has_multiple_variants = false
+  if product.variants.size > 1
+    assign has_multiple_variants = true
+  endif
+
   assign card_sizes = '(max-width: 767px) 50vw, (max-width: 1199px) 33vw, 25vw'
   assign primary_alt = primary_image.alt | default: product.title | escape
   assign primary_loading = 'lazy'
@@ -87,25 +93,34 @@
 
   assign badge_bg = badge_bg_color | default: '#C78354'
   assign badge_txt = badge_text_color | default: '#F5F1EA'
+  assign color_labels = 'color,colour,couleur,cor,colore,culoare,farbe,색,色,カラー,färg,farve,szín,barva' | split: ','
+  assign primary_img_url = ''
+  if primary_image != blank
+    assign primary_img_url = primary_image | image_url: width: 900
+  endif
+  assign card_price_fmt = card_price | money
+  assign card_compare_fmt = ''
+  if has_discount and card_compare > card_price
+    assign card_compare_fmt = card_compare | money
+  endif
 -%}
 
-<article class="zs-cg-card" data-zs-product-card data-product-id="{{ product.id }}">
+<article
+  class="zs-cg-card"
+  data-zs-product-card
+  data-product-id="{{ product.id }}"
+  style="--zs-badge-bg: {{ badge_bg }}; --zs-badge-txt: {{ badge_txt }};"
+>
   <div class="zs-cg-card__media">
-    {%- if product.available == false -%}
-      <div class="zs-cg-card__badges">
+    <div class="zs-cg-card__badges" data-zs-card-badges>
+      {%- if product.available == false -%}
         <span class="zs-cg-badge zs-cg-badge--soldout">Sold Out</span>
-      </div>
-    {%- elsif show_discount_badge and has_discount and discount_percent > 0 -%}
-      <div class="zs-cg-card__badges">
-        <span
-          class="zs-cg-badge zs-cg-badge--sale"
-          data-zs-card-badge
-          style="--zs-badge-bg: {{ badge_bg }}; --zs-badge-txt: {{ badge_txt }};"
-        >
+      {%- elsif show_discount_badge and has_discount and discount_percent > 0 -%}
+        <span class="zs-cg-badge zs-cg-badge--sale" data-zs-card-badge>
           Save {{ discount_percent }}%
         </span>
-      </div>
-    {%- endif -%}
+      {%- endif -%}
+    </div>
 
     <a class="zs-cg-card__media-link" href="{{ product_url }}" tabindex="-1" aria-hidden="true">
       {%- if primary_image != blank -%}
@@ -141,17 +156,27 @@
     </a>
 
     {%- if show_quick_add and product.available and active_variant != blank -%}
-      {%- assign quick_add_label = 'Add ' | append: product.title | append: ' to cart' -%}
+      {%- if has_multiple_variants -%}
+        {%- assign quick_add_label = 'Quick shop ' | append: product.title -%}
+        {%- assign quick_mode = 'drawer' -%}
+      {%- else -%}
+        {%- assign quick_add_label = 'Add ' | append: product.title | append: ' to cart' -%}
+        {%- assign quick_mode = 'add' -%}
+      {%- endif -%}
       <button
         type="button"
         class="zs-cg-quick-add"
         data-zs-quick-add
+        data-quick-mode="{{ quick_mode }}"
         data-variant-id="{{ active_variant.id }}"
+        data-product-handle="{{ product.handle | escape }}"
+        data-product-url="{{ product_url | escape }}"
         aria-label="{{ quick_add_label | escape }}"
-        title="Quick add to cart"
+        {% if has_multiple_variants %}aria-haspopup="dialog"{% endif %}
+        title="{% if has_multiple_variants %}Quick Shop{% else %}Quick add to cart{% endif %}"
       >
-        <svg class="zs-cg-quick-add__plus" aria-hidden="true" focusable="false" fill="none" width="13" height="13" viewBox="0 0 12 12">
-          <path d="M6 0v12M0 6h12" stroke="currentColor" stroke-width="1.5"></path>
+        <svg class="zs-cg-quick-add__plus" aria-hidden="true" focusable="false" fill="none" width="14" height="14" viewBox="0 0 12 12">
+          <path d="M6 0.5v11M0.5 6h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
         </svg>
         <span class="zs-cg-quick-add__spinner" aria-hidden="true"></span>
       </button>
@@ -159,12 +184,24 @@
   </div>
 
   <div class="zs-cg-card__info">
+    <a class="zs-cg-card__title" href="{{ product_url }}" title="{{ product.title | escape }}">
+      {{ product.title | escape }}
+    </a>
+
+    <div class="zs-cg-card__price" data-zs-card-price>
+      {%- if has_discount and card_compare > card_price -%}
+        <span class="zs-cg-price__sale">{{ card_price_fmt }}</span>
+        <del class="zs-cg-price__compare">{{ card_compare_fmt }}</del>
+      {%- else -%}
+        <span class="zs-cg-price__regular">{{ card_price_fmt }}</span>
+      {%- endif -%}
+    </div>
+
     {%- if show_swatches and product.has_only_default_variant == false -%}
       {%- liquid
-        assign color_labels = 'color,colour,couleur,cor,colore,culoare,farbe,색,色,カラー,färg,farve,szín,barva' | split: ','
         assign color_option = blank
         for opt in product.options_with_values
-          assign opt_down = opt.name | downcase
+          assign opt_down = opt.name | downcase | strip
           if color_labels contains opt_down
             assign color_option = opt
             break
@@ -172,9 +209,15 @@
         endfor
       -%}
       {%- if color_option != blank and color_option.values.size > 1 -%}
-        <div class="zs-cg-card__swatches" role="list" aria-label="Color options">
+        <div
+          class="zs-cg-card__swatches"
+          role="group"
+          aria-label="Color options for {{ product.title | escape }}"
+          data-zs-swatch-group
+          data-color-option-position="{{ color_option.position }}"
+        >
           {%- assign option_key = 'option' | append: color_option.position -%}
-          {%- for val in color_option.values limit: 6 -%}
+          {%- for val in color_option.values limit: 8 -%}
             {%- liquid
               assign matched_variant = blank
               for v in product.variants
@@ -192,48 +235,74 @@
                 endfor
               endif
 
+              assign val_handle_png = val | handle | append: '.png'
+              assign theme_swatch_img = images[val_handle_png]
               assign swatch_bg = val | downcase | replace: ' ', ''
               assign swatch_img = blank
               if val.swatch.image
                 assign swatch_img = val.swatch.image | image_url: width: 48
               elsif val.swatch.color
                 assign swatch_bg = val.swatch.color
+              elsif theme_swatch_img != blank
+                assign swatch_img = theme_swatch_img | image_url: width: 48
               else
                 assign val_down = val | downcase | strip
-                if val_down contains 'beige' or val_down contains 'oatmeal' or val_down contains 'linen'
-                  assign swatch_bg = '#DFD6C7'
+                if val_down contains 'off-white' or val_down contains 'off white'
+                  assign swatch_bg = '#F6F3EC'
                 elsif val_down contains 'cream' or val_down contains 'ivory'
                   assign swatch_bg = '#F3EFE6'
+                elsif val_down contains 'oatmeal' or val_down contains 'natural'
+                  assign swatch_bg = '#E3D8C5'
+                elsif val_down contains 'beige' or val_down contains 'linen'
+                  assign swatch_bg = '#D7C4A7'
                 elsif val_down contains 'taupe'
                   assign swatch_bg = '#9A8E83'
+                elsif val_down contains 'dark gray' or val_down contains 'dark grey' or val_down contains 'charcoal'
+                  assign swatch_bg = '#43464B'
+                elsif val_down contains 'light gray' or val_down contains 'light grey'
+                  assign swatch_bg = '#C9C7C2'
+                elsif val_down contains 'grey' or val_down contains 'gray'
+                  assign swatch_bg = '#969695'
                 elsif val_down contains 'sage' or val_down contains 'olive'
-                  assign swatch_bg = '#8E9B87'
+                  assign swatch_bg = '#9CA899'
+                elsif val_down contains 'green'
+                  assign swatch_bg = '#6E8B74'
                 elsif val_down contains 'navy'
                   assign swatch_bg = '#27374D'
-                elsif val_down contains 'charcoal'
-                  assign swatch_bg = '#43464B'
-                elsif val_down contains 'grey' or val_down contains 'gray'
-                  assign swatch_bg = '#B5B2AC'
+                elsif val_down contains 'blue'
+                  assign swatch_bg = '#6A8CAF'
                 elsif val_down contains 'white'
                   assign swatch_bg = '#FFFFFF'
                 elsif val_down contains 'black'
                   assign swatch_bg = '#222222'
-                elsif val_down contains 'brown' or val_down contains 'walnut' or val_down contains 'wood'
+                elsif val_down contains 'walnut' or val_down contains 'dark wood'
+                  assign swatch_bg = '#5E4637'
+                elsif val_down contains 'oak' or val_down contains 'bamboo'
+                  assign swatch_bg = '#C8A97E'
+                elsif val_down contains 'brown' or val_down contains 'wood'
                   assign swatch_bg = '#7A5C48'
+                elsif val_down contains 'terracotta'
+                  assign swatch_bg = '#B86B4B'
                 elsif val_down contains 'sand' or val_down contains 'tan' or val_down contains 'khaki'
                   assign swatch_bg = '#C78354'
+                elsif val_down contains 'pink' or val_down contains 'blush'
+                  assign swatch_bg = '#DFB6B2'
                 endif
               endif
 
               assign variant_media = matched_variant.featured_media.preview_image | default: primary_image
               assign variant_img_url = ''
+              assign variant_img_alt = product.title
               if variant_media != blank
                 assign variant_img_url = variant_media | image_url: width: 900
+                assign variant_img_alt = variant_media.alt | default: product.title
               endif
               assign v_price_fmt = matched_variant.price | money
               assign v_compare_fmt = ''
+              assign v_discount_pct = ''
               if matched_variant.compare_at_price > matched_variant.price
                 assign v_compare_fmt = matched_variant.compare_at_price | money
+                assign v_discount_pct = matched_variant.compare_at_price | minus: matched_variant.price | times: 100.0 | divided_by: matched_variant.compare_at_price | round
               endif
               assign is_current_swatch = false
               if val == color_option.selected_value
@@ -246,32 +315,29 @@
                 class="zs-cg-card__swatch {% if is_current_swatch %}is-active{% endif %}"
                 data-zs-card-swatch
                 data-variant-id="{{ matched_variant.id }}"
+                data-option-value="{{ val | escape }}"
                 data-variant-available="{{ matched_variant.available }}"
                 data-variant-price="{{ v_price_fmt | escape }}"
                 data-variant-compare="{{ v_compare_fmt | escape }}"
+                data-variant-discount="{{ v_discount_pct }}"
                 data-variant-image="{{ variant_img_url | escape }}"
+                data-variant-alt="{{ variant_img_alt | escape }}"
                 aria-label="{{ val | escape }}"
+                aria-pressed="{% if is_current_swatch %}true{% else %}false{% endif %}"
                 title="{{ val | escape }}"
-                style="{% if swatch_img != blank %}background-image:url('{{ swatch_img }}');{% else %}background-color:{{ swatch_bg }};{% endif %}"
-              ></button>
+                style="--zs-sw-bg: {{ swatch_bg }};"
+              >
+                <span
+                  class="zs-cg-card__swatch-dot"
+                  style="{% if swatch_img != blank %}background-image:url('{{ swatch_img }}');{% else %}background-color:{{ swatch_bg }};{% endif %}"
+                  aria-hidden="true"
+                ></span>
+              </button>
             {%- endif -%}
           {%- endfor -%}
         </div>
       {%- endif -%}
     {%- endif -%}
-
-    <a class="zs-cg-card__title" href="{{ product_url }}" title="{{ product.title | escape }}">
-      {{ product.title | escape }}
-    </a>
-
-    <div class="zs-cg-card__price" data-zs-card-price>
-      {%- if has_discount and card_compare > card_price -%}
-        <span class="zs-cg-price__sale">{{ card_price | money }}</span>
-        <del class="zs-cg-price__compare">{{ card_compare | money }}</del>
-      {%- else -%}
-        <span class="zs-cg-price__regular">{{ card_price | money }}</span>
-      {%- endif -%}
-    </div>
 
     {%- if show_rating and reviews_count > 0 -%}
       {%- assign rating_aria = rating_value | append: ' out of 5 stars, ' | append: reviews_count | append: ' reviews' -%}
@@ -292,4 +358,131 @@
       </div>
     {%- endif -%}
   </div>
+
+  {%- if has_multiple_variants -%}
+    {%- comment -%} 多变体轻量化数据 JSON：供 Quick Shop 右侧抽屉零延迟渲染 {%- endcomment -%}
+    <script type="application/json" data-zs-product-json>
+      {
+        "id": {{ product.id | json }},
+        "title": {{ product.title | json }},
+        "url": {{ product_url | json }},
+        "available": {{ product.available | json }},
+        "featured_image": {{ primary_img_url | json }},
+        "rating_value": {{ rating_value | json }},
+        "reviews_count": {{ reviews_count | json }},
+        "badge_bg": {{ badge_bg | json }},
+        "badge_txt": {{ badge_txt | json }},
+        "options": [
+          {%- for opt in product.options_with_values -%}
+            {%- assign opt_down = opt.name | downcase | strip -%}
+            {%- assign opt_is_color = false -%}
+            {%- if color_labels contains opt_down -%}{%- assign opt_is_color = true -%}{%- endif -%}
+            {
+              "name": {{ opt.name | json }},
+              "position": {{ opt.position | json }},
+              "is_color": {{ opt_is_color | json }},
+              "values": [
+                {%- for val in opt.values -%}
+                  {%- liquid
+                    assign val_handle_png = val | handle | append: '.png'
+                    assign t_sw = images[val_handle_png]
+                    assign s_bg = val | downcase | replace: ' ', ''
+                    assign s_img = ''
+                    if val.swatch.image
+                      assign s_img = val.swatch.image | image_url: width: 64
+                    elsif val.swatch.color
+                      assign s_bg = val.swatch.color
+                    elsif t_sw != blank
+                      assign s_img = t_sw | image_url: width: 64
+                    else
+                      assign vd = val | downcase | strip
+                      if vd contains 'off-white' or vd contains 'off white'
+                        assign s_bg = '#F6F3EC'
+                      elsif vd contains 'cream' or vd contains 'ivory'
+                        assign s_bg = '#F3EFE6'
+                      elsif vd contains 'oatmeal' or vd contains 'natural'
+                        assign s_bg = '#E3D8C5'
+                      elsif vd contains 'beige' or vd contains 'linen'
+                        assign s_bg = '#D7C4A7'
+                      elsif vd contains 'taupe'
+                        assign s_bg = '#9A8E83'
+                      elsif vd contains 'dark gray' or vd contains 'dark grey' or vd contains 'charcoal'
+                        assign s_bg = '#43464B'
+                      elsif vd contains 'light gray' or vd contains 'light grey'
+                        assign s_bg = '#C9C7C2'
+                      elsif vd contains 'grey' or vd contains 'gray'
+                        assign s_bg = '#969695'
+                      elsif vd contains 'sage' or vd contains 'olive'
+                        assign s_bg = '#9CA899'
+                      elsif vd contains 'green'
+                        assign s_bg = '#6E8B74'
+                      elsif vd contains 'navy'
+                        assign s_bg = '#27374D'
+                      elsif vd contains 'blue'
+                        assign s_bg = '#6A8CAF'
+                      elsif vd contains 'white'
+                        assign s_bg = '#FFFFFF'
+                      elsif vd contains 'black'
+                        assign s_bg = '#222222'
+                      elsif vd contains 'walnut' or vd contains 'dark wood'
+                        assign s_bg = '#5E4637'
+                      elsif vd contains 'oak' or vd contains 'bamboo'
+                        assign s_bg = '#C8A97E'
+                      elsif vd contains 'brown' or vd contains 'wood'
+                        assign s_bg = '#7A5C48'
+                      elsif vd contains 'terracotta'
+                        assign s_bg = '#B86B4B'
+                      elsif vd contains 'sand' or vd contains 'tan' or vd contains 'khaki'
+                        assign s_bg = '#C78354'
+                      elsif vd contains 'pink' or vd contains 'blush'
+                        assign s_bg = '#DFB6B2'
+                      endif
+                    endif
+                  -%}
+                  {
+                    "value": {{ val | json }},
+                    "swatch_color": {{ s_bg | json }},
+                    "swatch_image": {{ s_img | json }}
+                  }{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              ]
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ],
+        "variants": [
+          {%- for v in product.variants -%}
+            {%- liquid
+              assign v_img = v.featured_media.preview_image | default: primary_image
+              assign v_img_url = ''
+              if v_img != blank
+                assign v_img_url = v_img | image_url: width: 900
+              endif
+              assign v_price_fmt = v.price | money
+              assign v_compare_fmt = ''
+              assign v_pct = 0
+              if v.compare_at_price > v.price
+                assign v_compare_fmt = v.compare_at_price | money
+                assign v_pct = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round
+              endif
+            -%}
+            {
+              "id": {{ v.id | json }},
+              "title": {{ v.title | json }},
+              "options": {{ v.options | json }},
+              "available": {{ v.available | json }},
+              "price": {{ v.price | json }},
+              "price_formatted": {{ v_price_fmt | json }},
+              "compare_at_price": {{ v.compare_at_price | default: 0 | json }},
+              "compare_formatted": {{ v_compare_fmt | json }},
+              "discount_percent": {{ v_pct | json }},
+              "inventory_quantity": {{ v.inventory_quantity | json }},
+              "inventory_management": {{ v.inventory_management | json }},
+              "inventory_policy": {{ v.inventory_policy | json }},
+              "image": {{ v_img_url | json }}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
 </article>

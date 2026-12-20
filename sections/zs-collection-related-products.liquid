@@ -1,9 +1,11 @@
 {% comment %}
   ZenStorage 集合页推荐商品区块（You May Also Like，Sale / Bundle 共用）
-  PC 端 4 列展示，移动端支持横向滑动；复用 product-item 卡片，不传 product_collection 以保证标准 /products/xxx URL
+  PC 端 4 列展示，移动端支持横向滑动；统一复用 zs-collection-product-card 卡片、圆形 + 按钮、色块切换与 Quick Shop 抽屉
 {% endcomment %}
 
 {{ 'zs-collection-pages.css' | asset_url | stylesheet_tag }}
+{{ 'zs-collection-grid.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'zs-collection-grid.js' | asset_url }}" defer></script>
 
 {%- unless section.settings.hide_section -%}
   {%- liquid
@@ -20,7 +22,7 @@
   -%}
 
   {%- if has_manual_products or has_fallback_collection or section.settings.show_placeholders -%}
-    <div class="container--large zs-cp-scope zs-cp-related">
+    <div class="container--large zs-cp-scope zs-cg-scope zs-cp-related" data-zs-card-interactive>
       {%- if section.settings.heading != blank -%}
         <{{ heading_tag }} class="zs-cp-related__title {% if section.settings.heading_alignment == 'center' %}zs-cp-related__title--center{% endif %}">
           {{ section.settings.heading | escape }}
@@ -31,28 +33,32 @@
         {%- if has_manual_products -%}
           {%- for prod in section.settings.recommended_products limit: limit -%}
             <div class="zs-cp-related__card">
-              {%- render 'product-item',
+              {%- render 'zs-collection-product-card',
                 product: prod,
-                section_blocks: section.blocks,
                 index: forloop.index,
-                layout: 'grid-4',
-                mobile_layout: 'grid-palm-2',
-                show_badges: settings.show_badges,
-                section_id: section.id
+                show_secondary_image: true,
+                show_rating: true,
+                show_discount_badge: true,
+                show_quick_add: true,
+                show_swatches: true,
+                badge_bg_color: '#C78354',
+                badge_text_color: '#F5F1EA'
               -%}
             </div>
           {%- endfor -%}
         {%- elsif has_fallback_collection -%}
           {%- for prod in collections[section.settings.fallback_collection].products limit: limit -%}
             <div class="zs-cp-related__card">
-              {%- render 'product-item',
+              {%- render 'zs-collection-product-card',
                 product: prod,
-                section_blocks: section.blocks,
                 index: forloop.index,
-                layout: 'grid-4',
-                mobile_layout: 'grid-palm-2',
-                show_badges: settings.show_badges,
-                section_id: section.id
+                show_secondary_image: true,
+                show_rating: true,
+                show_discount_badge: true,
+                show_quick_add: true,
+                show_swatches: true,
+                badge_bg_color: '#C78354',
+                badge_text_color: '#F5F1EA'
               -%}
             </div>
           {%- endfor -%}
