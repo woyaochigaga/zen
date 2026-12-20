@@ -41,6 +41,12 @@
   data-zs-collection-grid
   data-section-id="{{ section.id }}"
   data-collection-url="{{ collection.url }}"
+  style="
+    --zs-card-radius: {{ section.settings.card_radius | default: 10 }}px;
+    --zs-badge-radius: {{ section.settings.badge_radius | default: 4 }}px;
+    --zs-input-radius: {{ section.settings.input_radius | default: 8 }}px;
+    --zs-btn-radius: {{ section.settings.button_radius | default: 50 }}px;
+  "
 >
   <div class="container--large zs-cg-container">
     {%- if section.settings.heading != blank -%}
@@ -53,6 +59,9 @@
       <div class="zs-cg-layout {% if has_filters %}zs-cg-layout--with-sidebar{% endif %}">
         {%- if has_filters -%}
           <aside class="zs-cg-sidebar" aria-label="Product filters">
+            {%- if section.settings.sidebar_title != blank -%}
+              <div class="zs-cg-sidebar-title">{{ section.settings.sidebar_title | escape }}</div>
+            {%- endif -%}
             <form class="zs-cg-facets-form" data-zs-facets-form="desktop">
               <input type="hidden" name="sort_by" value="{{ current_sort | escape }}" data-zs-hidden-sort>
               <div class="zs-cg-filter-card" data-zs-filter-groups="desktop">
@@ -862,10 +871,60 @@
       "default": true
     },
     {
+      "type": "text",
+      "id": "sidebar_title",
+      "label": "Sidebar title (optional)",
+      "default": ""
+    },
+    {
       "type": "checkbox",
       "id": "enable_sorting",
       "label": "Enable sorting",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "Corner Radius"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Product card corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "badge_radius",
+      "label": "Discount badge corner radius",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "input_radius",
+      "label": "Price input corner radius",
+      "min": 0,
+      "max": 16,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button & pill corner radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 50
     },
     {
       "type": "header",

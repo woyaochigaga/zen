@@ -49,6 +49,7 @@
     style="
       --zs-banner-bg: {{ section.settings.banner_bg_color | default: '#F5F1EA' }};
       --zs-banner-accent: {{ section.settings.accent_color | default: '#C78354' }};
+      --zs-banner-radius: {{ section.settings.banner_radius | default: 14 }}px;
     "
   >
     <div class="zs-cp-banner__content">
@@ -182,6 +183,16 @@
       "type": "text",
       "id": "image_alt",
       "label": "Image alt text"
+    },
+    {
+      "type": "range",
+      "id": "banner_radius",
+      "label": "Banner corner radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 14
     },
     {
       "type": "color",

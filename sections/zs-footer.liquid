@@ -13,6 +13,7 @@
     --zs-footer-text: {{ section.settings.text_color | default: '#333333' }};
     --zs-footer-heading: {{ section.settings.heading_color | default: '#6E554C' }};
     --zs-footer-btn-bg: {{ section.settings.button_bg_color | default: '#6E554C' }};
+    --zs-newsletter-radius: {{ section.settings.newsletter_radius | default: 32 }}px;
   "
 >
   <div class="container--large">
@@ -234,6 +235,16 @@
       "id": "button_bg_color",
       "label": "Newsletter button color",
       "default": "#6E554C"
+    },
+    {
+      "type": "range",
+      "id": "newsletter_radius",
+      "label": "Newsletter form corner radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 32
     }
   ],
   "blocks": [

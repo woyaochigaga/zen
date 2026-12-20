@@ -426,6 +426,16 @@
       lastTrigger = triggerEl || null;
       quantity = 1;
 
+      // 同步触发容器上的自定义圆角 CSS 变量到挂载于 body 的抽屉
+      const scopeEl = triggerEl?.closest('[data-zs-collection-grid], [data-zs-card-interactive]');
+      if (scopeEl) {
+        const cs = window.getComputedStyle(scopeEl);
+        ['--zs-card-radius', '--zs-badge-radius', '--zs-btn-radius'].forEach((prop) => {
+          const val = cs.getPropertyValue(prop).trim();
+          if (val) drawer.style.setProperty(prop, val);
+        });
+      }
+
       const preferred = preferredVariantId
         ? productData.variants.find((v) => String(v.id) === String(preferredVariantId))
         : null;

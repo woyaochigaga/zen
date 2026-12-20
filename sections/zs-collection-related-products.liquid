@@ -22,7 +22,14 @@
   -%}
 
   {%- if has_manual_products or has_fallback_collection or section.settings.show_placeholders -%}
-    <div class="container--large zs-cp-scope zs-cg-scope zs-cp-related" data-zs-card-interactive>
+    <div
+      class="container--large zs-cp-scope zs-cg-scope zs-cp-related"
+      data-zs-card-interactive
+      style="
+        --zs-card-radius: {{ section.settings.card_radius | default: 10 }}px;
+        --zs-badge-radius: {{ section.settings.badge_radius | default: 4 }}px;
+      "
+    >
       {%- if section.settings.heading != blank -%}
         <{{ heading_tag }} class="zs-cp-related__title {% if section.settings.heading_alignment == 'center' %}zs-cp-related__title--center{% endif %}">
           {{ section.settings.heading | escape }}
@@ -142,6 +149,26 @@
       "id": "show_placeholders",
       "label": "Show placeholder cards when no products are selected",
       "default": true
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Product card corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "badge_radius",
+      "label": "Discount badge corner radius",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 4
     }
   ],
   "blocks": [

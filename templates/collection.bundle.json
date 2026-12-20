@@ -14,6 +14,7 @@
         "show_promo_period": false,
         "promo_period": "",
         "image_alt": "Coordinated home storage sets and closet bundles",
+        "banner_radius": 14,
         "banner_bg_color": "#F5F1EA",
         "accent_color": "#C78354"
       }
@@ -28,7 +29,12 @@
         "columns_mobile": "2",
         "enable_filtering": true,
         "expand_all_filters": true,
+        "sidebar_title": "Storage Bundles",
         "enable_sorting": true,
+        "card_radius": 10,
+        "badge_radius": 4,
+        "input_radius": 8,
+        "button_radius": 50,
         "show_secondary_image": true,
         "show_discount_badge": true,
         "badge_bg_color": "#C78354",
@@ -131,7 +137,9 @@
         "heading_alignment": "left",
         "seo_h_tag": "h2",
         "products_limit": 4,
-        "show_placeholders": true
+        "show_placeholders": true,
+        "card_radius": 10,
+        "badge_radius": 4
       }
     }
   },
