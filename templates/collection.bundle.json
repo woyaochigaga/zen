@@ -27,6 +27,7 @@
         "columns_desktop": "4",
         "columns_mobile": "2",
         "enable_filtering": true,
+        "expand_all_filters": true,
         "enable_sorting": true,
         "show_secondary_image": true,
         "show_discount_badge": true,

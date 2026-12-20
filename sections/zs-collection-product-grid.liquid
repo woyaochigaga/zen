@@ -74,7 +74,7 @@
                     endif
 
                     assign is_open = false
-                    if forloop.first or is_color or group_has_active
+                    if section.settings.expand_all_filters or forloop.first or is_color or group_has_active
                       assign is_open = true
                     endif
                   -%}
@@ -95,7 +95,7 @@
                       {%- case filter.type -%}
                         {%- when 'boolean' or 'list' -%}
                           {%- if is_color -%}
-                            <ul class="zs-cg-swatch-list" role="list">
+                            <ul class="zs-cg-filter-list zs-cg-color-list" role="list">
                               {%- for value in filter.values -%}
                                 {%- liquid
                                   assign input_id = 'zs-desktop-' | append: filter.param_name | handleize | append: '-' | append: forloop.index
@@ -112,32 +112,44 @@
                                     assign swatch_img = theme_swatch_img | image_url: width: 64
                                   else
                                     assign val_down = value.value | downcase | strip
-                                    if val_down contains 'beige' or val_down contains 'oatmeal' or val_down contains 'linen'
-                                      assign swatch_bg = '#DFD6C7'
+                                    if val_down contains 'off-white' or val_down contains 'off white'
+                                      assign swatch_bg = '#F6F3EC'
                                     elsif val_down contains 'cream' or val_down contains 'ivory'
                                       assign swatch_bg = '#F3EFE6'
+                                    elsif val_down contains 'oatmeal' or val_down contains 'natural'
+                                      assign swatch_bg = '#E3D8C5'
+                                    elsif val_down contains 'beige' or val_down contains 'linen'
+                                      assign swatch_bg = '#D7C4A7'
                                     elsif val_down contains 'taupe'
                                       assign swatch_bg = '#9A8E83'
+                                    elsif val_down contains 'dark gray' or val_down contains 'dark grey' or val_down contains 'charcoal'
+                                      assign swatch_bg = '#43464B'
+                                    elsif val_down contains 'light gray' or val_down contains 'light grey'
+                                      assign swatch_bg = '#C9C7C2'
+                                    elsif val_down contains 'grey' or val_down contains 'gray'
+                                      assign swatch_bg = '#969695'
                                     elsif val_down contains 'sage' or val_down contains 'olive'
-                                      assign swatch_bg = '#8E9B87'
+                                      assign swatch_bg = '#9CA899'
+                                    elsif val_down contains 'green'
+                                      assign swatch_bg = '#6E8B74'
                                     elsif val_down contains 'navy'
                                       assign swatch_bg = '#27374D'
-                                    elsif val_down contains 'charcoal'
-                                      assign swatch_bg = '#43464B'
-                                    elsif val_down contains 'grey' or val_down contains 'gray'
-                                      assign swatch_bg = '#B5B2AC'
+                                    elsif val_down contains 'blue'
+                                      assign swatch_bg = '#6A8CAF'
                                     elsif val_down contains 'white'
                                       assign swatch_bg = '#FFFFFF'
                                     elsif val_down contains 'black'
                                       assign swatch_bg = '#222222'
-                                    elsif val_down contains 'brown' or val_down contains 'walnut' or val_down contains 'wood'
+                                    elsif val_down contains 'walnut' or val_down contains 'dark wood'
+                                      assign swatch_bg = '#5E4637'
+                                    elsif val_down contains 'oak' or val_down contains 'bamboo'
+                                      assign swatch_bg = '#C8A97E'
+                                    elsif val_down contains 'brown' or val_down contains 'wood'
                                       assign swatch_bg = '#7A5C48'
+                                    elsif val_down contains 'terracotta'
+                                      assign swatch_bg = '#B86B4B'
                                     elsif val_down contains 'sand' or val_down contains 'tan' or val_down contains 'khaki'
                                       assign swatch_bg = '#C78354'
-                                    elsif val_down contains 'blue'
-                                      assign swatch_bg = '#6A8CAF'
-                                    elsif val_down contains 'green'
-                                      assign swatch_bg = '#6E8B74'
                                     elsif val_down contains 'pink' or val_down contains 'blush'
                                       assign swatch_bg = '#DFB6B2'
                                     endif
@@ -147,23 +159,33 @@
                                     assign is_disabled = true
                                   endif
                                 -%}
-                                <li class="zs-cg-swatch-item">
-                                  <input
-                                    type="checkbox"
-                                    class="zs-cg-swatch-input"
-                                    id="{{ input_id }}"
-                                    name="{{ value.param_name }}"
-                                    value="{{ value.value | escape }}"
-                                    {% if value.active %}checked{% endif %}
-                                    {% if is_disabled %}disabled{% endif %}
-                                  >
+                                <li class="zs-cg-filter-item">
                                   <label
                                     for="{{ input_id }}"
-                                    class="zs-cg-swatch-btn {% if is_disabled %}is-disabled{% endif %}"
-                                    title="{{ value.label | escape }} ({{ value.count }})"
-                                    aria-label="{{ value.label | escape }} ({{ value.count }})"
-                                    style="{% if swatch_img != blank %}background-image:url('{{ swatch_img }}');{% else %}background-color:{{ swatch_bg }};{% endif %}"
-                                  ></label>
+                                    class="zs-cg-checkbox {% if is_disabled %}is-disabled{% endif %}"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      class="zs-cg-checkbox__input"
+                                      id="{{ input_id }}"
+                                      name="{{ value.param_name }}"
+                                      value="{{ value.value | escape }}"
+                                      {% if value.active %}checked{% endif %}
+                                      {% if is_disabled %}disabled{% endif %}
+                                    >
+                                    <span class="zs-cg-checkbox__box" aria-hidden="true">
+                                      <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                                        <path d="M1.5 4L3.8 6.3L8.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                      </svg>
+                                    </span>
+                                    <span
+                                      class="zs-cg-checkbox__swatch"
+                                      aria-hidden="true"
+                                      style="{% if swatch_img != blank %}background-image:url('{{ swatch_img }}');{% else %}background-color:{{ swatch_bg }};{% endif %}"
+                                    ></span>
+                                    <span class="zs-cg-checkbox__label">{{ value.label | escape }}</span>
+                                    <span class="zs-cg-checkbox__count">({{ value.count }})</span>
+                                  </label>
                                 </li>
                               {%- endfor -%}
                             </ul>
@@ -523,7 +545,7 @@
                   endif
 
                   assign is_open = false
-                  if forloop.first or is_color or group_has_active
+                  if section.settings.expand_all_filters or forloop.first or is_color or group_has_active
                     assign is_open = true
                   endif
                 -%}
@@ -544,7 +566,7 @@
                     {%- case filter.type -%}
                       {%- when 'boolean' or 'list' -%}
                         {%- if is_color -%}
-                          <ul class="zs-cg-swatch-list" role="list">
+                          <ul class="zs-cg-filter-list zs-cg-color-list" role="list">
                             {%- for value in filter.values -%}
                               {%- liquid
                                 assign input_id = 'zs-mobile-' | append: filter.param_name | handleize | append: '-' | append: forloop.index
@@ -561,32 +583,44 @@
                                   assign swatch_img = theme_swatch_img | image_url: width: 64
                                 else
                                   assign val_down = value.value | downcase | strip
-                                  if val_down contains 'beige' or val_down contains 'oatmeal' or val_down contains 'linen'
-                                    assign swatch_bg = '#DFD6C7'
+                                  if val_down contains 'off-white' or val_down contains 'off white'
+                                    assign swatch_bg = '#F6F3EC'
                                   elsif val_down contains 'cream' or val_down contains 'ivory'
                                     assign swatch_bg = '#F3EFE6'
+                                  elsif val_down contains 'oatmeal' or val_down contains 'natural'
+                                    assign swatch_bg = '#E3D8C5'
+                                  elsif val_down contains 'beige' or val_down contains 'linen'
+                                    assign swatch_bg = '#D7C4A7'
                                   elsif val_down contains 'taupe'
                                     assign swatch_bg = '#9A8E83'
+                                  elsif val_down contains 'dark gray' or val_down contains 'dark grey' or val_down contains 'charcoal'
+                                    assign swatch_bg = '#43464B'
+                                  elsif val_down contains 'light gray' or val_down contains 'light grey'
+                                    assign swatch_bg = '#C9C7C2'
+                                  elsif val_down contains 'grey' or val_down contains 'gray'
+                                    assign swatch_bg = '#969695'
                                   elsif val_down contains 'sage' or val_down contains 'olive'
-                                    assign swatch_bg = '#8E9B87'
+                                    assign swatch_bg = '#9CA899'
+                                  elsif val_down contains 'green'
+                                    assign swatch_bg = '#6E8B74'
                                   elsif val_down contains 'navy'
                                     assign swatch_bg = '#27374D'
-                                  elsif val_down contains 'charcoal'
-                                    assign swatch_bg = '#43464B'
-                                  elsif val_down contains 'grey' or val_down contains 'gray'
-                                    assign swatch_bg = '#B5B2AC'
+                                  elsif val_down contains 'blue'
+                                    assign swatch_bg = '#6A8CAF'
                                   elsif val_down contains 'white'
                                     assign swatch_bg = '#FFFFFF'
                                   elsif val_down contains 'black'
                                     assign swatch_bg = '#222222'
-                                  elsif val_down contains 'brown' or val_down contains 'walnut' or val_down contains 'wood'
+                                  elsif val_down contains 'walnut' or val_down contains 'dark wood'
+                                    assign swatch_bg = '#5E4637'
+                                  elsif val_down contains 'oak' or val_down contains 'bamboo'
+                                    assign swatch_bg = '#C8A97E'
+                                  elsif val_down contains 'brown' or val_down contains 'wood'
                                     assign swatch_bg = '#7A5C48'
+                                  elsif val_down contains 'terracotta'
+                                    assign swatch_bg = '#B86B4B'
                                   elsif val_down contains 'sand' or val_down contains 'tan' or val_down contains 'khaki'
                                     assign swatch_bg = '#C78354'
-                                  elsif val_down contains 'blue'
-                                    assign swatch_bg = '#6A8CAF'
-                                  elsif val_down contains 'green'
-                                    assign swatch_bg = '#6E8B74'
                                   elsif val_down contains 'pink' or val_down contains 'blush'
                                     assign swatch_bg = '#DFB6B2'
                                   endif
@@ -596,23 +630,33 @@
                                   assign is_disabled = true
                                 endif
                               -%}
-                              <li class="zs-cg-swatch-item">
-                                <input
-                                  type="checkbox"
-                                  class="zs-cg-swatch-input"
-                                  id="{{ input_id }}"
-                                  name="{{ value.param_name }}"
-                                  value="{{ value.value | escape }}"
-                                  {% if value.active %}checked{% endif %}
-                                  {% if is_disabled %}disabled{% endif %}
-                                >
+                              <li class="zs-cg-filter-item">
                                 <label
                                   for="{{ input_id }}"
-                                  class="zs-cg-swatch-btn {% if is_disabled %}is-disabled{% endif %}"
-                                  title="{{ value.label | escape }} ({{ value.count }})"
-                                  aria-label="{{ value.label | escape }} ({{ value.count }})"
-                                  style="{% if swatch_img != blank %}background-image:url('{{ swatch_img }}');{% else %}background-color:{{ swatch_bg }};{% endif %}"
-                                ></label>
+                                  class="zs-cg-checkbox {% if is_disabled %}is-disabled{% endif %}"
+                                >
+                                  <input
+                                    type="checkbox"
+                                    class="zs-cg-checkbox__input"
+                                    id="{{ input_id }}"
+                                    name="{{ value.param_name }}"
+                                    value="{{ value.value | escape }}"
+                                    {% if value.active %}checked{% endif %}
+                                    {% if is_disabled %}disabled{% endif %}
+                                  >
+                                  <span class="zs-cg-checkbox__box" aria-hidden="true">
+                                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                                      <path d="M1.5 4L3.8 6.3L8.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                  </span>
+                                  <span
+                                    class="zs-cg-checkbox__swatch"
+                                    aria-hidden="true"
+                                    style="{% if swatch_img != blank %}background-image:url('{{ swatch_img }}');{% else %}background-color:{{ swatch_bg }};{% endif %}"
+                                  ></span>
+                                  <span class="zs-cg-checkbox__label">{{ value.label | escape }}</span>
+                                  <span class="zs-cg-checkbox__count">({{ value.count }})</span>
+                                </label>
                               </li>
                             {%- endfor -%}
                           </ul>
@@ -809,6 +853,12 @@
       "type": "checkbox",
       "id": "enable_filtering",
       "label": "Enable filtering",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "expand_all_filters",
+      "label": "Expand all filter groups by default",
       "default": true
     },
     {

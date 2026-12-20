@@ -198,6 +198,16 @@
   word-break: break-word;
 }
 
+.zs-cg-checkbox__swatch {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(110, 85, 76, 0.25);
+  background-size: cover;
+  background-position: center;
+}
+
 .zs-cg-checkbox__count {
   font-size: 0.8125rem;
   font-weight: 300;
