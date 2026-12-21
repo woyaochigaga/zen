@@ -1,0 +1,257 @@
+{
+  "sections": {
+    "promo_banner": {
+      "type": "zs-collection-promo-banner",
+      "settings": {
+        "show_breadcrumb": true,
+        "breadcrumb_label": "Linen Closet",
+        "eyebrow": "Shop by Room",
+        "heading": "Linen Closet Storage & Organizers",
+        "seo_h_tag": "h1",
+        "show_discount": false,
+        "discount_text": "",
+        "description": "<p>Save shelf space, keep matching sheet sets together and protect seasonal bedding from dust with our linen closet storage solutions.</p>",
+        "show_promo_period": false,
+        "promo_period": "",
+        "image_alt": "Organized linen closet with bed sheet organizers, storage bins and baskets",
+        "banner_radius": 14,
+        "banner_bg_color": "#F5F1EA",
+        "accent_color": "#C78354"
+      }
+    },
+    "product_grid": {
+      "type": "zs-collection-product-grid",
+      "settings": {
+        "heading": "Shop Linen Closet Storage",
+        "seo_h_tag": "h2",
+        "products_number": 24,
+        "columns_desktop": "4",
+        "columns_mobile": "2",
+        "enable_filtering": true,
+        "expand_all_filters": true,
+        "sidebar_title": "Linen Closet",
+        "enable_sorting": true,
+        "card_radius": 10,
+        "badge_radius": 4,
+        "input_radius": 8,
+        "button_radius": 50,
+        "show_secondary_image": true,
+        "show_discount_badge": true,
+        "badge_bg_color": "#C78354",
+        "badge_text_color": "#F5F1EA",
+        "show_rating": true,
+        "show_quick_add": true,
+        "show_swatches": true
+      }
+    },
+    "linen_solutions": {
+      "type": "zs-collection-solutions-columns",
+      "blocks": {
+        "sol_1": {
+          "type": "solution_item",
+          "settings": {
+            "placeholder_label": "Sheet Organizers Image",
+            "title": "Keep Sheet Sets Together",
+            "description": "<p>Store fitted sheets, flat sheets and matching pillowcases in one organizer so you can find the right set without unpacking the entire shelf.</p>",
+            "image_alt": "Bed sheet organizers keeping complete sheet sets together"
+          }
+        },
+        "sol_2": {
+          "type": "solution_item",
+          "settings": {
+            "placeholder_label": "Bulky Bedding Bins Image",
+            "title": "Store Bulky Bedding",
+            "description": "<p>Use spacious linen closet storage boxes to contain comforters, blankets and seasonal bedding while keeping dust away.</p>",
+            "image_alt": "Large fabric storage boxes storing bulky bedding and comforters"
+          }
+        },
+        "sol_3": {
+          "type": "solution_item",
+          "settings": {
+            "placeholder_label": "Open Linen Baskets Image",
+            "title": "Keep Everyday Linens Within Reach",
+            "description": "<p>Use open linen closet baskets for hand towels, washcloths and pillowcases that you reach for regularly.</p>",
+            "image_alt": "Open linen closet baskets holding towels and everyday linens"
+          }
+        }
+      },
+      "block_order": [
+        "sol_1",
+        "sol_2",
+        "sol_3"
+      ],
+      "settings": {
+        "hide_section": false,
+        "heading": "Linen Closet Storage Solutions",
+        "seo_h_tag": "h2",
+        "columns_desktop": "3",
+        "image_radius": 14
+      }
+    },
+    "shop_by_room": {
+      "type": "zs-collection-cards-grid",
+      "blocks": {
+        "room_kitchen": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/kitchen",
+            "match_handle": "kitchen",
+            "title": "Kitchen",
+            "image_alt": "Kitchen storage solutions"
+          }
+        },
+        "room_bedroom": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/bedroom",
+            "match_handle": "bedroom",
+            "title": "Bedroom",
+            "image_alt": "Bedroom storage solutions"
+          }
+        },
+        "room_laundry": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/laundry-bathroom",
+            "match_handle": "laundry-bathroom",
+            "title": "Laundry & Bathroom",
+            "image_alt": "Laundry and bathroom storage solutions"
+          }
+        },
+        "room_living": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/living-workspace",
+            "match_handle": "living-workspace",
+            "title": "Living & Workspace",
+            "image_alt": "Living and workspace storage solutions"
+          }
+        },
+        "room_nursery": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/nursery-storage",
+            "match_handle": "nursery-storage",
+            "title": "Baby & Nursery",
+            "image_alt": "Baby and nursery storage solutions"
+          }
+        },
+        "room_linen_closet": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/linen-closet",
+            "match_handle": "linen-closet",
+            "title": "Linen Closet",
+            "image_alt": "Linen closet storage solutions"
+          }
+        }
+      },
+      "block_order": [
+        "room_kitchen",
+        "room_bedroom",
+        "room_laundry",
+        "room_living",
+        "room_nursery",
+        "room_linen_closet"
+      ],
+      "settings": {
+        "hide_section": false,
+        "heading": "Shop by Room",
+        "seo_h_tag": "h2",
+        "heading_style": "decorated",
+        "columns_desktop": "6",
+        "mobile_layout": "scroll",
+        "current_collection_mode": "no_link",
+        "image_ratio": "4-5",
+        "card_radius": 14,
+        "section_bg": "#FAF8F5"
+      }
+    },
+    "faqs": {
+      "type": "zs-collection-faqs",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What are the best linen closet organizers for sheets, towels and blankets?",
+            "answer": "<p>Choose organizers based on what you need to store. Bed sheet organizers keep matching sheet sets together, larger storage boxes accommodate bulky blankets and comforters, and open baskets provide convenient access to smaller everyday linens.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What size linen closet storage bins should I buy?",
+            "answer": "<p>Measure the width, depth and height of your shelves, leaving enough clearance to pull out the bins or open their lids. Choose smaller bins for pillowcases and hand towels, and larger containers for blankets and comforters. Check the dimensions on each product page before purchasing.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can your bed sheet organizers hold king and queen size sheet sets?",
+            "answer": "<p>Yes. Each bed sheet organizer measures 15.0 × 4.5 × 12.6 inches and is designed to hold one complete King or Queen sheet set, including a fitted sheet, a flat sheet and two pillowcases. Actual storage capacity may vary depending on fabric thickness and folding method.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which linen closet storage boxes are best for bulky comforters and blankets?",
+            "answer": "<p>For bulky bedding, we recommend our 66L fabric storage boxes, measuring 19.7 × 15.7 × 13.0 inches. Their spacious design is ideal for storing thick quilts, comforters and extra blankets, keeping your bedding neatly organized and protected from dust.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Should I choose open baskets or storage boxes with lids?",
+            "answer": "<p>Open baskets are ideal for items you use frequently, such as hand towels and washcloths. Storage boxes with lids are better suited to spare bedding and seasonal linens that need protection from dust. Choose a combination based on how often you access each item.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I stack your linen closet storage bins to save space?",
+            "answer": "<p>Yes. Our linen closet storage bins with steel frames, storage boxes with PP board support and bed sheet organizers can be stacked to maximize vertical storage space.</p><p>For stable stacking, place the storage bins on a flat, level shelf, position heavier items at the bottom and distribute the weight evenly inside each bin.</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I buy a complete linen closet organizer set?",
+            "answer": "<p>Yes. Our bedding storage sets combine bed sheet organizers with larger storage boxes, allowing you to organize matching sheet sets, blankets and seasonal bedding in one coordinated storage system.</p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your return and exchange policy?",
+            "answer": "<p>We accept returns for eligible items within 30 days of purchase, provided they are unused and in their original packaging. Customers cover return shipping for personal reasons. For damaged, defective or incorrect items, please contact us within 7 days of delivery. Approved refunds are processed within 10 business days of inspection.</p><p>For exchange options and full details, please refer to our <a href=\"/policies/refund-policy\">Return Policy and Refund Policy</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8"
+      ],
+      "settings": {
+        "hide_section": false,
+        "heading": "Linen Closet Storage FAQs",
+        "seo_h_tag": "h2",
+        "open_first": false,
+        "single_open": false,
+        "enable_schema": true
+      }
+    }
+  },
+  "order": [
+    "promo_banner",
+    "product_grid",
+    "linen_solutions",
+    "shop_by_room",
+    "faqs"
+  ]
+}

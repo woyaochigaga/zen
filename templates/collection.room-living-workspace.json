@@ -1,0 +1,180 @@
+{
+  "sections": {
+    "promo_banner": {
+      "type": "zs-collection-promo-banner",
+      "settings": {
+        "show_breadcrumb": true,
+        "breadcrumb_label": "Living & Workspace",
+        "eyebrow": "Shop by Room",
+        "heading": "Living & Workspace Storage",
+        "seo_h_tag": "h1",
+        "show_discount": false,
+        "discount_text": "",
+        "description": "<p>Keep throws, magazines and home office supplies tidy with tufted storage ottomans, lidded boxes and shelf baskets.</p>",
+        "show_promo_period": false,
+        "promo_period": "",
+        "image_alt": "Living room storage ottomans and open shelf baskets",
+        "banner_radius": 14,
+        "banner_bg_color": "#F5F1EA",
+        "accent_color": "#C78354"
+      }
+    },
+    "product_grid": {
+      "type": "zs-collection-product-grid",
+      "settings": {
+        "heading": "Shop Living & Workspace Storage",
+        "seo_h_tag": "h2",
+        "products_number": 24,
+        "columns_desktop": "4",
+        "columns_mobile": "2",
+        "enable_filtering": true,
+        "expand_all_filters": true,
+        "sidebar_title": "Living & Workspace",
+        "enable_sorting": true,
+        "card_radius": 10,
+        "badge_radius": 4,
+        "input_radius": 8,
+        "button_radius": 50,
+        "show_secondary_image": true,
+        "show_discount_badge": true,
+        "badge_bg_color": "#C78354",
+        "badge_text_color": "#F5F1EA",
+        "show_rating": true,
+        "show_quick_add": true,
+        "show_swatches": true
+      }
+    },
+    "room_solutions": {
+      "type": "zs-material-seo-split",
+      "settings": {
+        "hide_section": false,
+        "image_position": "right",
+        "placeholder_label": "Living & Workspace Scene Image",
+        "heading": "Living & Workspace Solutions for Every Need",
+        "seo_h_tag": "h2",
+        "image_alt": "Living room storage ottomans and open shelf baskets",
+        "description": "<p>Combine extra seating with hidden storage using square or bench ottomans, and bring calm order to open bookcases and desks with neutral fabric bins and baskets.</p>",
+        "section_bg": "#FFFFFF",
+        "card_radius": 0,
+        "image_radius": 14
+      }
+    },
+    "shop_by_room": {
+      "type": "zs-collection-cards-grid",
+      "blocks": {
+        "room_kitchen": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/kitchen",
+            "match_handle": "kitchen",
+            "title": "Kitchen",
+            "image_alt": "Kitchen storage solutions"
+          }
+        },
+        "room_bedroom": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/bedroom",
+            "match_handle": "bedroom",
+            "title": "Bedroom",
+            "image_alt": "Bedroom storage solutions"
+          }
+        },
+        "room_laundry": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/laundry-bathroom",
+            "match_handle": "laundry-bathroom",
+            "title": "Laundry & Bathroom",
+            "image_alt": "Laundry and bathroom storage solutions"
+          }
+        },
+        "room_living": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/living-workspace",
+            "match_handle": "living-workspace",
+            "title": "Living & Workspace",
+            "image_alt": "Living and workspace storage solutions"
+          }
+        },
+        "room_nursery": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/nursery-storage",
+            "match_handle": "nursery-storage",
+            "title": "Baby & Nursery",
+            "image_alt": "Baby and nursery storage solutions"
+          }
+        },
+        "room_linen_closet": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/linen-closet",
+            "match_handle": "linen-closet",
+            "title": "Linen Closet",
+            "image_alt": "Linen closet storage solutions"
+          }
+        }
+      },
+      "block_order": [
+        "room_kitchen",
+        "room_bedroom",
+        "room_laundry",
+        "room_living",
+        "room_nursery",
+        "room_linen_closet"
+      ],
+      "settings": {
+        "hide_section": false,
+        "heading": "Shop by Room",
+        "seo_h_tag": "h2",
+        "heading_style": "decorated",
+        "columns_desktop": "6",
+        "mobile_layout": "scroll",
+        "current_collection_mode": "no_link",
+        "image_ratio": "4-5",
+        "card_radius": 14,
+        "section_bg": "#FAF8F5"
+      }
+    },
+    "faqs": {
+      "type": "zs-collection-faqs",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What can I store inside a storage ottoman?",
+            "answer": "<p>Storage ottomans are great for throw blankets, pillows, board games, magazines and everyday living room clutter while doubling as footrests or extra seating.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do storage ottomans fold flat for moving or storage?",
+            "answer": "<p>Yes, our collapsible storage ottomans fold flat quickly when not in use. Check each product page for weight capacity and exact measurements.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2"
+      ],
+      "settings": {
+        "hide_section": false,
+        "heading": "Living & Workspace Storage FAQs",
+        "seo_h_tag": "h2",
+        "open_first": false,
+        "single_open": false,
+        "enable_schema": true
+      }
+    }
+  },
+  "order": [
+    "promo_banner",
+    "product_grid",
+    "room_solutions",
+    "shop_by_room",
+    "faqs"
+  ]
+}

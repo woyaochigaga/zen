@@ -1,0 +1,199 @@
+{
+  "sections": {
+    "promo_banner": {
+      "type": "zs-collection-promo-banner",
+      "settings": {
+        "show_breadcrumb": true,
+        "breadcrumb_label": "",
+        "eyebrow": "Shop by Category",
+        "heading": "",
+        "seo_h_tag": "h1",
+        "show_discount": false,
+        "discount_text": "",
+        "description": "",
+        "show_promo_period": false,
+        "promo_period": "",
+        "banner_radius": 14,
+        "banner_bg_color": "#F5F1EA",
+        "accent_color": "#C78354"
+      }
+    },
+    "product_grid": {
+      "type": "zs-collection-product-grid",
+      "settings": {
+        "heading": "",
+        "seo_h_tag": "h2",
+        "products_number": 24,
+        "columns_desktop": "4",
+        "columns_mobile": "2",
+        "enable_filtering": true,
+        "expand_all_filters": true,
+        "excluded_filter_labels": "Product Type",
+        "enable_sorting": true,
+        "card_radius": 10,
+        "badge_radius": 4,
+        "input_radius": 8,
+        "button_radius": 50,
+        "show_secondary_image": true,
+        "show_discount_badge": true,
+        "badge_bg_color": "#C78354",
+        "badge_text_color": "#F5F1EA",
+        "show_rating": true,
+        "show_quick_add": true,
+        "show_swatches": true
+      }
+    },
+    "seo_content": {
+      "type": "zs-material-seo-split",
+      "settings": {
+        "hide_section": false,
+        "image_position": "left",
+        "placeholder_label": "Lifestyle Image",
+        "eyebrow": "About This Category",
+        "heading": "Smart Home Storage Made Simple",
+        "seo_h_tag": "h2",
+        "description": "<p>Add category-specific SEO content highlighting product features, sizing tips, materials and room pairings here. This block can be edited independently or hidden per collection.</p>",
+        "section_bg": "#FFFFFF",
+        "card_radius": 0,
+        "image_radius": 14
+      }
+    },
+    "faqs": {
+      "type": "zs-collection-faqs",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I choose the right size for my space?",
+            "answer": "<p>Measure the width, depth and height of your shelf, drawer or closet before ordering, and allow extra clearance for lids, handles or pulling items out comfortably.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I care for and clean these organizers?",
+            "answer": "<p>Care instructions depend on the product material. Fabric organizers can generally be spot cleaned gently, while wooden pieces can be wiped with a soft cloth. Refer to each product page for specific details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2"
+      ],
+      "settings": {
+        "hide_section": false,
+        "heading": "Frequently Asked Questions",
+        "seo_h_tag": "h2",
+        "open_first": false,
+        "single_open": false,
+        "enable_schema": true
+      }
+    },
+    "explore_categories": {
+      "type": "zs-collection-cards-grid",
+      "blocks": {
+        "cat_boxes": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/storage-boxes-baskets",
+            "match_handle": "storage-boxes-baskets",
+            "title": "Storage Boxes & Baskets",
+            "image_alt": "Storage boxes and baskets"
+          }
+        },
+        "cat_drawers": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/drawer-organizers",
+            "match_handle": "drawer-organizers",
+            "title": "Drawer Organizers",
+            "image_alt": "Drawer organizers"
+          }
+        },
+        "cat_ottomans": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/storage-ottomans",
+            "match_handle": "storage-ottomans",
+            "title": "Storage Ottomans",
+            "image_alt": "Storage ottomans"
+          }
+        },
+        "cat_hampers": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/laundry-hampers",
+            "match_handle": "laundry-hampers",
+            "title": "Laundry Hampers",
+            "image_alt": "Laundry hampers"
+          }
+        },
+        "cat_dish": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/dish-storage-containers",
+            "match_handle": "dish-storage-containers",
+            "title": "Dish Storage Containers",
+            "image_alt": "Dish storage containers"
+          }
+        },
+        "cat_toys": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/toy-storage-organizers",
+            "match_handle": "toy-storage-organizers",
+            "title": "Toy Storage Organizers",
+            "image_alt": "Toy storage organizers"
+          }
+        },
+        "cat_bookshelves": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/kids-bookshelves",
+            "match_handle": "kids-bookshelves",
+            "title": "Kids Bookshelves",
+            "image_alt": "Kids bookshelves"
+          }
+        },
+        "cat_kids_closet": {
+          "type": "collection_card",
+          "settings": {
+            "custom_url": "/collections/kids-closet-organizers",
+            "match_handle": "kids-closet-organizers",
+            "title": "Kids Closet Organizers",
+            "image_alt": "Kids closet organizers"
+          }
+        }
+      },
+      "block_order": [
+        "cat_boxes",
+        "cat_drawers",
+        "cat_ottomans",
+        "cat_hampers",
+        "cat_dish",
+        "cat_toys",
+        "cat_bookshelves",
+        "cat_kids_closet"
+      ],
+      "settings": {
+        "hide_section": false,
+        "heading": "Explore Our Storage Solutions",
+        "seo_h_tag": "h2",
+        "heading_style": "plain",
+        "columns_desktop": "4",
+        "mobile_layout": "grid-2",
+        "current_collection_mode": "hide",
+        "image_ratio": "4-3",
+        "card_radius": 14,
+        "section_bg": "#FAF8F5"
+      }
+    }
+  },
+  "order": [
+    "promo_banner",
+    "product_grid",
+    "seo_content",
+    "faqs",
+    "explore_categories"
+  ]
+}
