@@ -1,0 +1,293 @@
+{% comment %}
+  ZenStorage 集合页通用分类卡片网格（同时服务 Shop by Room 6 列 & Explore Our Storage Solutions 4 列）
+  特性：
+  - 支持带两侧装饰细线标题（—— SHOP BY ROOM ——）与普通居中标题
+  - 支持桌面端 6 列 / 4 列，移动端横滑 / 2 列网格
+  - 支持自动识别当前集合页：保留展示不设自链（Rooms）/ 自动排除当前分类（Categories）/ 正常链接
+  - 图片悬停微放大、圆角可自定义，分类名称为可抓取 HTML 文本（不加 Icon）
+{% endcomment %}
+
+{{ 'zs-collection-pages.css' | asset_url | stylesheet_tag }}
+
+{%- unless section.settings.hide_section or section.blocks.size == 0 -%}
+  {%- liquid
+    assign heading_tag = section.settings.seo_h_tag | default: 'h2'
+    assign cols_desktop = section.settings.columns_desktop | default: '6'
+    assign mobile_layout = section.settings.mobile_layout | default: 'scroll'
+    assign current_mode = section.settings.current_collection_mode | default: 'no_link'
+    assign img_ratio = section.settings.image_ratio | default: '4-5'
+    assign current_handle = ''
+    if collection != blank
+      assign current_handle = collection.handle | downcase | strip
+    endif
+  -%}
+
+  <section
+    class="zs-cp-scope zs-cp-cg-wrap"
+    style="
+      --zs-cg-sec-bg: {{ section.settings.section_bg | default: '#FFFFFF' }};
+      --zs-cg-card-radius: {{ section.settings.card_radius | default: 14 }}px;
+    "
+  >
+    <div class="container--large">
+      {%- if section.settings.heading != blank -%}
+        {%- if section.settings.heading_style == 'decorated' -%}
+          <div class="zs-cp-cg-head zs-cp-cg-head--decorated">
+            <span class="zs-cp-cg-head__line" aria-hidden="true"></span>
+            <{{ heading_tag }} class="zs-cp-cg-head__title zs-cp-cg-head__title--upper">
+              {{ section.settings.heading | escape }}
+            </{{ heading_tag }}>
+            <span class="zs-cp-cg-head__line" aria-hidden="true"></span>
+          </div>
+        {%- else -%}
+          <div class="zs-cp-cg-head">
+            <{{ heading_tag }} class="zs-cp-cg-head__title">
+              {{ section.settings.heading | escape }}
+            </{{ heading_tag }}>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+
+      <div class="zs-cp-cg-grid zs-cp-cg-grid--cols-{{ cols_desktop }} zs-cp-cg-grid--m-{{ mobile_layout }}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign b_col = block.settings.collection
+            assign b_url = b_col.url | default: block.settings.custom_url | default: '#'
+            assign b_title = block.settings.title | default: b_col.title | default: 'Collection'
+            assign b_img = block.settings.image | default: b_col.image
+            assign b_alt = block.settings.image_alt | default: b_img.alt | default: b_title
+            assign b_match = block.settings.match_handle | downcase | strip
+            assign b_col_handle = ''
+            if b_col != blank
+              assign b_col_handle = b_col.handle | downcase | strip
+            endif
+
+            assign is_current = false
+            if current_handle != blank
+              if b_col_handle == current_handle or b_match == current_handle
+                assign is_current = true
+              endif
+            endif
+            if is_current == false and block.settings.custom_url != blank and request.path == block.settings.custom_url
+              assign is_current = true
+            endif
+
+            if is_current and current_mode == 'hide'
+              continue
+            endif
+          -%}
+
+          <div class="zs-cp-cg-item" {{ block.shopify_attributes }}>
+            {%- if is_current and current_mode == 'no_link' -%}
+              <div class="zs-cp-cg-card is-current" aria-current="page">
+                <div class="zs-cp-cg-card__media zs-cp-cg-card__media--ratio-{{ img_ratio }}">
+                  {%- if b_img != blank -%}
+                    {{
+                      b_img
+                      | image_url: width: 800
+                      | image_tag:
+                        widths: '320, 480, 640, 800',
+                        sizes: '(max-width: 767px) 45vw, 18vw',
+                        loading: 'lazy',
+                        alt: b_alt,
+                        class: 'zs-cp-cg-card__img'
+                    }}
+                  {%- else -%}
+                    <div class="zs-cp-cg-card__placeholder" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                        <circle cx="8.5" cy="9.5" r="1.5"></circle>
+                        <path d="M21 15l-5-5L5 20"></path>
+                      </svg>
+                    </div>
+                  {%- endif -%}
+                </div>
+                <span class="zs-cp-cg-card__label">{{ b_title | escape }}</span>
+              </div>
+            {%- else -%}
+              <a href="{{ b_url }}" class="zs-cp-cg-card">
+                <div class="zs-cp-cg-card__media zs-cp-cg-card__media--ratio-{{ img_ratio }}">
+                  {%- if b_img != blank -%}
+                    {{
+                      b_img
+                      | image_url: width: 800
+                      | image_tag:
+                        widths: '320, 480, 640, 800',
+                        sizes: '(max-width: 767px) 45vw, 18vw',
+                        loading: 'lazy',
+                        alt: b_alt,
+                        class: 'zs-cp-cg-card__img'
+                    }}
+                  {%- else -%}
+                    <div class="zs-cp-cg-card__placeholder" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                        <circle cx="8.5" cy="9.5" r="1.5"></circle>
+                        <path d="M21 15l-5-5L5 20"></path>
+                      </svg>
+                    </div>
+                  {%- endif -%}
+                </div>
+                <span class="zs-cp-cg-card__label">{{ b_title | escape }}</span>
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "ZS Collection Cards Grid",
+  "class": "zs-collection-cards-grid",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_section",
+      "label": "Hide section",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Shop by Room"
+    },
+    {
+      "type": "select",
+      "id": "seo_h_tag",
+      "label": "Heading tag",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "heading_style",
+      "label": "Heading style",
+      "options": [
+        { "value": "decorated", "label": "Uppercase with side lines" },
+        { "value": "plain", "label": "Standard centered heading" }
+      ],
+      "default": "decorated"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "6", "label": "6 columns" },
+        { "value": "4", "label": "4 columns" }
+      ],
+      "default": "6"
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile layout",
+      "options": [
+        { "value": "scroll", "label": "Horizontal scroll" },
+        { "value": "grid-2", "label": "2-column grid" }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "select",
+      "id": "current_collection_mode",
+      "label": "Current collection card behavior",
+      "options": [
+        { "value": "no_link", "label": "Show card without self-link" },
+        { "value": "hide", "label": "Hide current collection card" },
+        { "value": "link", "label": "Keep normal link" }
+      ],
+      "default": "no_link"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Card image aspect ratio",
+      "options": [
+        { "value": "4-5", "label": "Portrait (4:5)" },
+        { "value": "4-3", "label": "Landscape (4:3)" },
+        { "value": "1-1", "label": "Square (1:1)" }
+      ],
+      "default": "4-5"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card image corner radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collection card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "url",
+          "id": "custom_url",
+          "label": "Fallback URL when collection is not set"
+        },
+        {
+          "type": "text",
+          "id": "match_handle",
+          "label": "Collection handle for current-page check"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card title",
+          "default": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom card image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZS Collection Cards Grid",
+      "blocks": [
+        { "type": "collection_card" },
+        { "type": "collection_card" },
+        { "type": "collection_card" },
+        { "type": "collection_card" }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["password"]
+  }
+}
+{% endschema %}

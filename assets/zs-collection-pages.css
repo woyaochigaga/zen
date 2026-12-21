@@ -744,3 +744,330 @@
     gap: 10px;
   }
 }
+
+/* ==========================================================================
+   07. Collection Cards Grid（Shop by Room 6 列 & Explore Categories 4 列）
+   ========================================================================== */
+
+.zs-cp-cg-wrap {
+  background-color: var(--zs-cg-sec-bg, #FFFFFF);
+  padding-top: clamp(36px, 5vw, 64px);
+  padding-bottom: clamp(28px, 4vw, 52px);
+}
+
+.zs-cp-cg-head {
+  margin-bottom: clamp(20px, 3vw, 32px);
+  text-align: center;
+}
+
+.zs-cp-cg-head--decorated {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.zs-cp-cg-head__line {
+  flex: 1 1 auto;
+  max-width: 140px;
+  height: 1px;
+  background-color: var(--zs-border);
+}
+
+.zs-cp-cg-head__title {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--zs-black);
+}
+
+.zs-cp-cg-head__title--upper {
+  font-size: clamp(1.1875rem, 1.8vw, 1.5rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.zs-cp-cg-grid {
+  display: grid;
+  gap: 20px 16px;
+}
+
+.zs-cp-cg-grid--cols-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.zs-cp-cg-grid--cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+
+.zs-cp-cg-item {
+  min-width: 0;
+}
+
+.zs-cp-cg-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  color: var(--zs-black);
+  text-decoration: none;
+}
+
+.zs-cp-cg-card__media {
+  position: relative;
+  width: 100%;
+  border-radius: var(--zs-cg-card-radius, 14px);
+  overflow: hidden;
+  background-color: #EAE4DA;
+}
+
+.zs-cp-cg-card__media--ratio-4-5 {
+  aspect-ratio: 4 / 5;
+}
+
+.zs-cp-cg-card__media--ratio-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.zs-cp-cg-card__media--ratio-1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+.zs-cp-cg-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.zs-cp-cg-card:hover .zs-cp-cg-card__img {
+    transform: scale(1.04);
+  }
+}
+
+.zs-cp-cg-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--zs-taupe);
+  opacity: 0.6;
+}
+
+.zs-cp-cg-card__placeholder svg {
+  width: 34px;
+  height: 34px;
+}
+
+.zs-cp-cg-card__label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--zs-black);
+  transition: color 160ms ease;
+}
+
+a.zs-cp-cg-card:hover .zs-cp-cg-card__label {
+  color: var(--zs-sand);
+}
+
+.zs-cp-cg-card.is-current .zs-cp-cg-card__media {
+  box-shadow: 0 0 0 2px var(--zs-sand);
+}
+
+.zs-cp-cg-card.is-current .zs-cp-cg-card__label {
+  color: var(--zs-sand);
+}
+
+@media screen and (max-width: 1023px) {
+  .zs-cp-cg-grid--cols-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .zs-cp-cg-grid--cols-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .zs-cp-cg-head__line {
+    max-width: 48px;
+  }
+
+  .zs-cp-cg-grid--m-scroll {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .zs-cp-cg-grid--m-scroll .zs-cp-cg-item {
+    flex: 0 0 44%;
+    scroll-snap-align: start;
+  }
+
+  .zs-cp-cg-grid--m-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+
+  .zs-cp-cg-card__label {
+    font-size: 0.875rem;
+  }
+}
+
+/* ==========================================================================
+   08. Solutions Columns Grid（Linen Closet 等 3 栏图文解决方案）
+   ========================================================================== */
+
+.zs-cp-sol-wrap {
+  padding-top: clamp(32px, 4.5vw, 56px);
+  padding-bottom: clamp(20px, 3vw, 36px);
+}
+
+.zs-cp-sol__heading {
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--zs-black);
+}
+
+.zs-cp-sol-grid {
+  display: grid;
+  gap: 28px 24px;
+  align-items: start;
+}
+
+.zs-cp-sol-grid--cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.zs-cp-sol-grid--cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.zs-cp-sol-grid--cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.zs-cp-sol-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.zs-cp-sol-card__media-link {
+  display: block;
+  text-decoration: none;
+}
+
+.zs-cp-sol-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--zs-sol-img-radius, 14px);
+  overflow: hidden;
+  background-color: #EAE4DA;
+}
+
+.zs-cp-sol-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .zs-cp-sol-card:hover .zs-cp-sol-card__img {
+    transform: scale(1.035);
+  }
+}
+
+.zs-cp-sol-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  color: var(--zs-taupe);
+  text-align: center;
+}
+
+.zs-cp-sol-card__placeholder svg {
+  width: 38px;
+  height: 38px;
+  opacity: 0.6;
+}
+
+.zs-cp-sol-card__placeholder span {
+  font-size: 0.8125rem;
+  font-weight: 300;
+}
+
+.zs-cp-sol-card__title {
+  margin: 16px 0 8px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--zs-black);
+}
+
+.zs-cp-sol-card__title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.zs-cp-sol-card__title a:hover {
+  color: var(--zs-sand);
+}
+
+.zs-cp-sol-card__desc {
+  font-size: 0.9375rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(51, 51, 51, 0.86);
+}
+
+.zs-cp-sol-card__desc p {
+  margin: 0;
+}
+
+.zs-cp-sol-card__desc a {
+  color: var(--zs-sand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 400;
+}
+
+@media screen and (max-width: 1023px) {
+  .zs-cp-sol-grid--cols-3,
+  .zs-cp-sol-grid--cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .zs-cp-sol-grid--cols-2,
+  .zs-cp-sol-grid--cols-3,
+  .zs-cp-sol-grid--cols-4 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
