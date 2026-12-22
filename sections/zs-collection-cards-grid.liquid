@@ -27,6 +27,7 @@
     style="
       --zs-cg-sec-bg: {{ section.settings.section_bg | default: '#FFFFFF' }};
       --zs-cg-card-radius: {{ section.settings.card_radius | default: 14 }}px;
+      --zs-cg-heading-weight: {{ section.settings.heading_weight | default: '700' }};
     "
   >
     <div class="container--large">
@@ -175,6 +176,17 @@
         { "value": "plain", "label": "Standard centered heading" }
       ],
       "default": "decorated"
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading font weight",
+      "options": [
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "SemiBold (600)" },
+        { "value": "700", "label": "Bold (700)" }
+      ],
+      "default": "700"
     },
     {
       "type": "select",

@@ -5,7 +5,7 @@
       "settings": {
         "show_breadcrumb": true,
         "breadcrumb_label": "Linen Closet",
-        "eyebrow": "Shop by Room",
+        "eyebrow": "",
         "heading": "Linen Closet Storage & Organizers",
         "seo_h_tag": "h1",
         "show_discount": false,
@@ -14,8 +14,11 @@
         "show_promo_period": false,
         "promo_period": "",
         "image_alt": "Organized linen closet with bed sheet organizers, storage bins and baskets",
-        "banner_radius": 14,
-        "banner_bg_color": "#F5F1EA",
+        "banner_radius": 0,
+        "show_border": false,
+        "enable_gradient_blend": true,
+        "banner_min_height": 220,
+        "banner_bg_color": "#F7F1E7",
         "accent_color": "#C78354"
       }
     },
@@ -159,6 +162,7 @@
         "heading": "Shop by Room",
         "seo_h_tag": "h2",
         "heading_style": "decorated",
+        "heading_weight": "700",
         "columns_desktop": "6",
         "mobile_layout": "scroll",
         "current_collection_mode": "no_link",

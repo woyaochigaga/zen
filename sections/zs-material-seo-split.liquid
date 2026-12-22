@@ -25,7 +25,7 @@
       --zs-split-img-radius: {{ section.settings.image_radius | default: 14 }}px;
     "
   >
-    <div class="zs-cp-split {% if img_pos == 'right' %}zs-cp-split--image-right{% endif %}">
+    <div class="zs-cp-split {% if img_pos == 'right' %}zs-cp-split--image-right{% endif %} {% if section.settings.layout_style == 'integrated' %}zs-cp-split--integrated{% endif %} {% if section.settings.layout_style == 'integrated' and section.settings.enable_gradient_blend %}zs-cp-split--blend{% endif %}">
       <div class="zs-cp-split__media">
         {%- if img_obj != blank -%}
           {{
@@ -134,6 +134,22 @@
     {
       "type": "header",
       "content": "Style & Corner Radius"
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Layout style",
+      "options": [
+        { "value": "split", "label": "Separate image & text columns" },
+        { "value": "integrated", "label": "Unified banner block (seamless background)" }
+      ],
+      "default": "split"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_gradient_blend",
+      "label": "Soft gradient edge blend (integrated style)",
+      "default": true
     },
     {
       "type": "color",

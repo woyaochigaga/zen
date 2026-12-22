@@ -5,7 +5,7 @@
       "settings": {
         "show_breadcrumb": true,
         "breadcrumb_label": "Bedroom",
-        "eyebrow": "Shop by Room",
+        "eyebrow": "",
         "heading": "Bedroom Storage & Organizers",
         "seo_h_tag": "h1",
         "show_discount": false,
@@ -14,9 +14,12 @@
         "show_promo_period": false,
         "promo_period": "",
         "image_alt": "Bedroom closet organizers, drawer dividers and storage ottomans",
-        "banner_radius": 14,
-        "banner_bg_color": "#F5F1EA",
-        "accent_color": "#C78354"
+        "banner_radius": 0,
+        "banner_bg_color": "#F7F1E7",
+        "accent_color": "#C78354",
+        "show_border": false,
+        "enable_gradient_blend": true,
+        "banner_min_height": 220
       }
     },
     "product_grid": {
@@ -54,9 +57,11 @@
         "seo_h_tag": "h2",
         "image_alt": "Bedroom closet organizers, drawer dividers and storage ottomans",
         "description": "<p>Keep seasonal clothes, bed sheets, accessories and spare blankets neatly sorted across closets, dressers and bedside spaces with coordinated fabric organizers.</p>",
-        "section_bg": "#FFFFFF",
+        "section_bg": "#F8F3EC",
         "card_radius": 0,
-        "image_radius": 14
+        "image_radius": 0,
+        "layout_style": "integrated",
+        "enable_gradient_blend": true
       }
     },
     "shop_by_room": {
@@ -135,7 +140,8 @@
         "current_collection_mode": "no_link",
         "image_ratio": "4-5",
         "card_radius": 14,
-        "section_bg": "#FAF8F5"
+        "section_bg": "#FAF8F5",
+        "heading_weight": "700"
       }
     },
     "faqs": {

@@ -16,7 +16,10 @@
         "image_alt": "Coordinated home storage sets and closet bundles",
         "banner_radius": 14,
         "banner_bg_color": "#F5F1EA",
-        "accent_color": "#C78354"
+        "accent_color": "#C78354",
+        "show_border": true,
+        "enable_gradient_blend": false,
+        "banner_min_height": 360
       }
     },
     "product_grid": {

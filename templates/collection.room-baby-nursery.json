@@ -5,7 +5,7 @@
       "settings": {
         "show_breadcrumb": true,
         "breadcrumb_label": "Baby & Nursery",
-        "eyebrow": "Shop by Room",
+        "eyebrow": "",
         "heading": "Baby & Nursery Storage",
         "seo_h_tag": "h1",
         "show_discount": false,
@@ -14,8 +14,11 @@
         "show_promo_period": false,
         "promo_period": "",
         "image_alt": "Baby and nursery storage organizers, toy racks and bookshelves",
-        "banner_radius": 14,
-        "banner_bg_color": "#F5F1EA",
+        "banner_radius": 0,
+        "show_border": false,
+        "enable_gradient_blend": true,
+        "banner_min_height": 220,
+        "banner_bg_color": "#F7F1E7",
         "accent_color": "#C78354"
       }
     },
@@ -54,9 +57,11 @@
         "seo_h_tag": "h2",
         "image_alt": "Nursery storage solutions for baby clothes, toys and books",
         "description": "<p>Find practical nursery storage solutions for baby clothes, blankets, toys and books. Use a nursery closet organizer to sort clothing by size and season, a baby storage organizer to keep daily essentials within reach, and toy storage racks and bookshelves to create an organized play area.</p>",
-        "section_bg": "#FFFFFF",
+        "layout_style": "integrated",
+        "enable_gradient_blend": true,
+        "section_bg": "#F8F3EC",
         "card_radius": 0,
-        "image_radius": 14
+        "image_radius": 0
       }
     },
     "shop_by_room": {
@@ -130,6 +135,7 @@
         "heading": "Shop by Room",
         "seo_h_tag": "h2",
         "heading_style": "decorated",
+        "heading_weight": "700",
         "columns_desktop": "6",
         "mobile_layout": "scroll",
         "current_collection_mode": "no_link",
