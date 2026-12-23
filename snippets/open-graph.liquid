@@ -4,10 +4,7 @@
   assign og_type = 'website'
   assign og_description = page_description | default: shop.description | default: shop.name
 
-  if request.page_type == 'index'
-    assign og_title = 'ZenStorage | Linen Organizers for Closets, Drawers & Home'
-    assign og_description = 'Linen-look organizers for US homes, including sheet boxes, drawer organizers, baskets, and hampers. Ships from the US. Free shipping on orders $49+ after discounts.'
-  elsif request.page_type == 'product'
+  if request.page_type == 'product'
     assign og_type = 'product'
   elsif request.page_type == 'article'
     assign og_type = 'article'

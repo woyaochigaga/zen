@@ -1,0 +1,41 @@
+{%- comment -%}首屏使用独立移动端裁图，浏览器只请求当前视口对应的图片。{%- endcomment -%}
+{%- liquid
+  assign hero = section.settings.image | default: section.settings.mobile_image
+  assign mobile = section.settings.mobile_image
+  assign alt = section.settings.alt | default: hero.alt | default: ''
+-%}
+<section class="zs-home-hero" style="--hero-bg: {{ section.settings.background }}; --hero-text: {{ section.settings.text_color }};">
+  {%- if hero != blank -%}
+    <picture>
+      {%- if mobile != blank -%}
+        <source media="(max-width: 767px)" sizes="100vw"
+          srcset="{{ mobile | image_url: width: 480 }} 480w, {{ mobile | image_url: width: 800 }} 800w, {{ mobile | image_url: width: 1200 }} 1200w">
+      {%- endif -%}
+      {{ hero | image_url: width: 2880 | image_tag: widths: '640, 960, 1280, 1600, 1920, 2400, 2880', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: alt }}
+    </picture>
+  {%- endif -%}
+  <div class="container--large zs-home-hero__copy">
+    <h1>{{ section.settings.heading | default: page_title | escape }}</h1>
+    {%- if section.settings.description != blank -%}
+      <p>{{ section.settings.description | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZS 首页首屏",
+  "enabled_on": { "templates": ["index"] },
+  "limit": 1,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "桌面场景图（建议左侧留白）" },
+    { "type": "image_picker", "id": "mobile_image", "label": "手机场景图（可选）" },
+    { "type": "text", "id": "alt", "label": "图片描述" },
+    { "type": "text", "id": "heading", "label": "首页主标题 H1", "default": "Organization and Storage Solutions for Home" },
+    { "type": "textarea", "id": "description", "label": "简介", "default": "Turn cluttered closets, crowded drawers and messy shelves into organized spaces where everything has its place." },
+    { "type": "color", "id": "background", "label": "底色", "default": "#F5F1EA" },
+    { "type": "color", "id": "text_color", "label": "文字颜色", "default": "#333333" }
+  ],
+  "presets": [{ "name": "ZS 首页首屏" }]
+}
+{% endschema %}

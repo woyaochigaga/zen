@@ -1,0 +1,272 @@
+/* 首页独立变量，保留主题容器宽度与字体设置。 */
+.template-index #main {
+  --zs-home-ink: #333;
+  --zs-home-sand: #c78354;
+  --zs-home-taupe: #6e554c;
+  --zs-home-linen: #f5f1ea;
+  --zs-home-space: clamp(36px, 5%, 80px);
+  --zs-home-title: 2rem;
+  --zs-home-gap: 20px;
+}
+
+.zs-home-hero,
+.zs-home-split,
+.zs-home-band {
+  color: var(--zs-home-ink);
+  font-family: Rubik, var(--font-stack-body-primary);
+  line-height: 1.65;
+}
+
+.zs-home-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  background: var(--hero-bg);
+  color: var(--hero-text);
+}
+
+.zs-home-hero:has(picture) {
+  min-height: clamp(360px, 58svh, 690px);
+}
+
+.zs-home-hero picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* 只淡化文案覆盖的左侧区域，保留右侧实物原色。 */
+@media (min-width: 768px) {
+  .zs-home-hero picture::after {
+    content: "";
+    position: absolute;
+    inset: 0 53% 0 0;
+    background-color: var(--hero-bg);
+    box-shadow: 2rem 0 5rem 3rem var(--hero-bg);
+    opacity: .84;
+  }
+}
+
+.zs-home-hero img,
+.zs-home-split__media > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zs-home-hero__copy {
+  width: 100%;
+  padding-block: 64px;
+}
+
+.zs-home-hero h1,
+.zs-home-split h2,
+.zs-home-band h2,
+.template-index .zs-cp-related__title {
+  margin: 0;
+  font: 500 var(--zs-home-title)/1.22 var(--font-stack-headings-primary);
+  color: inherit;
+  letter-spacing: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.zs-home-hero h1 {
+  font-size: 3rem;
+  max-width: min(48%, 21ch);
+  line-height: 1.13;
+}
+
+.zs-home-hero p {
+  max-width: min(43%, 46ch);
+  margin: 20px 0 0;
+  font-size: 1.125rem;
+}
+
+.zs-home-band,
+.template-index .zs-cp-related {
+  margin-block: var(--zs-home-space);
+}
+
+.zs-home-band h2,
+.template-index .zs-cp-related__title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+/* 两个图文区共用一套比例，长文案可以撑高整行。 */
+.zs-home-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--split-bg);
+}
+
+.zs-home-split__media {
+  position: relative;
+  min-height: min(37vw, 660px);
+}
+
+.zs-home-split__media > * {
+  position: absolute;
+  inset: 0;
+}
+
+.zs-home-split__copy {
+  max-width: 650px;
+  padding: clamp(32px, 9%, 88px);
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+
+.zs-home-split__copy p {
+  margin: 16px 0 0;
+}
+
+.zs-home-split__copy .zs-home-kicker {
+  margin: 0 0 12px;
+  color: var(--zs-home-taupe);
+  font-size: .8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.zs-home-price s {
+  margin-right: 10px;
+  color: var(--zs-home-taupe);
+}
+
+.zs-home-price strong {
+  font-size: 1.5rem;
+}
+
+.zs-home-split .zs-home-link {
+  display: inline-flex;
+  justify-content: center;
+  margin-top: 24px;
+  padding: 12px 28px;
+  border: 1px solid var(--zs-home-sand);
+  border-radius: 99px;
+  background: var(--zs-home-sand);
+  color: var(--zs-home-linen);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .2s, background .2s;
+}
+
+.zs-home-link:is(:hover, :focus-visible) {
+  color: var(--zs-home-taupe);
+  background: transparent;
+}
+
+.zs-home-tiles,
+.zs-home-clips {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 5), minmax(0, 1fr));
+  gap: var(--zs-home-gap);
+}
+
+.zs-home-clips {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.zs-home-tiles--rooms { --columns: 6; }
+.zs-home-tiles--categories { --columns: 8; }
+.zs-home-tiles--materials { --columns: 2; --ratio: 4 / 3; }
+
+.zs-home-tile {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  text-align: center;
+  font-family: var(--font-stack-headings-primary);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: inherit;
+}
+
+.zs-home-tile > :is(img, svg),
+.zs-home-clip > :is(video, svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio, 1);
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: var(--zs-home-linen);
+}
+
+.zs-home-tile:hover { color: var(--zs-home-taupe); }
+.zs-home-tile:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.zs-home-clip { --ratio: 9 / 16; min-width: 0; }
+
+.zs-home-clip__product {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-block: 12px;
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+
+.zs-home-clip__product img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+}
+
+.template-index [id$="__zs_benefits"] .grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.template-index [id$="__zs_benefits"] .text-font--primary {
+  font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+  .template-index #main { --zs-home-title: 1.625rem; --zs-home-gap: 14px; }
+  .zs-home-hero h1 { font-size: 2.25rem; }
+  .zs-home-tiles--rooms { --columns: 3; }
+  .zs-home-tiles--categories { --columns: 4; }
+  .zs-home-clips {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .zs-home-clip {
+    flex: 0 0 min(68%, 280px);
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .template-index #main { --zs-home-title: 1.5rem; --zs-home-gap: 12px; }
+  .zs-home-hero:has(picture) { min-height: auto; }
+  .zs-home-hero picture {
+    position: static;
+    height: clamp(168px, 31svh, 340px);
+  }
+  .zs-home-hero__copy { padding-block: 26px; }
+  .zs-home-hero h1 { font-size: 1.875rem; max-width: none; }
+  .zs-home-hero p { font-size: 1rem; max-width: none; margin-top: 12px; }
+  .zs-home-band h2,
+  .template-index .zs-cp-related__title { margin-bottom: 20px; }
+  .zs-home-split { grid-template-columns: 1fr; }
+  .zs-home-split__media { aspect-ratio: 4 / 3; }
+  .zs-home-split__copy { padding: 28px 20px 32px; }
+  .zs-home-tiles--rooms { --columns: 2; }
+  .zs-home-tiles--categories { gap: 14px 6px; font-size: .75rem; line-height: 1.35; }
+  .zs-home-tiles--materials { --columns: 1; }
+  .zs-home-tile { gap: 8px; font-size: inherit; }
+
+  /* 只覆盖首页热卖区，保留集合页推荐商品的横滑。 */
+  .template-index [id$="__zs_benefits"] .grid,
+  .template-index .zs-cp-related__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+    overflow: visible;
+  }
+}

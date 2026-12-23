@@ -9,6 +9,336 @@
  */
 {
   "sections": {
+    "zs_hero": {
+      "type": "zs-home-hero",
+      "settings": {
+        "image": "shopify://shop_images/7-32.jpg",
+        "heading": "Organization and Storage Solutions for Home",
+        "description": "Turn cluttered closets, crowded drawers and messy shelves into organized spaces where everything has its place."
+      }
+    },
+    "zs_categories": {
+      "type": "zs-home-collections",
+      "disabled": true,
+      "blocks": {
+        "categories1": {
+          "type": "entry",
+          "settings": {
+            "title": "Storage Boxes & Baskets",
+            "collection": "linen-closet"
+          }
+        },
+        "categories2": {
+          "type": "entry",
+          "settings": {
+            "title": "Drawer Organizers"
+          }
+        },
+        "categories3": {
+          "type": "entry",
+          "settings": {
+            "title": "Dish Storage Containers"
+          }
+        },
+        "categories4": {
+          "type": "entry",
+          "settings": {
+            "title": "Toy Storage Organizers",
+            "collection": "nursery-storage"
+          }
+        },
+        "categories5": {
+          "type": "entry",
+          "settings": {
+            "title": "Kids Bookshelves",
+            "collection": "nursery-storage"
+          }
+        },
+        "categories6": {
+          "type": "entry",
+          "settings": {
+            "title": "Kids Closet Organization",
+            "collection": "nursery-storage"
+          }
+        },
+        "categories7": {
+          "type": "entry",
+          "settings": {
+            "title": "Storage Ottomans"
+          }
+        },
+        "categories8": {
+          "type": "entry",
+          "settings": {
+            "title": "Laundry Hampers"
+          }
+        }
+      },
+      "block_order": [
+        "categories1",
+        "categories2",
+        "categories3",
+        "categories4",
+        "categories5",
+        "categories6",
+        "categories7",
+        "categories8"
+      ],
+      "settings": {
+        "layout": "categories"
+      }
+    },
+    "zs_bestsellers": {
+      "type": "zs-collection-related-products",
+      "settings": {
+        "heading": "Best Selling Home Organizers",
+        "seo_h_tag": "h2",
+        "heading_alignment": "center",
+        "fallback_collection": "best-sellers",
+        "products_limit": 8,
+        "show_placeholders": false,
+        "card_radius": 8,
+        "badge_radius": 4
+      }
+    },
+    "zs_bundle": {
+      "type": "zs-home-split",
+      "settings": {
+        "eyebrow": "Get Organized and Save More",
+        "heading": "Storage Sets for a More Organized Home",
+        "description": "<p>Save more when you shop for storage sets. Organize bedding, drawers and everyday essentials with coordinated storage solutions at better value.</p>",
+        "product": "linen-closet-organizer-set-6-piece",
+        "show_price": true,
+        "button": "Shop Storage Sets"
+      }
+    },
+    "zs_materials": {
+      "type": "zs-home-collections",
+      "disabled": true,
+      "blocks": {
+        "materials1": {
+          "type": "entry",
+          "settings": {
+            "title": "Linen Storage",
+            "collection": "linen-storage"
+          }
+        },
+        "materials2": {
+          "type": "entry",
+          "settings": {
+            "title": "Wooden Storage",
+            "collection": "wooden-storage"
+          }
+        }
+      },
+      "block_order": [
+        "materials1",
+        "materials2"
+      ],
+      "settings": {
+        "layout": "materials",
+        "heading": "Shop by Material"
+      }
+    },
+    "zs_rooms": {
+      "type": "zs-home-collections",
+      "blocks": {
+        "rooms1": {
+          "type": "entry",
+          "settings": {
+            "title": "Kitchen",
+            "collection": "kitchen"
+          }
+        },
+        "rooms2": {
+          "type": "entry",
+          "settings": {
+            "title": "Bedroom",
+            "collection": "bedroom"
+          }
+        },
+        "rooms3": {
+          "type": "entry",
+          "settings": {
+            "title": "Laundry & Bathroom",
+            "collection": "laundry-bathroom"
+          }
+        },
+        "rooms4": {
+          "type": "entry",
+          "settings": {
+            "title": "Living & Workspace",
+            "collection": "living-workspace"
+          }
+        },
+        "rooms5": {
+          "type": "entry",
+          "settings": {
+            "title": "Baby & Nursery",
+            "collection": "nursery-storage"
+          }
+        },
+        "rooms6": {
+          "type": "entry",
+          "settings": {
+            "title": "Linen Closet",
+            "collection": "linen-closet"
+          }
+        }
+      },
+      "block_order": [
+        "rooms1",
+        "rooms2",
+        "rooms3",
+        "rooms4",
+        "rooms5",
+        "rooms6"
+      ],
+      "settings": {
+        "layout": "rooms",
+        "heading": "Storage Solutions for Every Room"
+      }
+    },
+    "zs_videos": {
+      "type": "zs-home-video",
+      "disabled": true,
+      "blocks": {
+        "clip1": {
+          "type": "clip",
+          "settings": {}
+        },
+        "clip2": {
+          "type": "clip",
+          "settings": {}
+        },
+        "clip3": {
+          "type": "clip",
+          "settings": {}
+        },
+        "clip4": {
+          "type": "clip",
+          "settings": {}
+        },
+        "clip5": {
+          "type": "clip",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "clip1",
+        "clip2",
+        "clip3",
+        "clip4",
+        "clip5"
+      ],
+      "settings": {
+        "heading": "See It in Real Homes"
+      }
+    },
+    "zs_story": {
+      "type": "zs-home-split",
+      "settings": {
+        "image": "shopify://shop_images/Home-About_US_5759d8d8-6756-412e-a739-52a9e440819e.png",
+        "eyebrow": "Our Philosophy",
+        "heading": "Simplify your space, Amplify your life",
+        "description": "<p>We believe good storage starts with understanding what needs to be stored. Every material and design detail serves a purpose. When your space is in harmony, life feels different. Not just tidier, but lighter.</p>",
+        "button": "Our Story",
+        "link": "shopify://pages/about-us",
+        "background": "#F8F4F2"
+      }
+    },
+    "zs_benefits": {
+      "type": "text-columns-icons",
+      "blocks": {
+        "benefit0": {
+          "type": "image",
+          "settings": {
+            "icon": "like-hand",
+            "title": "500K+",
+            "caption": "Households Served",
+            "seo_h_tag": "span",
+            "color_icons_main": "#6e554c"
+          }
+        },
+        "benefit1": {
+          "type": "image",
+          "settings": {
+            "icon": "time",
+            "title": "10+",
+            "caption": "Years of Storage Expertise",
+            "seo_h_tag": "span",
+            "color_icons_main": "#6e554c"
+          }
+        },
+        "benefit2": {
+          "type": "image",
+          "settings": {
+            "icon": "shipping-truck",
+            "title": "Free Shipping",
+            "caption": "On Eligible U.S. Orders",
+            "seo_h_tag": "span",
+            "color_icons_main": "#6e554c"
+          }
+        },
+        "benefit3": {
+          "type": "image",
+          "settings": {
+            "icon": "open-box",
+            "title": "30 Day Returns",
+            "caption": "On Eligible Items",
+            "seo_h_tag": "span",
+            "color_icons_main": "#6e554c"
+          }
+        }
+      },
+      "block_order": [
+        "benefit0",
+        "benefit1",
+        "benefit2",
+        "benefit3"
+      ],
+      "settings": {
+        "style": "grid",
+        "layout": "grid-4 grid-portable-3 grid-lap-2 grid-palm-1",
+        "heading": "",
+        "subheading": "",
+        "hide_borders": true,
+        "opacity_on_hover": false,
+        "remove_bottom_margin": true
+      }
+    },
+    "zs_blog": {
+      "type": "zs-home-blog",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "summary": {
+          "type": "summary",
+          "settings": {
+            "excerpt_limit": 24
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Read More"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "summary",
+        "button"
+      ],
+      "settings": {
+        "heading": "Home Storage and Organization Tips",
+        "article_1": "news/linen-closet-zones-and-labels",
+        "article_2": "news/keep-king-sheets-from-exploding-on-the-shelf",
+        "article_3": "news/small-closet-organization-ideas-the-one-rule-that-changes-everything"
+      }
+    },
     "newsletter_pMVcfV": {
       "type": "newsletter",
       "disabled": true,
@@ -41,47 +371,6 @@
         "seo_h_tag": "h2"
       }
     },
-    "slideshow_3XFJxi": {
-      "type": "slideshow",
-      "blocks": {
-        "image_KxAPyH": {
-          "type": "image",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/141.png",
-            "caption": "",
-            "title": "",
-            "link": "",
-            "button_label": "",
-            "open_in_new_window": false,
-            "color_background_main": "rgba(0,0,0,0)",
-            "color_text_main": "rgba(0,0,0,0)",
-            "seo_h_tag": "h2"
-          }
-        }
-      },
-      "block_order": [
-        "image_KxAPyH"
-      ],
-      "name": "t:sections.bundle-extra-words.sections.slideshow.name",
-      "settings": {
-        "desktop_height": "40vh",
-        "mobile_height": "40vh",
-        "is_auto_height": true,
-        "autorotate_enable": false,
-        "autorotate_interval": 5,
-        "is_fullwidth": true,
-        "alignment": "horizontal-left align-content--vertical-bottom",
-        "caption_size": "text-size--large",
-        "title_size": "heading-size--regular",
-        "spacing": 18,
-        "width": "100%",
-        "text_blend_mode": "normal",
-        "button_style": "solid",
-        "border_radius": 0,
-        "remove_margin": true
-      }
-    },
     "bad1f478-44f7-460a-82d8-392d8886d0fd": {
       "type": "marquee",
       "blocks": {
@@ -106,280 +395,6 @@
         "color_text_main": "#c58257",
         "remove_top_margin": true,
         "remove_bottom_margin": false
-      }
-    },
-    "slideshow_HxHHyK": {
-      "type": "slideshow",
-      "blocks": {
-        "image_AewTUT": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/7-31.jpg",
-            "caption": "",
-            "title": "",
-            "link": "shopify://collections/best-sellers",
-            "button_label": "Shop Best Sellers",
-            "open_in_new_window": false,
-            "color_background_main": "#fffcf8",
-            "color_text_main": "#fffcf8",
-            "seo_h_tag": "h4"
-          }
-        },
-        "image_6FatG7": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/7-32.jpg",
-            "caption": "",
-            "title": "",
-            "link": "shopify://products/linen-type-cloth-foldable-sheet-storage-box-king-queen-size-with-window-and-label-gray-4-pack",
-            "button_label": "Explore Now",
-            "open_in_new_window": false,
-            "color_background_main": "#ffffff",
-            "color_text_main": "#ffffff",
-            "seo_h_tag": "h2"
-          }
-        },
-        "image_9Pmnh9": {
-          "type": "image",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/20260707-112626.jpg",
-            "caption": "",
-            "title": "",
-            "link": "",
-            "button_label": "",
-            "open_in_new_window": false,
-            "color_background_main": "rgba(0,0,0,0)",
-            "color_text_main": "rgba(0,0,0,0)",
-            "seo_h_tag": "h2"
-          }
-        },
-        "image_GL3q8H": {
-          "type": "image",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/7-34.jpg",
-            "caption": "",
-            "title": "",
-            "link": "shopify://products/stackable-clothes-bedding-storage-bins-with-lids-clear-front-window-side-pockets",
-            "button_label": "Shop Now",
-            "open_in_new_window": true,
-            "color_background_main": "rgba(0,0,0,0)",
-            "color_text_main": "#ffffff",
-            "seo_h_tag": "h2"
-          }
-        },
-        "image_dmm4VV": {
-          "type": "image",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/7-35.jpg",
-            "caption": "",
-            "title": "",
-            "link": "shopify://products/square-fabric-storage-ottoman-footrest-stool",
-            "button_label": "Shop Now",
-            "open_in_new_window": true,
-            "color_background_main": "rgba(0,0,0,0)",
-            "color_text_main": "#ffffff",
-            "seo_h_tag": "h2"
-          }
-        },
-        "image_6Cqggb": {
-          "type": "image",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/20260721-115327.jpg",
-            "caption": "",
-            "title": "",
-            "link": "shopify://products/long-fabric-storage-ottoman-bench-for-bedroom-entryway-flat-top",
-            "button_label": "Shop Now",
-            "open_in_new_window": true,
-            "color_background_main": "rgba(0,0,0,0)",
-            "color_text_main": "#ffffff",
-            "seo_h_tag": "h2"
-          }
-        }
-      },
-      "block_order": [
-        "image_AewTUT",
-        "image_6FatG7",
-        "image_9Pmnh9",
-        "image_GL3q8H",
-        "image_dmm4VV",
-        "image_6Cqggb"
-      ],
-      "settings": {
-        "desktop_height": "40vh",
-        "mobile_height": "40vh",
-        "is_auto_height": true,
-        "autorotate_enable": false,
-        "autorotate_interval": 9,
-        "is_fullwidth": true,
-        "alignment": "horizontal-left align-content--vertical-bottom",
-        "caption_size": "text-size--small",
-        "title_size": "heading-size--large",
-        "spacing": 18,
-        "width": "60%",
-        "text_blend_mode": "normal",
-        "button_style": "solid",
-        "border_radius": 14,
-        "remove_margin": true
-      }
-    },
-    "a2fc738d-a3ef-4d4c-a4b8-23e75b776a2d": {
-      "type": "text-columns-icons",
-      "blocks": {
-        "952fefed-52fc-4548-99ec-18780f45edd4": {
-          "type": "image",
-          "settings": {
-            "icon": "like-hand",
-            "crop": false,
-            "title": "Free U.S. Shipping",
-            "caption": "On orders $49+ after discounts.",
-            "link": "shopify://pages/shipping-policy",
-            "open_in_new_window": false,
-            "color_background_main": "rgba(0,0,0,0)",
-            "color_icons_main": "rgba(0,0,0,0)",
-            "color_text_main": "#000000",
-            "color_borders_main": "rgba(0,0,0,0)",
-            "seo_h_tag": "h3"
-          }
-        },
-        "template--16437919940841__a2fc738d-a3ef-4d4c-a4b8-23e75b776a2d-16653952481cdb62be-0": {
-          "type": "image",
-          "settings": {
-            "icon": "earth-globe",
-            "crop": false,
-            "title": "Ships from a U.S. Warehouse",
-            "caption": "Orders process in 1–2 business days.",
-            "link": "shopify://pages/shipping-policy",
-            "open_in_new_window": false,
-            "color_background_main": "rgba(0,0,0,0)",
-            "color_icons_main": "rgba(0,0,0,0)",
-            "color_text_main": "rgba(0,0,0,0)",
-            "color_borders_main": "rgba(0,0,0,0)",
-            "seo_h_tag": "h3"
-          }
-        },
-        "image_VpyK8w": {
-          "type": "image",
-          "settings": {
-            "icon": "helpline",
-            "crop": true,
-            "title": "30-Day Returns",
-            "caption": "Available on eligible items.",
-            "link": "shopify://pages/return-policy",
-            "open_in_new_window": false,
-            "color_background_main": "rgba(0,0,0,0)",
-            "color_icons_main": "rgba(0,0,0,0)",
-            "color_text_main": "rgba(0,0,0,0)",
-            "color_borders_main": "rgba(0,0,0,0)",
-            "seo_h_tag": "h3"
-          }
-        },
-        "image_dmdWKX": {
-          "type": "image",
-          "settings": {
-            "icon": "star",
-            "crop": true,
-            "title": "Secure Checkout",
-            "caption": "Protected payment processing.",
-            "link": "",
-            "open_in_new_window": false,
-            "color_background_main": "rgba(0,0,0,0)",
-            "color_icons_main": "rgba(0,0,0,0)",
-            "color_text_main": "rgba(0,0,0,0)",
-            "color_borders_main": "rgba(0,0,0,0)",
-            "seo_h_tag": "h3"
-          }
-        }
-      },
-      "block_order": [
-        "952fefed-52fc-4548-99ec-18780f45edd4",
-        "template--16437919940841__a2fc738d-a3ef-4d4c-a4b8-23e75b776a2d-16653952481cdb62be-0",
-        "image_VpyK8w",
-        "image_dmdWKX"
-      ],
-      "settings": {
-        "heading": "",
-        "subheading": "",
-        "section_heading_size": "text-size--regular",
-        "section_heading_layout": "section-heading--left section-heading--one-row",
-        "cta_label": "",
-        "cta_url": "",
-        "style": "slider",
-        "layout": "grid-4 grid-portable-2 grid-lap-2 grid-palm-2",
-        "border_radius": 10,
-        "hide_borders": true,
-        "opacity_on_hover": false,
-        "section_background_color": "#f8f4f2",
-        "section_background_gradient": "",
-        "section_heading_color": "rgba(0,0,0,0)",
-        "gutter_decrease": true,
-        "remove_bottom_margin": true,
-        "seo_h_tag": "h2"
-      }
-    },
-    "16624574747e3c27ed": {
-      "type": "featured-collection",
-      "blocks": {
-        "price_jpeAL9": {
-          "type": "price",
-          "settings": {}
-        },
-        "quick_buy_PfzL4t": {
-          "type": "quick_buy",
-          "settings": {
-            "show_only_available": true,
-            "variant_default": true,
-            "show_price": true,
-            "unavailable_variants": "hide"
-          }
-        },
-        "166245747472ac4f44-1": {
-          "type": "title",
-          "settings": {}
-        },
-        "0afd2c9a-1791-493a-b735-5227fad1b0bd": {
-          "type": "rating",
-          "settings": {}
-        },
-        "dc22df2a-d6cb-4072-83c2-34f86732db6b": {
-          "type": "icons",
-          "settings": {}
-        },
-        "66b08189-b941-4f66-8a0c-b3f48e68738d": {
-          "type": "product_link",
-          "disabled": true,
-          "settings": {
-            "button_label": "View product"
-          }
-        }
-      },
-      "block_order": [
-        "price_jpeAL9",
-        "quick_buy_PfzL4t",
-        "166245747472ac4f44-1",
-        "0afd2c9a-1791-493a-b735-5227fad1b0bd",
-        "dc22df2a-d6cb-4072-83c2-34f86732db6b",
-        "66b08189-b941-4f66-8a0c-b3f48e68738d"
-      ],
-      "settings": {
-        "heading": "Best Sellers",
-        "subheading": "Most-loved storage picks.",
-        "section_heading_size": "text-size--large",
-        "section_heading_layout": "section-heading--left section-heading--two-rows",
-        "show_view_all": true,
-        "layout": "grid-4 grid-portable-3 grid-lap-2",
-        "layout_mobile": "grid-palm-2",
-        "products_number": 6,
-        "collection": "best-sellers",
-        "section_background_color": "rgba(0,0,0,0)",
-        "section_background_gradient": "",
-        "section_heading_color": "rgba(0,0,0,0)",
-        "gutter_decrease": false,
-        "remove_bottom_margin": false,
-        "seo_h_tag": "h2"
       }
     },
     "1664890690ce59ddd2": {
@@ -465,59 +480,6 @@
         "gutter_decrease": true,
         "remove_bottom_margin": false,
         "seo_h_tag": "h3"
-      }
-    },
-    "collection_list_3gzBwF": {
-      "type": "collection-list",
-      "blocks": {
-        "collection_mGYhG6": {
-          "type": "collection",
-          "settings": {
-            "collection": "fabric",
-            "image": "shopify://shop_images/SHOP_BY_MATERIAL-1.png"
-          }
-        },
-        "collection_HcMAcc": {
-          "type": "collection",
-          "settings": {
-            "collection": "linen-type-cloth",
-            "image": "shopify://shop_images/SHOP_BY_MATERIAL-2.png"
-          }
-        }
-      },
-      "block_order": [
-        "collection_mGYhG6",
-        "collection_HcMAcc"
-      ],
-      "settings": {
-        "heading": "SHOP BY MATERIAL",
-        "subheading": "",
-        "section_heading_size": "text-size--large",
-        "section_heading_layout": "section-heading--left section-heading--one-row",
-        "show_view_all": true,
-        "style": "grid",
-        "layout": "grid-2 grid-palm-2",
-        "image_aspect_ratio": "1",
-        "image_border_radius": 2,
-        "section_background_color": "rgba(0,0,0,0)",
-        "section_background_gradient": "",
-        "section_heading_color": "rgba(0,0,0,0)",
-        "gutter_decrease": true,
-        "remove_bottom_margin": false,
-        "seo_h_tag": "h2"
-      }
-    },
-    "image_fk3ney": {
-      "type": "image",
-      "name": "t:sections.local-extra-words.sections.image-section.name",
-      "settings": {
-        "image": "shopify://shop_images/7-34.jpg",
-        "image_border_radius": 0,
-        "link": "shopify://products/stackable-clothes-bedding-storage-bins-with-lids-clear-front-window-side-pockets",
-        "open_in_new_window": false,
-        "image_size": "fullwidth",
-        "remove_top_margin": false,
-        "remove_bottom_margin": false
       }
     },
     "1662457498c47086cb": {
@@ -709,21 +671,6 @@
         "seo_h_tag": "h2"
       }
     },
-    "16643494714910a616": {
-      "type": "newsletter",
-      "settings": {
-        "title": "Get $10 Off Your First Order",
-        "text": "<p>Join our email list and get $10 off your first order of $49+. Use code <strong>WELCOME10</strong> at checkout.</p><p>Free U.S. shipping applies when your order total is $49+ after discounts. New email subscribers only. One use per customer.</p>",
-        "is_fullwidth": true,
-        "color_background_main": "#fffcf8",
-        "color_text_main": "#6b5047",
-        "color_borders_main": "rgba(0,0,0,0)",
-        "gutter_decrease": false,
-        "remove_margin": false,
-        "remove_bottom_margin": true,
-        "seo_h_tag": "h3"
-      }
-    },
     "contact_form_Y63pxU": {
       "type": "contact-form",
       "blocks": {
@@ -791,21 +738,24 @@
     }
   },
   "order": [
+    "zs_hero",
+    "zs_categories",
+    "zs_bestsellers",
+    "zs_bundle",
+    "zs_materials",
+    "zs_rooms",
+    "zs_videos",
+    "zs_story",
+    "zs_benefits",
+    "zs_blog",
     "newsletter_pMVcfV",
     "custom_liquid_6BbCBa",
-    "slideshow_3XFJxi",
     "bad1f478-44f7-460a-82d8-392d8886d0fd",
-    "slideshow_HxHHyK",
-    "a2fc738d-a3ef-4d4c-a4b8-23e75b776a2d",
-    "16624574747e3c27ed",
     "1664890690ce59ddd2",
-    "collection_list_3gzBwF",
-    "image_fk3ney",
     "1662457498c47086cb",
     "video_NQ8q77",
     "1664361270539656a3",
     "166266065378da2b75",
-    "16643494714910a616",
     "contact_form_Y63pxU",
     "17822897793b3d717d"
   ]

@@ -50,15 +50,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       {%- endif -%}
     {%- endcapture -%}
   
+    {%- comment -%}首页沿用后台 SEO 标题，避免重复拼接品牌名。{%- endcomment -%}
     {%- if request.page_type == 'index' -%}
-      <title>ZenStorage | Linen Organizers for Closets, Drawers &amp; Home</title>
+      <title>{{ page_title | default: shop.name | escape }}</title>
     {%- else -%}
       <title>{{ seo_title }}</title>
     {%- endif -%}
-  
-    {%- if request.page_type == 'index' -%}
-      <meta name="description" content="Linen-look organizers for US homes, including sheet boxes, drawer organizers, baskets, and hampers. Ships from the US. Free shipping on orders $49+ after discounts.">
-    {%- elsif page_description -%}
+
+    {%- if page_description -%}
       <meta name="description" content="{{ page_description | escape }}">
     {%- endif -%}
   
@@ -85,6 +84,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {%- render 'head-preloader' -%}
   
     {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {%- if request.page_type == 'index' -%}
+      {{ 'zs-home.css' | asset_url | stylesheet_tag }}
+    {%- endif -%}
   
     {{ content_for_header }}
   
@@ -175,9 +177,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     {{ 'component-product-variants.css' | asset_url | stylesheet_tag }}
 
     <main id="main" class="main-content">
-      {%- if request.page_type == 'index' -%}
-        <h1 class="visually-hidden">Your Home Should Feel Like a Place to Breathe</h1>
-      {%- endif -%}
       {{ content_for_layout }}
     </main>
   
