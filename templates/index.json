@@ -140,6 +140,33 @@
     },
     "zs_bundle": {
       "type": "zs-home-split",
+      "blocks": {
+        "box_pin": {
+          "type": "hotspot",
+          "settings": {
+            "product": "linen-type-cloth-foldable-sheet-storage-box-king-queen-size-with-window-and-label-gray-4-pack",
+            "x": 26,
+            "y": 30
+          }
+        },
+        "set_pin": {
+          "type": "hotspot",
+          "settings": {
+            "product": "linen-closet-organizer-set-6-piece",
+            "x": 54,
+            "y": 56
+          }
+        },
+        "drawer_pin": {
+          "type": "hotspot",
+          "settings": {
+            "product": "zenstorage-baby-dresser-drawer-organizer",
+            "x": 74,
+            "y": 74
+          }
+        }
+      },
+      "block_order": ["box_pin", "set_pin", "drawer_pin"],
       "settings": {
         "eyebrow": "Get Organized and Save More",
         "heading": "Storage Sets for a More Organized Home",

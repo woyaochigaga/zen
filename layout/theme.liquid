@@ -86,6 +86,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {{ 'theme.css' | asset_url | stylesheet_tag }}
     {%- if request.page_type == 'index' -%}
       {{ 'zs-home.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'zs-home.js' | asset_url }}" defer></script>
     {%- endif -%}
   
     {{ content_for_header }}

@@ -17,7 +17,7 @@
         assign mobile = slide.mobile_image
         assign alt = slide.alt | default: hero.alt | default: ''
       -%}
-      <div class="zs-home-hero" {% if i > 0 %}{{ block.shopify_attributes }}{% endif %}>
+      <div class="zs-home-hero" {% if i > 0 %}{{ block.shopify_attributes }}{% else %}data-active{% endif %}>
         <picture>
           {%- if hero != blank -%}
             {%- if mobile != blank -%}
@@ -46,6 +46,7 @@
   </div>
   {% if section.blocks.size > 0 %}
     <div class="zs-home-controls">
+      <span class="zs-home-progress" aria-hidden="true"></span>
       <button type="button" data-step="-1" aria-label="Previous slide">‹</button>
       {% for i in (0..section.blocks.size) %}
         <button type="button" data-slide="{{ i }}" aria-label="Slide {{ forloop.index }}" aria-current="{% if i == 0 %}true{% else %}false{% endif %}"></button>
@@ -62,6 +63,7 @@
   customElements.define('zs-home-carousel', class extends HTMLElement {
     connectedCallback() {
       if (this.ready) {
+        document.addEventListener('visibilitychange', this.sync);
         this.start();
         return;
       }
@@ -80,23 +82,39 @@
       const auto = this.querySelector('[data-auto]');
       let running = auto && !window.Shopify?.designMode && !matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.start = () => {
-        clearInterval(this.timer);
+        this.progress?.cancel();
         if (!auto) return;
         auto.textContent = running ? 'Ⅱ' : '▷';
         auto.setAttribute('aria-label', running ? 'Pause slideshow' : 'Play slideshow');
-        if (running) this.timer = setInterval(() => {
-          if (!document.hidden && !this.matches(':hover')) go(current() + 1);
-        }, 6000);
+        if (!running) return;
+        // 进度条本身控制切换，悬停和页面不可见时同步暂停。
+        this.progress = this.querySelector('.zs-home-progress').animate(
+          [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 6000
+        );
+        this.progress.onfinish = () => {
+          go(current() + 1);
+          this.start();
+        };
+        this.sync();
       };
+      this.sync = () => {
+        if (!running) return;
+        if (document.hidden || (matchMedia('(hover: hover)').matches && this.matches(':hover'))) this.progress.pause();
+        else this.progress.play();
+      };
+      this.addEventListener('mouseenter', this.sync);
+      this.addEventListener('mouseleave', this.sync);
       const stop = () => {
         running = false;
         this.start();
       };
+      document.addEventListener('visibilitychange', this.sync);
       this.start();
       track.addEventListener('pointerdown', stop);
       track.addEventListener('focusin', stop);
       track.addEventListener('scroll', () => {
-        const index = current();
+        const index = Math.min(slides.length - 1, Math.max(0, current()));
+        slides.forEach((slide, i) => slide.toggleAttribute('data-active', index === i));
         dots.forEach((dot, i) => dot.setAttribute('aria-current', String(index === i)));
       }, { passive: true });
       this.querySelector('.zs-home-controls').addEventListener('click', event => {
@@ -114,7 +132,8 @@
     }
 
     disconnectedCallback() {
-      clearInterval(this.timer);
+      this.progress?.cancel();
+      document.removeEventListener('visibilitychange', this.sync);
     }
   });
 {% endjavascript %}

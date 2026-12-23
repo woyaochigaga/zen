@@ -6,10 +6,35 @@
   assign alt = section.settings.alt | default: photo.alt | default: item.title
   assign destination = section.settings.link | default: item.url
 -%}
+{% if section.blocks.size > 0 %}
+  {{ 'zs-collection-grid.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'zs-collection-grid.js' | asset_url }}" defer></script>
+{% endif %}
 <section class="zs-home-split" style="--split-bg: {{ section.settings.background }};">
   <div class="zs-home-split__media">
     {%- if photo != blank -%}
       {{ photo | image_url: width: 1800 | image_tag: widths: '400, 640, 900, 1200, 1500, 1800', sizes: '(max-width: 767px) 100vw, 50vw', loading: 'lazy', alt: alt }}
+      {% for block in section.blocks %}
+        {% assign target = block.settings.product %}
+        {% if target == blank %}{% continue %}{% endif %}
+        <details class="zs-home-pin zs-cg-scope" data-zs-card-interactive
+          style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%;" {{ block.shopify_attributes }}>
+          <summary aria-label="Shop {{ target.title | escape }}" title="{{ target.title | escape }}">
+            <span aria-hidden="true">+</span>
+          </summary>
+          <div class="zs-home-offer{% if block.settings.y > 50 %} zs-home-offer--above{% endif %}">
+            <span class="zs-home-offer__vendor">{{ target.vendor | default: shop.name | escape }}</span>
+            {% render 'zs-collection-product-card', product: target, index: 5, show_quick_add: true, show_swatches: false, show_secondary_image: false, show_rating: false, show_discount_badge: false %}
+            <span class="zs-home-offer__price">
+              {% if target.available %}
+                {% if target.price_varies %}From {% endif %}{{ target.price_min | money }}
+              {% else %}
+                Sold out
+              {% endif %}
+            </span>
+          </div>
+        </details>
+      {% endfor %}
     {%- else -%}
       {{ 'lifestyle-1' | placeholder_svg_tag }}
     {%- endif -%}
@@ -50,6 +75,15 @@
     { "type": "url", "id": "link", "label": "跳转链接（未选时进入商品页）" },
     { "type": "color", "id": "background", "label": "底色", "default": "#F5F1EA" }
   ],
+  "max_blocks": 6,
+  "blocks": [{
+    "type": "hotspot", "name": "商品热点",
+    "settings": [
+      { "type": "product", "id": "product", "label": "关联商品" },
+      { "type": "range", "id": "x", "label": "水平位置", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+      { "type": "range", "id": "y", "label": "垂直位置", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 }
+    ]
+  }],
   "presets": [{ "name": "ZS 首页图文" }]
 }
 {% endschema %}
