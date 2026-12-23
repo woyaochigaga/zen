@@ -27,19 +27,27 @@
   color: var(--hero-text);
 }
 
-.zs-home-hero:has(picture) {
-  min-height: clamp(360px, 54svh, 540px);
-}
-
 .zs-home-hero picture {
   position: absolute;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
 }
 
-/* 场景图靠右裁切，左侧保留清晰的 HTML 标题。 */
+/* 仅柔化文案背后的衬色，原图铺满首屏并保持清晰。 */
 @media (min-width: 768px) {
-  .zs-home-hero picture { left: 50%; }
+  .zs-home-hero {
+    min-height: clamp(600px, 70svh, 700px);
+  }
+
+  .zs-home-hero picture::after {
+    content: "";
+    position: absolute;
+    inset: -30% 52% -30% -25%;
+    background: var(--hero-bg);
+    opacity: .82;
+    filter: blur(clamp(70px, 8vw, 150px));
+  }
 }
 
 .zs-home-hero img,
@@ -69,7 +77,7 @@
 
 .zs-home-hero :is(h1, h2) {
   font-size: 3rem;
-  max-width: min(46%, 21ch);
+  max-width: min(44%, 21ch);
   line-height: 1.13;
 }
 
@@ -85,7 +93,18 @@
 
 .zs-home-band h2 {
   text-align: center;
-  margin-bottom: 26px;
+  margin-bottom: 30px;
+}
+
+/* 跑马灯可在编辑器中移动，避免负下边距把紧随的首页标题拉到滚动文字上。 */
+.template-index .mount-scrolling-text:has(+ .shopify-section > .zs-home-band) .container--negative-margin {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .zs-home-band:has(> .zs-home-tiles--rooms) {
+    margin-block: clamp(60px, 4%, 80px);
+  }
 }
 
 /* 两个图文区共用一套比例，长文案可以撑高整行。 */
@@ -144,12 +163,6 @@
   color: #fff;
   text-decoration: none;
   font-weight: 500;
-  transition: color .2s, background .2s;
-}
-
-.zs-home-link:is(:hover, :focus-visible) {
-  color: var(--zs-home-taupe);
-  background: transparent;
 }
 
 .zs-home-tiles,
@@ -207,8 +220,6 @@
   background-color: var(--zs-home-linen);
 }
 
-.zs-home-tile:hover { color: var(--zs-home-taupe); }
-.zs-home-tile:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .zs-home-clip { --ratio: 9 / 16; min-width: 0; }
 
 .template-index [id$="__zs_benefits"] .grid {
@@ -238,13 +249,10 @@
 
 @media (max-width: 767px) {
   .template-index #main { --zs-home-title: 1.5rem; --zs-home-gap: 12px; }
-  .zs-home-hero:has(picture) { min-height: auto; }
   .zs-home-hero picture {
     position: static;
-    height: auto;
     aspect-ratio: 4 / 3;
     width: 100%;
-    overflow: hidden;
   }
   .zs-home-hero__copy { padding-block: 26px; }
   .zs-home-band > .grid { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
@@ -457,4 +465,42 @@ zs-home-carousel { display: block; position: relative; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .zs-home-track { scroll-behavior: smooth; }
+}
+
+/* 无链接的占位图不提示可点击，键盘与触屏均保留明确反馈。 */
+.template-index #main :is(.zs-home-tile[href], .zs-home-link, .zs-home-action, .zs-home-play):focus-visible {
+  outline: 2px solid var(--zs-home-taupe);
+  outline-offset: 4px;
+}
+
+.zs-home-tile[href]:active,
+.zs-home-link:active {
+  opacity: .82;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .zs-home-tile[href]:hover { color: var(--zs-home-taupe); }
+  .zs-home-link:hover { background: #543f38; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .zs-home-tile[href] > img,
+  .zs-home-link {
+    transition: transform 240ms ease-out, box-shadow 240ms ease-out, background-color 180ms ease;
+  }
+
+  .zs-home-tile[href]:hover > img {
+    transform: scale(1.02);
+    box-shadow: 0 6px 18px rgb(68 47 32 / 12%);
+  }
+
+  .zs-home-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgb(68 47 32 / 16%);
+  }
+
+  .zs-home-link:active {
+    transform: none;
+    box-shadow: none;
+  }
 }
