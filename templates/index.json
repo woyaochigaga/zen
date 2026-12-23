@@ -185,23 +185,33 @@
       "blocks": {
         "clip1": {
           "type": "clip",
-          "settings": {}
+          "settings": {
+            "product": "linen-type-cloth-foldable-sheet-storage-box-king-queen-size-with-window-and-label-gray-4-pack"
+          }
         },
         "clip2": {
           "type": "clip",
-          "settings": {}
+          "settings": {
+            "product": "linen-closet-organizer-set-6-piece"
+          }
         },
         "clip3": {
           "type": "clip",
-          "settings": {}
+          "settings": {
+            "product": "linen-type-open-top-storage-basket-with-dual-carry-handles-beige"
+          }
         },
         "clip4": {
           "type": "clip",
-          "settings": {}
+          "settings": {
+            "product": "linen-type-storage-bin-with-lid-metal-label-holder-beige"
+          }
         },
         "clip5": {
           "type": "clip",
-          "settings": {}
+          "settings": {
+            "product": "zenstorage-baby-dresser-drawer-organizer"
+          }
         }
       },
       "block_order": [

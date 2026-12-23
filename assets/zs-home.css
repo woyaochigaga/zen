@@ -1,10 +1,11 @@
-/* 首页独立变量，保留主题容器宽度与字体设置。 */
+/* 仅收紧首页内容版心，首屏和通栏图文仍然铺满。 */
 .template-index #main {
   --zs-home-ink: #333;
   --zs-home-sand: #c78354;
   --zs-home-taupe: #6e554c;
   --zs-home-linen: #f5f1ea;
-  --zs-home-space: clamp(40px, 4%, 64px);
+  --zs-home-space: 90px;
+  --zs-home-gutter: 40px;
   --zs-home-title: 2rem;
   --zs-home-gap: 20px;
   --zs-home-columns: 4;
@@ -87,24 +88,25 @@
   font-size: 1.125rem;
 }
 
+.zs-home-band.container--large,
+.template-index [id$="__zs_benefits"] > .container--large {
+  max-width: 1440px;
+  padding-inline: var(--zs-home-gutter);
+}
+
 .zs-home-band {
+  display: block;
   margin-block: var(--zs-home-space);
 }
 
 .zs-home-band h2 {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 38px;
 }
 
 /* 跑马灯可在编辑器中移动，避免负下边距把紧随的首页标题拉到滚动文字上。 */
 .template-index .mount-scrolling-text:has(+ .shopify-section > .zs-home-band) .container--negative-margin {
   margin-bottom: 0;
-}
-
-@media (min-width: 768px) {
-  .zs-home-band:has(> .zs-home-tiles--rooms) {
-    margin-block: clamp(60px, 4%, 80px);
-  }
 }
 
 /* 两个图文区共用一套比例，长文案可以撑高整行。 */
@@ -231,7 +233,8 @@
   background-color: var(--zs-home-linen);
 }
 
-.zs-home-clip { --ratio: 9 / 16; min-width: 0; }
+zs-home-reels { display: block; }
+.zs-home-clip { --ratio: 9 / 16; min-width: 0; position: relative; }
 
 /* 图标区的负下边距会把博客拉到图标文案上，后续间距由首页区块自身提供。 */
 .template-index [id$="__zs_benefits"] > .container--large {
@@ -247,7 +250,12 @@
 }
 
 @media (max-width: 1023px) {
-  .template-index #main { --zs-home-title: 1.625rem; --zs-home-gap: 14px; }
+  .template-index #main {
+    --zs-home-space: 56px;
+    --zs-home-gutter: 20px;
+    --zs-home-title: 1.625rem;
+    --zs-home-gap: 16px;
+  }
   .zs-home-hero :is(h1, h2) { font-size: 2.25rem; }
   .zs-home-tiles--rooms { --columns: 3; }
   .template-index #main { --zs-home-columns: 2; }
@@ -259,7 +267,7 @@
   }
   .zs-home-clip {
     flex: 0 0 min(68%, 280px);
-    scroll-snap-align: start;
+    scroll-snap-align: center;
   }
 }
 
@@ -274,12 +282,12 @@
   .zs-home-band > .grid { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
   .zs-home-hero :is(h1, h2) { font-size: 1.875rem; max-width: none; }
   .zs-home-hero p { font-size: 1rem; max-width: none; margin-top: 12px; }
-  .zs-home-band h2 { margin-bottom: 20px; }
+  .zs-home-band h2 { margin-bottom: 28px; }
   .zs-home-split { grid-template-columns: 1fr; }
   .zs-home-split__media { width: 100%; aspect-ratio: 4 / 3; }
-  .zs-home-split__copy { padding: 28px 20px 32px; }
+  .zs-home-split__copy { padding: 44px 20px; }
   .zs-home-tiles--rooms { --columns: 2; }
-  .zs-home-tiles--categories { gap: 14px 6px; font-size: .75rem; line-height: 1.35; }
+  .zs-home-tiles--categories { gap: 24px 10px; font-size: .8125rem; line-height: 1.4; overflow-wrap: anywhere; }
   .zs-home-tiles--materials { --columns: 1; }
   .zs-home-tile { gap: 8px; font-size: inherit; }
 
@@ -406,7 +414,7 @@ zs-home-carousel { display: block; position: relative; }
 .zs-home-banner__copy a { pointer-events: auto; }
 .zs-home-banner:has(video:not(:paused)) .zs-home-banner__copy { visibility: hidden; }
 
-.zs-home-products { gap: 28px var(--zs-home-gap); }
+.zs-home-products { gap: 52px 24px; }
 .zs-home-products:not(.zs-home-products--scroll) {
   display: grid;
   grid-template-columns: repeat(var(--zs-home-columns), minmax(0, 1fr));
@@ -415,8 +423,25 @@ zs-home-carousel { display: block; position: relative; }
   flex: 0 0 max(23%, 216px);
   scroll-snap-align: start;
 }
-.zs-home-item { min-width: 0; }
-.zs-home-vendor { display: block; font-size: .75rem; text-transform: uppercase; margin-bottom: 8px; }
+/* 品牌放在图片下方，避免与上一排的评分连成一组。 */
+.zs-home-item { display: flex; flex-direction: column; min-width: 0; }
+.zs-home-item .zs-cg-card { display: contents; }
+.zs-home-item .zs-cg-card__media { order: -1; }
+.zs-home-vendor {
+  margin-top: 14px;
+  color: #736f69;
+  font-size: 10px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.zs-home-vendor + .zs-cg-card .zs-cg-card__info { padding-top: 5px; }
+.zs-home-item .zs-cg-card__info { gap: 8px; }
+.zs-home-item .zs-cg-card__rating { order: 1; }
+.zs-home-item .zs-cg-card__price { order: 2; }
+.zs-home-item .zs-cg-card__swatches { order: 3; }
+@media (max-width: 1023px) {
+  .zs-home-products { gap: 36px 16px; }
+}
 .zs-home-empty svg,
 .zs-home-tile svg,
 .zs-home-split__media svg {
@@ -464,15 +489,89 @@ zs-home-carousel { display: block; position: relative; }
   cursor: pointer;
 }
 .zs-home-caption { inset: auto 10px 58px; padding: 6px 10px; pointer-events: none; }
-.zs-home-clip .zs-cg-card {
+.zs-home-play[hidden] { display: none; }
+.zs-home-play svg { display: block; width: 100%; height: 100%; }
+.zs-home-play { padding: 0; }
+.zs-home-caption { max-width: 100%; overflow-wrap: anywhere; }
+
+/* 预留商品条高度，透明时还能通过键盘聚焦；视频和商品之间没有悬浮断点。 */
+.zs-home-offer {
   display: grid;
-  grid-template-columns: 72px 1fr;
+  grid-template-columns: 48px minmax(0, 1fr) 38px;
+  grid-template-rows: 14px 20px 18px;
+  column-gap: 8px;
   align-items: center;
-  gap: 8px;
-  margin-top: 12px;
+  margin-top: 14px;
+  padding: 9px;
+  border: 1px solid #e5ded6;
+  border-radius: 8px;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  font-size: .8125rem;
+  line-height: 1.3;
 }
-.zs-home-clip .zs-cg-card__title { font-size: .8125rem; }
-.zs-home-clip .zs-cg-card__info { min-width: 0; overflow-wrap: anywhere; }
+.zs-home-clip:is(.is-playing, :has(:focus-visible)) .zs-home-offer {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .zs-home-clip:hover .zs-home-offer { opacity: 1; pointer-events: auto; }
+  .zs-home-clip:hover .zs-home-screen { box-shadow: 0 8px 20px rgb(65 48 36 / 14%); }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .zs-home-screen { transition: transform 300ms ease, box-shadow 300ms ease; }
+  .zs-home-clip:hover .zs-home-screen { transform: scale(1.04); }
+  .zs-home-offer { transition: opacity 180ms ease; }
+}
+@media (hover: none), (pointer: coarse) {
+  .zs-home-clip[data-current] .zs-home-offer { opacity: 1; pointer-events: auto; }
+}
+
+/* 仅在视频区重排原商品卡，保留原按钮、商品链接和变体数据。 */
+.zs-home-offer :is(.zs-cg-card, .zs-cg-card__media, .zs-cg-card__info) { display: contents; }
+.zs-home-offer :is(.zs-cg-card__badges, .zs-cg-card__price) { display: none; }
+.zs-home-offer .zs-cg-card__media-link {
+  grid-area: 1 / 1 / 4 / 2;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.zs-home-offer__vendor {
+  grid-area: 1 / 2;
+  text-transform: uppercase;
+  color: var(--zs-home-taupe);
+  font-size: .625rem;
+}
+.zs-home-offer .zs-cg-card__title {
+  grid-area: 2 / 2;
+  display: block;
+  font-size: inherit;
+  line-height: 1.4;
+  margin: 0;
+}
+.zs-home-offer__price { grid-area: 3 / 2; }
+.zs-home-offer :is(.zs-home-offer__vendor, .zs-cg-card__title, .zs-home-offer__price) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.zs-home-offer .zs-cg-quick-add {
+  grid-area: 1 / 3 / 4 / 4;
+  position: static;
+  opacity: 1;
+  pointer-events: inherit;
+  transform: none;
+  width: 38px;
+  height: 38px;
+}
+.zs-home-offer .zs-cg-quick-add__plus {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 4;
+}
+.zs-home-offer .zs-cg-quick-add:hover .zs-cg-quick-add__plus { transform: none; }
+.zs-home-offer :focus-visible { outline: 2px solid var(--zs-home-taupe); outline-offset: 2px; }
 @media (max-width: 767px) {
   .zs-home-track { align-items: stretch; }
   .zs-home-hero { align-content: start; }

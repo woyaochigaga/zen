@@ -1,7 +1,9 @@
 {%- comment -%}没有视频时只展示封面，真实视频由用户触发播放。商品复用主题抽屉。{%- endcomment -%}
 {{ 'zs-collection-grid.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'zs-collection-grid.js' | asset_url }}" defer></script>
-<section class="container--large zs-home-band zs-cg-scope" data-zs-card-interactive>
+<zs-home-reels class="container--large zs-home-band zs-cg-scope" data-zs-card-interactive>
+  <template>{% render 'icon-pack', icon: 'paper-bag' %}</template>
+  {% if section.settings.eyebrow != blank %}<p class="zs-home-kicker">{{ section.settings.eyebrow | escape }}</p>{% endif %}
   <h2>{{ section.settings.heading | escape }}</h2>
   <div class="zs-home-clips">
     {%- for block in section.blocks -%}
@@ -11,12 +13,12 @@
         assign cover = block.settings.cover | default: clip.preview_image
         assign label = block.settings.title | default: clip.alt | default: item.title | default: section.settings.heading
       -%}
-      <div class="zs-home-clip" {{ block.shopify_attributes }}>
+      <div class="zs-home-clip" {% if forloop.first %}data-current{% endif %} {{ block.shopify_attributes }}>
         <div class="zs-home-screen">
           {% if clip != blank %}
             {% assign poster = cover | image_url: width: 720 %}
-            {{ clip | video_tag: controls: true, playsinline: true, preload: 'none', loading: 'lazy', poster: poster, aria-label: label }}
-            <button type="button" class="zs-home-play" aria-label="Play {{ label | escape }}" hidden>▶</button>
+            {{ clip | video_tag: controls: true, muted: true, playsinline: true, preload: 'none', loading: 'lazy', poster: poster, aria-label: label }}
+            <button type="button" class="zs-home-play" aria-label="Play {{ label | escape }}" hidden>{% render 'theme-symbols', icon: 'play' %}</button>
           {% elsif cover != blank %}
             {{ cover | image_url: width: 720 | image_tag: loading: 'lazy', alt: label }}
           {% else %}
@@ -27,7 +29,18 @@
           {% endif %}
         </div>
         {% if item != blank %}
-          {% render 'zs-collection-product-card', product: item, index: forloop.index, show_quick_add: true, show_swatches: false, show_secondary_image: false, show_rating: false %}
+          {%- comment -%}保留原卡片的规格数据和购物车事件，仅在视频区重排商品信息。{%- endcomment -%}
+          <div class="zs-home-offer">
+            <span class="zs-home-offer__vendor">{{ item.vendor | default: shop.name | escape }}</span>
+            {% render 'zs-collection-product-card', product: item, index: forloop.index, show_quick_add: true, show_swatches: false, show_secondary_image: false, show_rating: false, show_discount_badge: false %}
+            <span class="zs-home-offer__price">
+              {% if item.available %}
+                {% if item.price_varies %}From {% endif %}{{ item.price_min | money }}
+              {% else %}
+                Sold out
+              {% endif %}
+            </span>
+          </div>
         {% endif %}
       </div>
     {%- endfor -%}
@@ -42,39 +55,88 @@
   {% if section.settings.link != blank %}
     <a class="zs-home-action" href="{{ section.settings.link | escape }}">{{ section.settings.button | escape }}</a>
   {% endif %}
-</section>
+</zs-home-reels>
 
 {% javascript %}
-  // 用户播放后交给原生控件暂停和调节音量，同一时间只播放一个场景。
-  document.addEventListener('click', event => {
-    const button = event.target.closest('.zs-home-play');
-    if (button) button.parentElement.querySelector('video').play().catch(() => { button.hidden = true; });
-  });
-  document.addEventListener('play', event => {
-    if (!event.target.matches('.zs-home-screen video')) return;
-    document.querySelectorAll('.zs-home-screen video').forEach(video => {
-      if (video !== event.target) video.pause();
-    });
-    event.target.parentElement.querySelector('.zs-home-play').hidden = true;
-  }, true);
-  // 横滑时按可滚动距离换算进度，最后一张卡片无需左对齐。
-  function showPlayButtons(root) {
-    root.querySelectorAll('.zs-home-play').forEach(button => { button.hidden = false; });
-    root.querySelectorAll('.zs-home-pages').forEach(pages => {
-      const track = pages.previousElementSibling;
-      const dots = Array.from(pages.children);
-      const distance = () => (track.scrollWidth - track.clientWidth) / (dots.length - 1);
-      dots.forEach((button, index) => {
-        button.onclick = () => track.scrollTo({ left: distance() * index });
+  // 每个视频区独立初始化，编辑器替换区块时由浏览器重新挂载。
+  customElements.define('zs-home-reels', class extends HTMLElement {
+    connectedCallback() {
+      if (this.ready) return;
+      this.ready = true;
+      const track = this.querySelector('.zs-home-clips');
+      const cards = Array.from(track.children);
+      const dots = this.querySelectorAll('.zs-home-pages button');
+      const bag = this.querySelector('template').content;
+
+      // 沿用快捷加购按钮的加载状态、无障碍名称和原有点击逻辑。
+      this.querySelectorAll('.zs-cg-quick-add__plus').forEach(plus => {
+        const icon = bag.firstElementChild.cloneNode(true);
+        icon.classList.add('zs-cg-quick-add__plus');
+        icon.setAttribute('aria-hidden', 'true');
+        plus.replaceWith(icon);
+      });
+
+      cards.forEach(card => {
+        const video = card.querySelector('video');
+        if (!video) return;
+        const button = card.querySelector('.zs-home-play');
+        button.hidden = false;
+        button.onclick = () => {
+          video.play().catch(() => { button.hidden = true; });
+        };
+        video.onplay = () => {
+          document.querySelectorAll('zs-home-reels video').forEach(other => {
+            if (other !== video) other.pause();
+          });
+          button.hidden = true;
+          card.classList.add('is-playing');
+        };
+        video.onpause = () => {
+          button.hidden = false;
+          card.classList.remove('is-playing');
+        };
+      });
+
+      if (!dots.length) return;
+      // 平板上多张卡可能同时可见，首尾处把居中位置限制在可滚动范围内。
+      const center = card => {
+        const left = card.offsetLeft - cards[0].offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+        return Math.max(0, Math.min(left, track.scrollWidth - track.clientWidth));
+      };
+      let current = 0;
+      const select = index => {
+        if (current === index) return;
+        current = index;
+        cards.forEach((card, i) => {
+          card.toggleAttribute('data-current', i === index);
+          dots[i].setAttribute('aria-current', String(i === index));
+          if (i !== index && card.classList.contains('is-playing')) card.querySelector('video').pause();
+        });
+      };
+      const go = index => {
+        select(index);
+        track.scrollTo({ left: center(cards[index]) });
+      };
+      dots.forEach((dot, i) => dot.onclick = () => go(i));
+      cards.forEach((card, i) => {
+        card.querySelector('.zs-home-screen').onclick = () => {
+          if (matchMedia('(hover: none), (pointer: coarse)').matches) go(i);
+        };
       });
       track.onscroll = () => {
-        const current = Math.round(track.scrollLeft / distance()) || 0;
-        dots.forEach((dot, index) => dot.setAttribute('aria-current', String(index === current)));
+        if (Math.abs(track.scrollLeft - center(cards[current])) < 1) return;
+        const step = cards[1].offsetLeft - cards[0].offsetLeft;
+        const offset = track.scrollLeft + (track.clientWidth - cards[0].offsetWidth) / 2;
+        if (track.scrollLeft <= 1) select(0);
+        else if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 1) select(cards.length - 1);
+        else select(Math.round(offset / step));
       };
-    });
-  }
-  showPlayButtons(document);
-  document.addEventListener('shopify:section:load', event => showPlayButtons(event.target));
+      this.addEventListener('shopify:block:select', event => {
+        const index = cards.indexOf(event.target.closest('.zs-home-clip'));
+        if (index >= 0) go(index);
+      });
+    }
+  });
 {% endjavascript %}
 
 {% schema %}
@@ -83,6 +145,7 @@
   "enabled_on": { "templates": ["index"] },
   "max_blocks": 5,
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "引题", "default": "Inspirations" },
     { "type": "url", "id": "link", "label": "查看全部链接" },
     { "type": "text", "id": "button", "label": "链接文案", "default": "Check all inspirations" },
     { "type": "text", "id": "heading", "label": "标题 H2", "default": "See It in Real Homes" }
