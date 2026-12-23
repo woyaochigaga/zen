@@ -4,9 +4,10 @@
   --zs-home-sand: #c78354;
   --zs-home-taupe: #6e554c;
   --zs-home-linen: #f5f1ea;
-  --zs-home-space: clamp(36px, 5%, 80px);
+  --zs-home-space: clamp(40px, 4%, 64px);
   --zs-home-title: 2rem;
   --zs-home-gap: 20px;
+  --zs-home-columns: 4;
 }
 
 .zs-home-hero,
@@ -27,7 +28,7 @@
 }
 
 .zs-home-hero:has(picture) {
-  min-height: clamp(360px, 58svh, 690px);
+  min-height: clamp(360px, 54svh, 540px);
 }
 
 .zs-home-hero picture {
@@ -36,16 +37,9 @@
   z-index: -1;
 }
 
-/* 只淡化文案覆盖的左侧区域，保留右侧实物原色。 */
+/* 场景图靠右裁切，左侧保留清晰的 HTML 标题。 */
 @media (min-width: 768px) {
-  .zs-home-hero picture::after {
-    content: "";
-    position: absolute;
-    inset: 0 53% 0 0;
-    background-color: var(--hero-bg);
-    box-shadow: 2rem 0 5rem 3rem var(--hero-bg);
-    opacity: .84;
-  }
+  .zs-home-hero picture { left: 50%; }
 }
 
 .zs-home-hero img,
@@ -58,7 +52,7 @@
 
 .zs-home-hero__copy {
   width: 100%;
-  padding-block: 64px;
+  padding-block: 48px;
 }
 
 .zs-home-hero :is(h1, h2),
@@ -75,7 +69,7 @@
 
 .zs-home-hero :is(h1, h2) {
   font-size: 3rem;
-  max-width: min(48%, 21ch);
+  max-width: min(46%, 21ch);
   line-height: 1.13;
 }
 
@@ -91,7 +85,7 @@
 
 .zs-home-band h2 {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 26px;
 }
 
 /* 两个图文区共用一套比例，长文案可以撑高整行。 */
@@ -103,7 +97,7 @@
 
 .zs-home-split__media {
   position: relative;
-  min-height: min(37vw, 660px);
+  min-height: min(35vw, 560px);
 }
 
 .zs-home-split__media > * {
@@ -144,10 +138,10 @@
   justify-content: center;
   margin-top: 24px;
   padding: 12px 28px;
-  border: 1px solid var(--zs-home-sand);
+  border: 1px solid var(--zs-home-taupe);
   border-radius: 99px;
-  background: var(--zs-home-sand);
-  color: var(--zs-home-linen);
+  background: var(--zs-home-taupe);
+  color: #fff;
   text-decoration: none;
   font-weight: 500;
   transition: color .2s, background .2s;
@@ -165,10 +159,27 @@
   gap: var(--zs-home-gap);
 }
 
-.zs-home-clips {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
+/* 不依赖主题的可变网格列数，文章封面、标题和摘要按列对齐。 */
+.zs-home-band > .grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--zs-home-gap);
 }
+.zs-home-band .blog-item { min-width: 0; }
+.zs-home-band .blog-item__excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.zs-home-tiles--categories {
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.zs-home-tiles--categories .zs-home-tile img { object-fit: contain; }
+.zs-home-tiles--materials { font-size: 1.125rem; }
+
 
 .zs-home-tiles--rooms { --columns: 6; }
 .zs-home-tiles--categories { --columns: 8; }
@@ -212,6 +223,7 @@
   .template-index #main { --zs-home-title: 1.625rem; --zs-home-gap: 14px; }
   .zs-home-hero :is(h1, h2) { font-size: 2.25rem; }
   .zs-home-tiles--rooms { --columns: 3; }
+  .template-index #main { --zs-home-columns: 2; }
   .zs-home-tiles--categories { --columns: 4; }
   .zs-home-clips {
     display: flex;
@@ -229,22 +241,25 @@
   .zs-home-hero:has(picture) { min-height: auto; }
   .zs-home-hero picture {
     position: static;
-    height: clamp(168px, 31svh, 340px);
+    height: auto;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    overflow: hidden;
   }
   .zs-home-hero__copy { padding-block: 26px; }
+  .zs-home-band > .grid { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
   .zs-home-hero :is(h1, h2) { font-size: 1.875rem; max-width: none; }
   .zs-home-hero p { font-size: 1rem; max-width: none; margin-top: 12px; }
   .zs-home-band h2 { margin-bottom: 20px; }
   .zs-home-split { grid-template-columns: 1fr; }
-  .zs-home-split__media { aspect-ratio: 4 / 3; }
+  .zs-home-split__media { width: 100%; aspect-ratio: 4 / 3; }
   .zs-home-split__copy { padding: 28px 20px 32px; }
   .zs-home-tiles--rooms { --columns: 2; }
   .zs-home-tiles--categories { gap: 14px 6px; font-size: .75rem; line-height: 1.35; }
   .zs-home-tiles--materials { --columns: 1; }
   .zs-home-tile { gap: 8px; font-size: inherit; }
 
-  .template-index [id$="__zs_benefits"] .grid,
-  .zs-home-products:not(.zs-home-products--scroll) {
+  .template-index [id$="__zs_benefits"] .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px 12px;
@@ -305,7 +320,7 @@ zs-home-carousel { display: block; position: relative; }
 }
 .zs-home-pages [aria-current="true"]::before,
 .zs-home-controls [aria-current="true"]::before { opacity: 1; }
-.zs-home-hero__copy { padding-bottom: 60px; }
+.zs-home-track:has(+ .zs-home-controls) .zs-home-hero__copy { padding-bottom: 60px; }
 .zs-home-hero .zs-home-kicker,
 .zs-home-band .zs-home-kicker,
 .zs-home-banner .zs-home-kicker {
@@ -367,10 +382,10 @@ zs-home-carousel { display: block; position: relative; }
 .zs-home-banner__copy a { pointer-events: auto; }
 .zs-home-banner:has(video:not(:paused)) .zs-home-banner__copy { visibility: hidden; }
 
-.zs-home-products { gap: 26px 18px; }
+.zs-home-products { gap: 28px var(--zs-home-gap); }
 .zs-home-products:not(.zs-home-products--scroll) {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--zs-home-columns), minmax(0, 1fr));
 }
 .zs-home-products--scroll > * {
   flex: 0 0 max(23%, 216px);
@@ -386,7 +401,15 @@ zs-home-carousel { display: block; position: relative; }
   fill: #b7afa5;
   background: #f3f1ee;
 }
-.zs-home-empty svg { aspect-ratio: 4/3; border-radius: 8px; }
+.zs-home-item .zs-cg-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.4;
+  min-height: 2.8em;
+}
+.zs-home-empty svg { height: auto; aspect-ratio: 4/3; border-radius: 8px; }
 .zs-home-products .zs-home-empty svg { aspect-ratio: 1; }
 .zs-home-empty i {
   display: block;
@@ -397,6 +420,7 @@ zs-home-carousel { display: block; position: relative; }
 }
 .zs-home-empty i:last-child { width: 36%; }
 .zs-home-screen { position: relative; overflow: hidden; }
+.zs-home-screen > .zs-home-ratio { position: absolute; inset: 0; }
 .zs-home-screen > :is(video, img) { width: 100%; height: 100%; object-fit: cover; }
 .zs-home-play,
 .zs-home-caption {
@@ -433,15 +457,4 @@ zs-home-carousel { display: block; position: relative; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .zs-home-track { scroll-behavior: smooth; }
-  @supports (animation-timeline: view()) {
-    .zs-home-band, .zs-home-split, .zs-home-banner {
-      animation: zs-home-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 25%;
-    }
-  }
-}
-@keyframes zs-home-reveal {
-  from { opacity: .3; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
 }

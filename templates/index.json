@@ -12,9 +12,10 @@
     "zs_hero": {
       "type": "zs-home-hero",
       "settings": {
-        "image": "shopify://shop_images/7-32.jpg",
+        "image": "shopify://shop_images/linen-blend-sheet-organizers-pull-from-shelf_c9bc5ec8-4593-41e1-a8a5-6e5f0b5541a3.png",
         "heading": "Organization and Storage Solutions for Home",
-        "description": "Turn cluttered closets, crowded drawers and messy shelves into organized spaces where everything has its place."
+        "description": "Turn cluttered closets, crowded drawers and messy shelves into organized spaces where everything has its place.",
+        "alt": "Beige linen sheet organizers on a closet shelf"
       },
       "blocks": {
         "craft": {
@@ -24,7 +25,8 @@
             "heading": "Functional, idyllic, textured.",
             "button": "Shop Now",
             "link": "shopify://collections/all"
-          }
+          },
+          "disabled": true
         },
         "room": {
           "type": "slide",
@@ -33,7 +35,8 @@
             "heading": "Made by hands that learned the craft.",
             "button": "Explore",
             "link": "shopify://pages/about-us"
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [
@@ -48,13 +51,17 @@
           "type": "entry",
           "settings": {
             "title": "Storage Boxes & Baskets",
-            "collection": "linen-closet"
+            "collection": "linen-closet",
+            "image": "shopify://shop_images/11_e59ed2f6-ba07-4fb9-8bcc-6f8493ef2bd0.jpg",
+            "alt": "Open beige storage basket with handles"
           }
         },
         "categories2": {
           "type": "entry",
           "settings": {
-            "title": "Drawer Organizers"
+            "title": "Drawer Organizers",
+            "image": "shopify://shop_images/00.jpg",
+            "alt": "Six compartment drawer organizer"
           }
         },
         "categories3": {
@@ -87,13 +94,17 @@
         "categories7": {
           "type": "entry",
           "settings": {
-            "title": "Storage Ottomans"
+            "title": "Storage Ottomans",
+            "image": "shopify://shop_images/3-1_83dcfff8-0c4f-4481-af31-c8b2c66b6742.jpg",
+            "alt": "Beige square storage ottoman"
           }
         },
         "categories8": {
           "type": "entry",
           "settings": {
-            "title": "Laundry Hampers"
+            "title": "Laundry Hampers",
+            "image": "shopify://shop_images/0_8200e117-bff0-4935-a45a-570f0f0aafe0.jpg",
+            "alt": "Laundry hamper with lid"
           }
         }
       },
@@ -114,11 +125,17 @@
     "zs_bestsellers": {
       "type": "zs-home-products",
       "settings": {
-        "eyebrow": "Featured",
         "heading": "Best Selling Home Organizers",
         "fallback_collection": "best-sellers",
         "products_limit": 8,
-        "show_placeholders": true
+        "show_placeholders": true,
+        "recommended_products": [
+          "linen-type-cloth-foldable-sheet-storage-box-king-queen-size-with-window-and-label-gray-4-pack",
+          "linen-closet-organizer-set-6-piece",
+          "linen-type-open-top-storage-basket-with-dual-carry-handles-beige",
+          "linen-type-storage-bin-with-lid-metal-label-holder-beige",
+          "zenstorage-baby-dresser-drawer-organizer"
+        ]
       }
     },
     "zs_bundle": {
@@ -129,7 +146,9 @@
         "description": "<p>Save more when you shop for storage sets. Organize bedding, drawers and everyday essentials with coordinated storage solutions at better value.</p>",
         "product": "linen-closet-organizer-set-6-piece",
         "show_price": true,
-        "button": "Shop Storage Sets"
+        "button": "Shop Storage Sets",
+        "image": "shopify://shop_images/linen-closet-organizer-set-on-closet-shelves_e61c1824-b2e9-4d27-87b9-315151608024.png",
+        "alt": "Matching sheet organizers and storage bins arranged on closet shelves"
       }
     },
     "zs_materials": {
@@ -139,7 +158,9 @@
           "type": "entry",
           "settings": {
             "title": "Linen Storage",
-            "collection": "linen-storage"
+            "collection": "linen-storage",
+            "image": "shopify://shop_images/linen-blend-66l-bin-loading-comforter_cf928fae-8881-48b1-8641-11cb273ac051.png",
+            "alt": "Rolled bedding in a linen-blend storage bin"
           }
         },
         "materials2": {
@@ -245,7 +266,8 @@
         "text2",
         "text3",
         "text4"
-      ]
+      ],
+      "disabled": true
     },
     "zs_rooms": {
       "type": "zs-home-collections",
@@ -282,14 +304,18 @@
           "type": "entry",
           "settings": {
             "title": "Baby & Nursery",
-            "collection": "nursery-storage"
+            "collection": "nursery-storage",
+            "image": "shopify://shop_images/11-06.png",
+            "alt": "Baby clothes arranged in drawer organizers"
           }
         },
         "rooms6": {
           "type": "entry",
           "settings": {
             "title": "Linen Closet",
-            "collection": "linen-closet"
+            "collection": "linen-closet",
+            "image": "shopify://shop_images/linen-blend-sheet-organizer-4-pack-floor_5981a8aa-2d51-4dca-91a4-b7ae47bf7078.png",
+            "alt": "Matching organizers for bedding"
           }
         }
       },
@@ -314,7 +340,8 @@
         "heading": "The patterns are in my heart",
         "button": "Our story",
         "link": "shopify://pages/about-us"
-      }
+      },
+      "disabled": true
     },
     "zs_woven": {
       "type": "zs-home-products",
@@ -324,7 +351,8 @@
         "products_limit": 6,
         "scroll": true,
         "show_placeholders": true
-      }
+      },
+      "disabled": true
     },
     "zs_blog": {
       "type": "zs-home-blog",
@@ -366,7 +394,8 @@
         "heading": "Practical pieces that fit your space",
         "button": "Learn more",
         "link": "shopify://collections/all"
-      }
+      },
+      "disabled": true
     },
     "zs_benefits": {
       "type": "text-columns-icons",
@@ -431,13 +460,14 @@
     "zs_story": {
       "type": "zs-home-split",
       "settings": {
-        "image": "shopify://shop_images/Home-About_US_5759d8d8-6756-412e-a739-52a9e440819e.png",
+        "image": "shopify://shop_images/linen-blend-66l-bin-carry-handles_b7233974-a844-4852-83cd-7552cfce2927.png",
         "eyebrow": "Our Philosophy",
         "heading": "Simplify your space, Amplify your life",
         "description": "<p>We believe good storage starts with understanding what needs to be stored. Every material and design detail serves a purpose. When your space is in harmony, life feels different. Not just tidier, but lighter.</p>",
         "button": "Our Story",
         "link": "shopify://pages/about-us",
-        "background": "#F8F4F2"
+        "background": "#F8F4F2",
+        "alt": "A linen storage bin being lifted by its side handles"
       }
     },
     "newsletter_pMVcfV": {
@@ -844,15 +874,15 @@
     "zs_bestsellers",
     "zs_bundle",
     "zs_materials",
-    "zs_videos",
-    "zs_strip",
     "zs_rooms",
+    "zs_videos",
+    "zs_story",
+    "zs_benefits",
+    "zs_blog",
+    "zs_strip",
     "zs_film",
     "zs_woven",
-    "zs_blog",
     "zs_promo",
-    "zs_benefits",
-    "zs_story",
     "newsletter_pMVcfV",
     "custom_liquid_6BbCBa",
     "bad1f478-44f7-460a-82d8-392d8886d0fd",
