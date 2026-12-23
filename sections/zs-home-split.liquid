@@ -6,35 +6,33 @@
   assign alt = section.settings.alt | default: photo.alt | default: item.title
   assign destination = section.settings.link | default: item.url
 -%}
-{%- if photo != blank or request.design_mode -%}
-  <section class="zs-home-split" style="--split-bg: {{ section.settings.background }};">
-    <div class="zs-home-split__media">
-      {%- if photo != blank -%}
-        {{ photo | image_url: width: 1800 | image_tag: widths: '400, 640, 900, 1200, 1500, 1800', sizes: '(max-width: 767px) 100vw, 50vw', loading: 'lazy', alt: alt }}
-      {%- else -%}
-        {{ 'lifestyle-1' | placeholder_svg_tag }}
-      {%- endif -%}
-    </div>
-    <div class="zs-home-split__copy">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="zs-home-kicker">{{ section.settings.eyebrow | escape }}</p>
-      {%- endif -%}
-      <h2>{{ section.settings.heading | escape }}</h2>
-      {{ section.settings.description }}
-      {%- if variant != blank and section.settings.show_price -%}
-        <p class="zs-home-price">
-          {%- if variant.compare_at_price > variant.price -%}
-            <s>{{ variant.compare_at_price | money }}</s>
-          {%- endif -%}
-          <strong>{{ variant.price | money }}</strong>
-        </p>
-      {%- endif -%}
-      {%- if destination != blank and section.settings.button != blank -%}
-        <a class="zs-home-link" href="{{ destination | escape }}">{{ section.settings.button | escape }}</a>
-      {%- endif -%}
-    </div>
-  </section>
-{%- endif -%}
+<section class="zs-home-split" style="--split-bg: {{ section.settings.background }};">
+  <div class="zs-home-split__media">
+    {%- if photo != blank -%}
+      {{ photo | image_url: width: 1800 | image_tag: widths: '400, 640, 900, 1200, 1500, 1800', sizes: '(max-width: 767px) 100vw, 50vw', loading: 'lazy', alt: alt }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag }}
+    {%- endif -%}
+  </div>
+  <div class="zs-home-split__copy">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="zs-home-kicker">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h2>{{ section.settings.heading | escape }}</h2>
+    {{ section.settings.description }}
+    {%- if variant != blank and section.settings.show_price -%}
+      <p class="zs-home-price">
+        {%- if variant.compare_at_price > variant.price -%}
+          <s>{{ variant.compare_at_price | money }}</s>
+        {%- endif -%}
+        <strong>{{ variant.price | money }}</strong>
+      </p>
+    {%- endif -%}
+    {%- if destination != blank and section.settings.button != blank -%}
+      <a class="zs-home-link" href="{{ destination | escape }}">{{ section.settings.button | escape }}</a>
+    {%- endif -%}
+  </div>
+</section>
 
 {% schema %}
 {

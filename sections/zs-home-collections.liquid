@@ -1,4 +1,4 @@
-{%- comment -%}三个入口共用集合数据。正式店铺只输出有目标的卡片，未绑定的区块在编辑器内保留。{%- endcomment -%}
+{%- comment -%}三个入口共用集合数据。未绑定的入口保留图片占位，不输出无效链接。{%- endcomment -%}
 {%- liquid
   case section.settings.layout
     when 'categories'
@@ -17,17 +17,13 @@
       assign label = block.settings.title | default: target.title
       assign photo = block.settings.image | default: target.featured_image
       assign alt = block.settings.alt | default: photo.alt | default: label
-      unless request.design_mode
-        if url == blank or label == blank
-          continue
-        endif
-      endunless
     -%}
     <a class="zs-home-tile" {% if url != blank %}href="{{ url | escape }}"{% endif %} {{ block.shopify_attributes }}>
       {%- if photo != blank -%}
         {{ photo | image_url: width: 1440 | image_tag: widths: '180, 300, 460, 640, 960, 1440', sizes: sizes, loading: 'lazy', alt: alt }}
-      {%- elsif request.design_mode -%}
-        {{ 'collection-1' | placeholder_svg_tag }}
+      {%- else -%}
+        {%- assign icon = forloop.index0 | modulo: 6 | plus: 1 | prepend: 'collection-' -%}
+        {{ icon | placeholder_svg_tag }}
       {%- endif -%}
       <span>{{ label | escape }}</span>
     </a>

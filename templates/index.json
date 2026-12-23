@@ -15,11 +15,34 @@
         "image": "shopify://shop_images/7-32.jpg",
         "heading": "Organization and Storage Solutions for Home",
         "description": "Turn cluttered closets, crowded drawers and messy shelves into organized spaces where everything has its place."
-      }
+      },
+      "blocks": {
+        "craft": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Wicker Baskets",
+            "heading": "Functional, idyllic, textured.",
+            "button": "Shop Now",
+            "link": "shopify://collections/all"
+          }
+        },
+        "room": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Hands that care",
+            "heading": "Made by hands that learned the craft.",
+            "button": "Explore",
+            "link": "shopify://pages/about-us"
+          }
+        }
+      },
+      "block_order": [
+        "craft",
+        "room"
+      ]
     },
     "zs_categories": {
       "type": "zs-home-collections",
-      "disabled": true,
       "blocks": {
         "categories1": {
           "type": "entry",
@@ -89,16 +112,13 @@
       }
     },
     "zs_bestsellers": {
-      "type": "zs-collection-related-products",
+      "type": "zs-home-products",
       "settings": {
+        "eyebrow": "Featured",
         "heading": "Best Selling Home Organizers",
-        "seo_h_tag": "h2",
-        "heading_alignment": "center",
         "fallback_collection": "best-sellers",
         "products_limit": 8,
-        "show_placeholders": false,
-        "card_radius": 8,
-        "badge_radius": 4
+        "show_placeholders": true
       }
     },
     "zs_bundle": {
@@ -114,7 +134,6 @@
     },
     "zs_materials": {
       "type": "zs-home-collections",
-      "disabled": true,
       "blocks": {
         "materials1": {
           "type": "entry",
@@ -139,6 +158,94 @@
         "layout": "materials",
         "heading": "Shop by Material"
       }
+    },
+    "zs_videos": {
+      "type": "zs-home-video",
+      "blocks": {
+        "clip1": {
+          "type": "clip",
+          "settings": {}
+        },
+        "clip2": {
+          "type": "clip",
+          "settings": {}
+        },
+        "clip3": {
+          "type": "clip",
+          "settings": {}
+        },
+        "clip4": {
+          "type": "clip",
+          "settings": {}
+        },
+        "clip5": {
+          "type": "clip",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "clip1",
+        "clip2",
+        "clip3",
+        "clip4",
+        "clip5"
+      ],
+      "settings": {
+        "heading": "See It in Real Homes"
+      }
+    },
+    "zs_strip": {
+      "type": "marquee",
+      "settings": {
+        "scroll_direction": "left",
+        "speed": 20,
+        "pause_on_hover": true,
+        "horizontal_space": "regular-x-2",
+        "text_size": "text-size--small",
+        "color_background_main": "#f8f4f2",
+        "color_text_main": "#6e554c",
+        "remove_top_margin": true,
+        "remove_bottom_margin": true
+      },
+      "blocks": {
+        "text0": {
+          "type": "text",
+          "settings": {
+            "marquee_text": "ZenStorage"
+          }
+        },
+        "text1": {
+          "type": "text",
+          "settings": {
+            "marquee_text": "Home Organization"
+          }
+        },
+        "text2": {
+          "type": "text",
+          "settings": {
+            "marquee_text": "Linen Storage"
+          }
+        },
+        "text3": {
+          "type": "text",
+          "settings": {
+            "marquee_text": "Storage Solutions"
+          }
+        },
+        "text4": {
+          "type": "text",
+          "settings": {
+            "marquee_text": "Shop by Room"
+          }
+        }
+      },
+      "block_order": [
+        "text0",
+        "text1",
+        "text2",
+        "text3",
+        "text4"
+      ]
     },
     "zs_rooms": {
       "type": "zs-home-collections",
@@ -199,52 +306,66 @@
         "heading": "Storage Solutions for Every Room"
       }
     },
-    "zs_videos": {
-      "type": "zs-home-video",
-      "disabled": true,
+    "zs_film": {
+      "type": "zs-home-banner",
+      "settings": {
+        "format": "16-9",
+        "eyebrow": "Woven through time",
+        "heading": "The patterns are in my heart",
+        "button": "Our story",
+        "link": "shopify://pages/about-us"
+      }
+    },
+    "zs_woven": {
+      "type": "zs-home-products",
+      "settings": {
+        "eyebrow": "Woven collection",
+        "heading": "Natural fibre, hand-finished",
+        "products_limit": 6,
+        "scroll": true,
+        "show_placeholders": true
+      }
+    },
+    "zs_blog": {
+      "type": "zs-home-blog",
       "blocks": {
-        "clip1": {
-          "type": "clip",
+        "title": {
+          "type": "title",
           "settings": {}
         },
-        "clip2": {
-          "type": "clip",
-          "settings": {}
+        "summary": {
+          "type": "summary",
+          "settings": {
+            "excerpt_limit": 24
+          }
         },
-        "clip3": {
-          "type": "clip",
-          "settings": {}
-        },
-        "clip4": {
-          "type": "clip",
-          "settings": {}
-        },
-        "clip5": {
-          "type": "clip",
-          "settings": {}
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Read More"
+          }
         }
       },
       "block_order": [
-        "clip1",
-        "clip2",
-        "clip3",
-        "clip4",
-        "clip5"
+        "title",
+        "summary",
+        "button"
       ],
       "settings": {
-        "heading": "See It in Real Homes"
+        "heading": "Home Storage and Organization Tips",
+        "article_1": "news/linen-closet-zones-and-labels",
+        "article_2": "news/keep-king-sheets-from-exploding-on-the-shelf",
+        "article_3": "news/small-closet-organization-ideas-the-one-rule-that-changes-everything"
       }
     },
-    "zs_story": {
-      "type": "zs-home-split",
+    "zs_promo": {
+      "type": "zs-home-banner",
       "settings": {
-        "image": "shopify://shop_images/Home-About_US_5759d8d8-6756-412e-a739-52a9e440819e.png",
-        "eyebrow": "Our Philosophy",
-        "heading": "Simplify your space, Amplify your life",
-        "description": "<p>We believe good storage starts with understanding what needs to be stored. Every material and design detail serves a purpose. When your space is in harmony, life feels different. Not just tidier, but lighter.</p>",
-        "button": "Our Story",
-        "link": "shopify://pages/about-us",
-        "background": "#F8F4F2"
+        "format": "21-9",
+        "eyebrow": "Storage made simple",
+        "heading": "Practical pieces that fit your space",
+        "button": "Learn more",
+        "link": "shopify://collections/all"
       }
     },
     "zs_benefits": {
@@ -307,36 +428,16 @@
         "remove_bottom_margin": true
       }
     },
-    "zs_blog": {
-      "type": "zs-home-blog",
-      "blocks": {
-        "title": {
-          "type": "title",
-          "settings": {}
-        },
-        "summary": {
-          "type": "summary",
-          "settings": {
-            "excerpt_limit": 24
-          }
-        },
-        "button": {
-          "type": "button",
-          "settings": {
-            "button_label": "Read More"
-          }
-        }
-      },
-      "block_order": [
-        "title",
-        "summary",
-        "button"
-      ],
+    "zs_story": {
+      "type": "zs-home-split",
       "settings": {
-        "heading": "Home Storage and Organization Tips",
-        "article_1": "news/linen-closet-zones-and-labels",
-        "article_2": "news/keep-king-sheets-from-exploding-on-the-shelf",
-        "article_3": "news/small-closet-organization-ideas-the-one-rule-that-changes-everything"
+        "image": "shopify://shop_images/Home-About_US_5759d8d8-6756-412e-a739-52a9e440819e.png",
+        "eyebrow": "Our Philosophy",
+        "heading": "Simplify your space, Amplify your life",
+        "description": "<p>We believe good storage starts with understanding what needs to be stored. Every material and design detail serves a purpose. When your space is in harmony, life feels different. Not just tidier, but lighter.</p>",
+        "button": "Our Story",
+        "link": "shopify://pages/about-us",
+        "background": "#F8F4F2"
       }
     },
     "newsletter_pMVcfV": {
@@ -743,11 +844,15 @@
     "zs_bestsellers",
     "zs_bundle",
     "zs_materials",
-    "zs_rooms",
     "zs_videos",
-    "zs_story",
-    "zs_benefits",
+    "zs_strip",
+    "zs_rooms",
+    "zs_film",
+    "zs_woven",
     "zs_blog",
+    "zs_promo",
+    "zs_benefits",
+    "zs_story",
     "newsletter_pMVcfV",
     "custom_liquid_6BbCBa",
     "bad1f478-44f7-460a-82d8-392d8886d0fd",

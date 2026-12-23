@@ -1,33 +1,149 @@
-{%- comment -%}首屏使用独立移动端裁图，浏览器只请求当前视口对应的图片。{%- endcomment -%}
-{%- liquid
-  assign hero = section.settings.image | default: section.settings.mobile_image
-  assign mobile = section.settings.mobile_image
-  assign alt = section.settings.alt | default: hero.alt | default: ''
--%}
-<section class="zs-home-hero" style="--hero-bg: {{ section.settings.background }}; --hero-text: {{ section.settings.text_color }};">
-  {%- if hero != blank -%}
-    <picture>
-      {%- if mobile != blank -%}
-        <source media="(max-width: 767px)" sizes="100vw"
-          srcset="{{ mobile | image_url: width: 480 }} 480w, {{ mobile | image_url: width: 800 }} 800w, {{ mobile | image_url: width: 1200 }} 1200w">
-      {%- endif -%}
-      {{ hero | image_url: width: 2880 | image_tag: widths: '640, 960, 1280, 1600, 1920, 2400, 2880', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: alt }}
-    </picture>
-  {%- endif -%}
-  <div class="container--large zs-home-hero__copy">
-    <h1>{{ section.settings.heading | default: page_title | escape }}</h1>
-    {%- if section.settings.description != blank -%}
-      <p>{{ section.settings.description | escape }}</p>
-    {%- endif -%}
+{%- comment -%}保留主图配置和唯一 H1，追加的幻灯片使用普通标题。{%- endcomment -%}
+<zs-home-carousel style="--hero-bg: {{ section.settings.background }}; --hero-text: {{ section.settings.text_color }};" role="region" aria-label="Featured collections">
+  <div class="zs-home-track">
+    {%- for i in (0..section.blocks.size) -%}
+      {%- liquid
+        assign slide = section.settings
+        assign priority = 'high'
+        assign loading = 'eager'
+        if i > 0
+          assign index = i | minus: 1
+          assign block = section.blocks[index]
+          assign slide = block.settings
+          assign priority = 'auto'
+          assign loading = 'lazy'
+        endif
+        assign hero = slide.image | default: slide.mobile_image
+        assign mobile = slide.mobile_image
+        assign alt = slide.alt | default: hero.alt | default: ''
+      -%}
+      <div class="zs-home-hero" {% if i > 0 %}{{ block.shopify_attributes }}{% endif %}>
+        <picture>
+          {%- if hero != blank -%}
+            {%- if mobile != blank -%}
+              <source media="(max-width: 767px)" sizes="100vw"
+                srcset="{{ mobile | image_url: width: 480 }} 480w, {{ mobile | image_url: width: 800 }} 800w, {{ mobile | image_url: width: 1200 }} 1200w">
+            {%- endif -%}
+            {{ hero | image_url: width: 2880 | image_tag: widths: '640, 960, 1280, 1600, 1920, 2400, 2880', sizes: '100vw', loading: loading, fetchpriority: priority, alt: alt }}
+          {%- else -%}
+            <span class="zs-home-ratio" aria-hidden="true">16:9</span>
+          {%- endif -%}
+        </picture>
+        <div class="container--large zs-home-hero__copy">
+          {% if slide.eyebrow != blank %}<p class="zs-home-kicker">{{ slide.eyebrow | escape }}</p>{% endif %}
+          {%- if i == 0 -%}
+            <h1>{{ slide.heading | default: page_title | escape }}</h1>
+          {%- else -%}
+            <h2>{{ slide.heading | escape }}</h2>
+          {%- endif -%}
+          {% if slide.description != blank %}<p>{{ slide.description | escape }}</p>{% endif %}
+          {% if slide.button != blank and slide.link != blank %}
+            <a class="zs-home-action" href="{{ slide.link | escape }}">{{ slide.button | escape }}</a>
+          {% endif %}
+        </div>
+      </div>
+    {%- endfor -%}
   </div>
-</section>
+  {% if section.blocks.size > 0 %}
+    <div class="zs-home-controls">
+      <button type="button" data-step="-1" aria-label="Previous slide">‹</button>
+      {% for i in (0..section.blocks.size) %}
+        <button type="button" data-slide="{{ i }}" aria-label="Slide {{ forloop.index }}" aria-current="{% if i == 0 %}true{% else %}false{% endif %}"></button>
+      {% endfor %}
+      <button type="button" data-step="1" aria-label="Next slide">›</button>
+      {% if section.settings.autoplay %}
+        <button type="button" data-auto aria-label="Pause slideshow">Ⅱ</button>
+      {% endif %}
+    </div>
+  {% endif %}
+</zs-home-carousel>
+
+{% javascript %}
+  customElements.define('zs-home-carousel', class extends HTMLElement {
+    connectedCallback() {
+      if (this.ready) {
+        this.start();
+        return;
+      }
+      const track = this.querySelector('.zs-home-track');
+      const dots = this.querySelectorAll('[data-slide]');
+      if (!dots.length) return;
+      this.ready = true;
+      const slides = Array.from(track.children);
+      const current = () => Math.round(track.scrollLeft / track.clientWidth);
+      // 只滚动本组件，防止编辑器切换区块时带动整页。
+      const go = index => {
+        const target = (index + slides.length) % slides.length;
+        track.scrollTo({ left: target * track.clientWidth });
+      };
+      // 编辑器或减弱动态效果环境默认暂停，手动切换后不抢回当前画面。
+      const auto = this.querySelector('[data-auto]');
+      let running = auto && !window.Shopify?.designMode && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.start = () => {
+        clearInterval(this.timer);
+        if (!auto) return;
+        auto.textContent = running ? 'Ⅱ' : '▷';
+        auto.setAttribute('aria-label', running ? 'Pause slideshow' : 'Play slideshow');
+        if (running) this.timer = setInterval(() => {
+          if (!document.hidden && !this.matches(':hover')) go(current() + 1);
+        }, 6000);
+      };
+      const stop = () => {
+        running = false;
+        this.start();
+      };
+      this.start();
+      track.addEventListener('pointerdown', stop);
+      track.addEventListener('focusin', stop);
+      track.addEventListener('scroll', () => {
+        const index = current();
+        dots.forEach((dot, i) => dot.setAttribute('aria-current', String(index === i)));
+      }, { passive: true });
+      this.querySelector('.zs-home-controls').addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        if (button === auto) {
+          running = !running;
+          this.start();
+          return;
+        }
+        stop();
+        go(button.dataset.step ? current() + Number(button.dataset.step) : Number(button.dataset.slide));
+      });
+      this.addEventListener('shopify:block:select', event => go(slides.indexOf(event.target.closest('.zs-home-hero'))));
+    }
+
+    disconnectedCallback() {
+      clearInterval(this.timer);
+    }
+  });
+{% endjavascript %}
 
 {% schema %}
 {
   "name": "ZS 首页首屏",
   "enabled_on": { "templates": ["index"] },
   "limit": 1,
+  "class": "zs-home-slideshow",
+  "max_blocks": 5,
+  "blocks": [{
+    "type": "slide", "name": "附加轮播图",
+    "settings": [
+    { "type": "text", "id": "eyebrow", "label": "引题" },
+    { "type": "text", "id": "button", "label": "按钮文案" },
+    { "type": "url", "id": "link", "label": "按钮链接" },
+    { "type": "image_picker", "id": "image", "label": "桌面图片" },
+    { "type": "image_picker", "id": "mobile_image", "label": "手机图片" },
+    { "type": "text", "id": "alt", "label": "图片描述" },
+    { "type": "text", "id": "heading", "label": "标题" },
+    { "type": "textarea", "id": "description", "label": "简介" }
+    ]
+  }],
   "settings": [
+    { "type": "checkbox", "id": "autoplay", "label": "每 6 秒切换轮播图", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "引题" },
+    { "type": "text", "id": "button", "label": "按钮文案" },
+    { "type": "url", "id": "link", "label": "按钮链接" },
     { "type": "image_picker", "id": "image", "label": "桌面场景图（建议左侧留白）" },
     { "type": "image_picker", "id": "mobile_image", "label": "手机场景图（可选）" },
     { "type": "text", "id": "alt", "label": "图片描述" },

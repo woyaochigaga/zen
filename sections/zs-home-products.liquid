@@ -1,0 +1,48 @@
+{%- comment -%}手选商品优先，不足时只补齐占位，不混入其他集合商品。{%- endcomment -%}
+{{ 'zs-collection-grid.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'zs-collection-grid.js' | asset_url }}" defer></script>
+{%- liquid
+  assign items = section.settings.recommended_products | default: section.settings.fallback_collection.products
+  assign count = section.settings.products_limit
+-%}
+<section class="container--large zs-home-band zs-cg-scope" data-zs-card-interactive style="--zs-card-radius: {{ section.settings.card_radius }}px; --zs-badge-radius: {{ section.settings.badge_radius }}px;">
+  {% if section.settings.eyebrow != blank %}<p class="zs-home-kicker">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <div class="zs-home-products{% if section.settings.scroll %} zs-home-products--scroll{% endif %}">
+    {%- for i in (1..count) -%}
+      {% assign index = i | minus: 1 %}
+      {% assign item = items[index] %}
+      {% if item != blank %}
+        <div class="zs-home-item">
+          {% if item.vendor != blank %}<span class="zs-home-vendor">{{ item.vendor | escape }}</span>{% endif %}
+          {% render 'zs-collection-product-card', product: item, index: i, show_secondary_image: true, show_rating: true, show_discount_badge: true, show_quick_add: true, show_swatches: true, badge_bg_color: '#C78354', badge_text_color: '#F5F1EA' %}
+        </div>
+      {% elsif section.settings.show_placeholders %}
+        <div class="zs-home-empty" aria-hidden="true">
+          {% assign icon = index | modulo: 6 | plus: 1 | prepend: 'product-' %}
+          {{ icon | placeholder_svg_tag }}
+          <i></i><i></i>
+        </div>
+      {% endif %}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZS 首页商品",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "引题" },
+    { "type": "text", "id": "heading", "label": "标题 H2", "default": "Best Selling Home Organizers" },
+    { "type": "product_list", "id": "recommended_products", "label": "按顺序选择商品", "limit": 8 },
+    { "type": "collection", "id": "fallback_collection", "label": "未指定商品时使用的集合" },
+    { "type": "range", "id": "products_limit", "label": "商品位数量", "min": 2, "max": 8, "default": 8 },
+    { "type": "checkbox", "id": "scroll", "label": "横向滑动", "default": false },
+    { "type": "checkbox", "id": "show_placeholders", "label": "缺少商品时补齐占位", "default": true },
+    { "type": "range", "id": "card_radius", "label": "图片圆角", "min": 0, "max": 24, "default": 8, "unit": "px" },
+    { "type": "range", "id": "badge_radius", "label": "角标圆角", "min": 0, "max": 12, "default": 4, "unit": "px" }
+  ],
+  "presets": [{ "name": "ZS 首页商品" }]
+}
+{% endschema %}
