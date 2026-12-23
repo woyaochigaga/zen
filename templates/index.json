@@ -313,28 +313,32 @@
           "type": "entry",
           "settings": {
             "title": "Kitchen",
-            "collection": "kitchen"
+            "collection": "kitchen",
+            "link": "/collections/kitchen"
           }
         },
         "rooms2": {
           "type": "entry",
           "settings": {
             "title": "Bedroom",
-            "collection": "bedroom"
+            "collection": "bedroom",
+            "link": "/collections/bedroom"
           }
         },
         "rooms3": {
           "type": "entry",
           "settings": {
             "title": "Laundry & Bathroom",
-            "collection": "laundry-bathroom"
+            "collection": "laundry-bathroom",
+            "link": "/collections/laundry-bathroom"
           }
         },
         "rooms4": {
           "type": "entry",
           "settings": {
             "title": "Living & Workspace",
-            "collection": "living-workspace"
+            "collection": "living-workspace",
+            "link": "/collections/living-workspace"
           }
         },
         "rooms5": {
@@ -342,6 +346,7 @@
           "settings": {
             "title": "Baby & Nursery",
             "collection": "nursery-storage",
+            "link": "/collections/nursery-storage",
             "image": "shopify://shop_images/11-06.png",
             "alt": "Baby clothes arranged in drawer organizers"
           }
@@ -351,6 +356,7 @@
           "settings": {
             "title": "Linen Closet",
             "collection": "linen-closet",
+            "link": "/collections/linen-closet",
             "image": "shopify://shop_images/linen-blend-sheet-organizer-4-pack-floor_5981a8aa-2d51-4dca-91a4-b7ae47bf7078.png",
             "alt": "Matching organizers for bedding"
           }

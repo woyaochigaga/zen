@@ -29,7 +29,7 @@
         {{ block.settings.image_hover | image_url: width: 1440 | image_tag: widths: '180, 300, 460, 640, 960, 1440', sizes: sizes, loading: 'lazy', class: 'zs-home-tile__hover', alt: '' }}
       {%- endif -%}
       <span>{{ label | escape }}</span>
-      {%- if section.settings.layout == 'rooms' -%}
+      {%- if section.settings.layout == 'rooms' and url != blank -%}
         <span class="zs-home-tile__explore" aria-hidden="true">Explore <i>→</i></span>
       {%- endif -%}
     </a>

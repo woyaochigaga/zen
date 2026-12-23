@@ -599,12 +599,12 @@ zs-home-carousel { display: block; position: relative; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .zs-home-tile[href] > img,
+  .zs-home-tile[href] > :is(img, svg),
   .zs-home-link {
     transition: transform 240ms ease-out, box-shadow 240ms ease-out, background-color 180ms ease;
   }
 
-  .zs-home-tile[href]:hover > img {
+  .zs-home-tile[href]:hover > :is(img, svg) {
     transform: scale(1.02);
     box-shadow: 0 6px 18px rgb(68 47 32 / 12%);
   }
@@ -821,6 +821,10 @@ zs-home-carousel { display: block; position: relative; }
   .zs-home-tile__hover { transition: opacity 360ms ease; }
   .zs-home-tiles--rooms .zs-home-tile__explore { transition: opacity 240ms ease, transform 240ms ease; }
   .zs-home-tile__explore i { transition: transform 240ms ease; }
+}
+/* 触屏无 hover，探索入口常显；桌面仍按悬浮浮现。 */
+@media (hover: none), (pointer: coarse) {
+  .zs-home-tiles--rooms .zs-home-tile__explore { opacity: 1; transform: none; }
 }
 
 /* 视频沉浸式弹窗：桌面左右布局，手机全屏视频 + 底部商品条。 */
