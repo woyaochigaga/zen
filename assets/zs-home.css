@@ -179,6 +179,17 @@
   gap: var(--zs-home-gap);
 }
 .zs-home-band .blog-item { min-width: 0; }
+@media (min-width: 768px) {
+  .zs-home-band .blog-item {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  .zs-home-band .blog-item > .gutter-top--small:last-child {
+    margin-top: auto;
+  }
+}
 .zs-home-band .blog-item__excerpt {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -221,6 +232,11 @@
 }
 
 .zs-home-clip { --ratio: 9 / 16; min-width: 0; }
+
+/* 图标区的负下边距会把博客拉到图标文案上，后续间距由首页区块自身提供。 */
+.template-index [id$="__zs_benefits"] > .container--large {
+  margin-block: var(--zs-home-space) 0;
+}
 
 .template-index [id$="__zs_benefits"] .grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));

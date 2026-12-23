@@ -2,29 +2,35 @@
 {{ 'zs-collection-grid.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'zs-collection-grid.js' | asset_url }}" defer></script>
 {%- liquid
-  assign items = section.settings.recommended_products | default: section.settings.fallback_collection.products
+  assign items = section.settings.recommended_products
+  if items == blank
+    assign items = section.settings.fallback_collection.products
+  endif
   assign count = section.settings.products_limit
+  assign shown = 0
 -%}
 <section class="container--large zs-home-band zs-cg-scope" data-zs-card-interactive style="--zs-card-radius: {{ section.settings.card_radius }}px; --zs-badge-radius: {{ section.settings.badge_radius }}px;">
   {% if section.settings.eyebrow != blank %}<p class="zs-home-kicker">{{ section.settings.eyebrow | escape }}</p>{% endif %}
   <h2>{{ section.settings.heading | escape }}</h2>
   <div class="zs-home-products{% if section.settings.scroll %} zs-home-products--scroll{% endif %}">
-    {%- for i in (1..count) -%}
-      {% assign index = i | minus: 1 %}
-      {% assign item = items[index] %}
-      {% if item != blank %}
-        <div class="zs-home-item">
-          {% if item.vendor != blank %}<span class="zs-home-vendor">{{ item.vendor | escape }}</span>{% endif %}
-          {% render 'zs-collection-product-card', product: item, index: i, show_secondary_image: true, show_rating: true, show_discount_badge: true, show_quick_add: true, show_swatches: true, badge_bg_color: '#C78354', badge_text_color: '#F5F1EA' %}
-        </div>
-      {% elsif section.settings.show_placeholders %}
+    {%- comment -%}直接遍历 Shopify 返回的商品列表，避免按数字下标读取时误判为空。{%- endcomment -%}
+    {%- for item in items limit: count -%}
+      {%- assign shown = forloop.index -%}
+      <div class="zs-home-item">
+        {% if item.vendor != blank %}<span class="zs-home-vendor">{{ item.vendor | escape }}</span>{% endif %}
+        {% render 'zs-collection-product-card', product: item, index: forloop.index, show_secondary_image: true, show_rating: true, show_discount_badge: true, show_quick_add: true, show_swatches: true, badge_bg_color: '#C78354', badge_text_color: '#F5F1EA' %}
+      </div>
+    {%- endfor -%}
+    {%- if section.settings.show_placeholders and shown < count -%}
+      {%- assign last_index = count | minus: 1 -%}
+      {%- for index in (shown..last_index) -%}
         <div class="zs-home-empty" aria-hidden="true">
           {% assign icon = index | modulo: 6 | plus: 1 | prepend: 'product-' %}
           {{ icon | placeholder_svg_tag }}
           <i></i><i></i>
         </div>
-      {% endif %}
-    {%- endfor -%}
+      {%- endfor -%}
+    {%- endif -%}
   </div>
 </section>
 
