@@ -179,3 +179,5 @@
   .template-index .zs-home-band .blog-item__title-holder > a,
   .template-index .zs-home-band .blog-item a.button.button--icon { transition: none; }
 }
+
+/* 临时验证主题热更新，验证后立即移除。 */
