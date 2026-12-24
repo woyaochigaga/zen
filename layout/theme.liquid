@@ -182,6 +182,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </main>
   
     {%- sections 'footer-group' -%}
+    {%- if request.page_type == 'index' -%}
+      {%- comment -%}首页交接样式最后加载，覆盖页头、商品和博客区块的基础样式。{%- endcomment -%}
+      {{ 'zen-home-1800.css' | asset_url | stylesheet_tag }}
+    {%- endif -%}
     {%- section 'popups' -%}
     {%- section 'popup-age-verification' -%}
     {%- section 'exit-intent-popup' -%}

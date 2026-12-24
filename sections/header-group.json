@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "t:sections.refactor_words.labels.header_group",
@@ -5,6 +14,16 @@
     "zs_header": {
       "type": "zs-header",
       "blocks": {
+        "nav_home": {
+          "type": "nav_item",
+          "settings": {
+            "label": "Home",
+            "url": "/",
+            "hide_item": false,
+            "badge_text": "",
+            "sub_links": ""
+          }
+        },
         "nav_bundle": {
           "type": "nav_item",
           "settings": {
@@ -77,6 +96,7 @@
         }
       },
       "block_order": [
+        "nav_home",
         "nav_bundle",
         "nav_categories",
         "nav_materials",

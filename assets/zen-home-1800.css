@@ -1,0 +1,181 @@
+/* 首页定稿覆盖层。导航由主题配置生成，顺序为 Home、Bundle、Rooms、Sale、Blog、About Us。 */
+/* 公共外框只计算一次内边距，首屏和左右分屏的背景保持通栏。 */
+.template-index .zs-hf-scope .container--large,
+.template-index #main .container--large:not(.zs-home-split) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding-inline: 40px;
+}
+
+/* 沿用主题已加载的 Poppins 字体，不引入额外字体资源。 */
+.template-index [data-zs-header],
+.template-index .zs-hf-drawer,
+.template-index .zs-hf-search-form__input,
+.template-index .zs-hf-nav__trigger,
+.template-index .zs-hf-mobile-link {
+  font-family: Poppins, sans-serif;
+}
+
+@media (min-width: 1024px) {
+  .template-index .zs-hf-announcement__inner {
+    min-height: 31px;
+    color: #6e554c;
+  }
+
+  .template-index .zs-hf-header__top-inner {
+    min-height: 79px;
+    gap: 28px;
+  }
+
+  .template-index .zs-hf-logo img {
+    width: 150px !important;
+    height: auto !important;
+  }
+
+  .template-index .zs-hf-search-host { width: clamp(360px, 24vw, 400px); }
+  .template-index .zs-hf-search-form { height: 42px; border-radius: 24px; }
+  .template-index .zs-hf-header__nav-bar { box-shadow: none; }
+  .template-index .zs-hf-nav__list { justify-content: space-between; gap: 16px; }
+
+  .template-index .zs-hf-nav__trigger {
+    padding: 0;
+    height: 51px;
+    font: 400 15px/1.4 Poppins, sans-serif;
+    color: #333333;
+  }
+
+  .template-index .zs-hf-nav__trigger::after {
+    bottom: 0;
+    height: 2px;
+    background: #c78354;
+  }
+
+  .template-index .zs-hf-nav__trigger:is(:hover, :focus-visible, .is-active),
+  .template-index .is-open > .zs-hf-nav__trigger { color: #c78354; }
+
+  .template-index .zs-hf-nav__trigger:is(:hover, :focus-visible, .is-active)::after {
+    transform: scaleX(1);
+  }
+}
+
+/* 1500px 以下保留主题原间距，宽屏按交接稿扩展分类和商品网格。 */
+@media (min-width: 1500px) {
+  .template-index .zs-home-tiles--categories { gap: 28px; }
+  .template-index .zs-home-products { column-gap: 28px; }
+}
+
+@media (max-width: 1023px) {
+  .template-index .zs-hf-scope .container--large,
+  .template-index #main .container--large:not(.zs-home-split) {
+    padding-inline: 20px;
+  }
+}
+
+/* 博客标题和按钮左对齐，卡片等高及按钮底部对齐沿用首页基础样式。 */
+.template-index .zs-home-band:has(> .grid) > h2,
+.template-index .zs-home-band .blog-item { text-align: left; }
+
+.template-index .zs-home-band .blog-item__title-holder > a,
+.template-index .zs-home-band .blog-item__title-holder > a .text-animation--underline {
+  background-image: none;
+  text-decoration: none;
+  color: #333333;
+  transition: color 180ms ease;
+}
+
+.template-index .zs-home-band .blog-item__title-holder > a .text-animation--underline {
+  color: inherit;
+  transition: none;
+}
+
+/* 保留主题按钮的原生链接和单个 SVG 箭头，取消位移及伪元素箭头。 */
+.template-index .zs-home-band .blog-item a.button.button--icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 21px;
+  box-sizing: border-box;
+  font: 400 14px/1.4 Poppins, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  background: #c78354;
+  color: #f5f1ea;
+  border: 1px solid #c78354;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: none;
+  transform: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.template-index .zs-home-band .blog-item a.button.button--icon::before,
+.template-index .zs-home-band .blog-item a.button.button--icon::after {
+  content: none;
+  display: none;
+}
+
+.template-index .zs-home-band .blog-item a.button.button--icon .button__text {
+  color: inherit;
+  font: inherit;
+  transform: none !important;
+  transition: none;
+  opacity: 1;
+}
+
+.template-index .zs-home-band .blog-item a.button.button--icon .button__icon {
+  position: static;
+  display: flex;
+  order: 2;
+  align-items: center;
+  opacity: 1;
+  width: 18px;
+  height: 12px;
+  margin: 0;
+  transform: none !important;
+  color: inherit;
+  transition: none;
+}
+
+.template-index .zs-home-band .blog-item .button__icon svg {
+  width: 18px;
+  height: 10px;
+  transform: none !important;
+}
+
+.template-index .zs-home-band .blog-item a.button.button--icon .button__icon path {
+  fill: currentColor;
+}
+
+/* 仅按钮自身触发悬停，避免整卡悬停时改变按钮状态。 */
+@media (hover: hover) and (pointer: fine) {
+  .template-index .zs-home-band .blog-item__title-holder > a:hover { color: #c78354; }
+  .template-index .zs-home-band .blog-item a.button.button--icon:hover {
+    background: white;
+    color: #c78354;
+  }
+}
+
+.template-index .zs-home-band .blog-item__title-holder > a:focus-visible,
+.template-index .zs-home-band .blog-item a.button.button--icon:focus-visible {
+  outline: 2px solid #6e554c;
+  outline-offset: 4px;
+}
+
+.template-index .zs-home-band .blog-item a.button.button--icon:active {
+  background: #6e554c;
+  color: #f5f1ea;
+  border-color: #6e554c;
+}
+
+@media (pointer: coarse) {
+  .template-index .zs-home-band .blog-item a.button.button--icon { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-index .zs-home-band .blog-item__title-holder > a,
+  .template-index .zs-home-band .blog-item a.button.button--icon { transition: none; }
+}

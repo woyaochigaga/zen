@@ -641,7 +641,6 @@ zs-home-carousel { display: block; position: relative; }
   inset: 0;
 }
 .zs-home-band .blog-item .button { position: relative; }
-.zs-home-band .blog-item .button::after { content: "→"; margin-inline-start: 8px; }
 .zs-home-action:hover { color: var(--zs-home-taupe); }
 .zs-home-item .zs-cg-card__img--secondary { transition: opacity 320ms ease; }
 .template-index #main .zs-cg-quick-add.zs-home-added { opacity: 1; transform: none; }
@@ -715,11 +714,9 @@ zs-home-carousel { display: block; position: relative; }
   .zs-home-hero[data-active] .zs-home-hero__copy > :nth-child(n+3) { animation-delay: 200ms; }
   .zs-home-pin:not([open]) summary span { animation: zs-home-pulse 2.5s ease-in-out 2; }
   .zs-home-pin summary span,
-  .zs-home-band .blog-item .button::after,
   .zs-home-band .blog-item__image img,
   .zs-home-controls button,
   .zs-home-action { transition: transform 260ms ease, color 180ms ease, background-color 180ms ease; }
-  .zs-home-band .blog-item:is(:hover, :focus-within) .button::after { transform: translateX(4px); }
   .zs-home-band .blog-item:hover .blog-item__image img { transform: scale(1.035); }
   .zs-home-action:hover { transform: translateY(-2px); }
   .zs-home-controls button:active { transform: scale(.92); }
