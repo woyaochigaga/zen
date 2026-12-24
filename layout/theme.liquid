@@ -88,6 +88,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       {{ 'zs-home.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'zs-home.js' | asset_url }}" defer></script>
     {%- endif -%}
+    {%- if template.name == 'page' and template.suffix == 'about' -%}
+      {%- comment -%}关于我们资源只在独立模板加载，区块排序或隐藏不影响交互初始化。{%- endcomment -%}
+      {{ 'zs-about.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'zs-about.js' | asset_url }}" defer></script>
+    {%- endif -%}
   
     {{ content_for_header }}
   
