@@ -109,7 +109,7 @@
   margin-bottom: 0;
 }
 
-/* 两个图文区共用一套比例，长文案可以撑高整行。 */
+/* 图文区左右等宽，图片保持原位与整行齐平，长文案可以撑高整行。 */
 .zs-home-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -780,7 +780,6 @@ zs-home-carousel { display: block; position: relative; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .zs-home-enter .card__icon { animation: zs-home-icon 520ms ease-out var(--zs-delay, 0ms) backwards; }
-  .zs-home-parallax > img { transform: scale(1.06) translateY(var(--zs-parallax, 0px)); }
 }
 
 /* 分类悬浮换图、空间探索入口、材质局部放大，共用同一套淡入节奏。 */

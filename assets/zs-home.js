@@ -77,30 +77,6 @@
       .forEach(element => observer.observe(element));
   }
 
-  // Our Story 图片轻微视差：用独立 translate 属性，不与滚动渐入的 translate 冲突。
-  function setupParallax() {
-    if (reduced.matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const media = document.querySelector('[id$="__zs_story"] .zs-home-split__media');
-    const img = media?.querySelector('img');
-    if (!img) return;
-    media.classList.add('zs-home-parallax');
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const box = media.getBoundingClientRect();
-      if (box.bottom < 0 || box.top > innerHeight) return;
-      const ratio = (box.top + box.height / 2 - innerHeight / 2) / innerHeight;
-      media.style.setProperty('--zs-parallax', (ratio * -20).toFixed(1) + 'px');
-    };
-    addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    }, { passive: true });
-    addEventListener('resize', update, { passive: true });
-    update();
-  }
-
   // 手机端左右滑动切换商品第二张图，圆点按钮保证键盘也可达。
   function setupSwipe(root) {
     const items = root.matches?.('.zs-home-item') ? [root] : [...root.querySelectorAll('.zs-home-item')];
@@ -329,7 +305,6 @@
     setupReels(root);
   };
   setup(main);
-  setupParallax();
   document.addEventListener('shopify:section:load', event => {
     // 编辑器替换视频区块时清掉旧弹窗，避免残留隐藏节点。
     if (event.target.querySelector('zs-home-reels')) {
