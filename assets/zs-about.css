@@ -111,6 +111,9 @@
 @media (max-width: 1023px) {
   .zs-about-container { padding-inline: 20px; }
   .zs-about-copy { padding: 32px; }
+  /* 故事正文较长，平板提前堆叠，避免图片被拉成长条。 */
+  .zs-about-story__row { grid-template-columns: 1fr; }
+  .zs-about-story .zs-about-media { min-height: 0; aspect-ratio: 4 / 3; }
   .zs-about-rooms__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
