@@ -210,7 +210,7 @@
         "drawer_pin"
       ],
       "settings": {
-        "image": "shopify://shop_images/linen-closet-organizer-set-on-closet-shelves_e61c1824-b2e9-4d27-87b9-315151608024.png",
+        "image": "shopify://shop_images/20261224-165305.webp",
         "alt": "Matching sheet organizers and storage bins arranged on closet shelves",
         "eyebrow": "Get Organized and Save More",
         "heading": "Storage Sets for a More Organized Home",
@@ -231,7 +231,7 @@
             "collection": "linen-storage",
             "title": "Linen Storage",
             "link": "",
-            "image": "shopify://shop_images/linen-blend-66l-bin-loading-comforter_cf928fae-8881-48b1-8641-11cb273ac051.png",
+            "image": "shopify://shop_images/20261224-165328.jpg",
             "alt": "Rolled bedding in a linen-blend storage bin"
           }
         },
@@ -241,6 +241,7 @@
             "collection": "wooden-storage",
             "title": "Wooden Storage",
             "link": "",
+            "image": "shopify://shop_images/20261224-165332.jpg",
             "alt": ""
           }
         }
@@ -273,6 +274,7 @@
             "collection": "bedroom",
             "title": "Bedroom",
             "link": "/collections/bedroom",
+            "image": "shopify://shop_images/HOME-15___Bedroom_1200x900_f48f9472-5fb4-415b-891e-b77ad54ad9f4.webp",
             "alt": ""
           }
         },
@@ -282,6 +284,7 @@
             "collection": "laundry-bathroom",
             "title": "Laundry & Bathroom",
             "link": "/collections/laundry-bathroom",
+            "image": "shopify://shop_images/HOME-16___Laundry_Bathroom_1200x900_296c5821-da40-4ed9-be18-cda4ffce5a33.webp",
             "alt": ""
           }
         },
@@ -291,6 +294,7 @@
             "collection": "living-workspace",
             "title": "Living & Workspace",
             "link": "/collections/living-workspace",
+            "image": "shopify://shop_images/HOME-17___Living_Workspace_1200x900_806291b1-cc1d-49c2-99a9-81be1d70fa77.webp",
             "alt": ""
           }
         },
@@ -300,7 +304,7 @@
             "collection": "nursery-storage",
             "title": "Baby & Nursery",
             "link": "/collections/nursery-storage",
-            "image": "shopify://shop_images/11-06.png",
+            "image": "shopify://shop_images/HOME-18___Baby_Nursery_1200x900_39ff7aa6-51ed-4f26-a9c5-59c954e8f7af.webp",
             "alt": "Baby clothes arranged in drawer organizers"
           }
         },
@@ -310,7 +314,7 @@
             "collection": "linen-closet",
             "title": "Linen Closet",
             "link": "/collections/linen-closet",
-            "image": "shopify://shop_images/linen-blend-sheet-organizer-4-pack-floor_5981a8aa-2d51-4dca-91a4-b7ae47bf7078.png",
+            "image": "shopify://shop_images/HOME-19___Linen_Closet_1200x900_a8a97ca1-925a-4538-831d-113139b560ae.webp",
             "alt": "Matching organizers for bedding"
           }
         }
@@ -389,7 +393,7 @@
     "zs_story": {
       "type": "zs-home-split",
       "settings": {
-        "image": "shopify://shop_images/linen-blend-66l-bin-carry-handles_b7233974-a844-4852-83cd-7552cfce2927.png",
+        "image": "shopify://shop_images/HOME-20F3___3264x2448_67b89019-feca-428a-ba1c-f4623b09dda6.webp",
         "alt": "A linen storage bin being lifted by its side handles",
         "eyebrow": "Our Philosophy",
         "heading": "Simplify your space, Amplify your life",
@@ -398,7 +402,7 @@
         "show_price": false,
         "button": "Our Story",
         "link": "shopify://pages/about-us",
-        "background": "#f8f4f2"
+        "background": "#FFFFFF"
       }
     },
     "zs_benefits": {
