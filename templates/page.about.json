@@ -1,0 +1,190 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "zs-about-intro",
+      "settings": {
+        "heading": "About ZenStorage",
+        "slogan": "Simplify Your Space. Amplify Your Life.",
+        "description": "<p>ZenStorage is a home storage and organization brand that starts with your space and designs storage to fit it.</p>",
+        "image": "shopify://shop_images/linen-blend-sheet-organizers-pull-from-shelf_c9bc5ec8-4593-41e1-a8a5-6e5f0b5541a3.png",
+        "image_alt": "Linen storage organizers arranged on shelves in a calm, welcoming home"
+      }
+    },
+    "stats": {
+      "type": "zs-about-stats",
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "stat1": {
+          "type": "stat",
+          "settings": {
+            "value": "2023",
+            "label": "Founded"
+          }
+        },
+        "stat2": {
+          "type": "stat",
+          "settings": {
+            "value": "500K+",
+            "label": "Households Served"
+          }
+        },
+        "stat3": {
+          "type": "stat",
+          "settings": {
+            "value": "10+",
+            "label": "Years of Team Experience"
+          }
+        },
+        "stat4": {
+          "type": "stat",
+          "settings": {
+            "value": "600K+",
+            "label": "Organizers Sold"
+          }
+        }
+      },
+      "block_order": [
+        "stat1",
+        "stat2",
+        "stat3",
+        "stat4"
+      ]
+    },
+    "story": {
+      "type": "zs-about-story",
+      "settings": {
+        "heading": "It Started with a Need for Change",
+        "description": "<p>Organized chaos. For years, that was my work, my life, and my space. My linen closet was one big pile of sheets, but I knew the set I wanted was in there somewhere. Then in 2020, I got sick. Nothing life-threatening, just the kind of exhaustion that rest doesn't fix. I stepped back from my career and finally spent real time at home.</p><p>Clearing things out was a relief, and soon I was tidying whole rooms. But the storage I could buy kept letting me down. Fabric bins slumped once they were half empty. Nothing matched. And finding one sheet set still meant pulling apart the whole pile.</p><p>In 2023, I founded ZenStorage to make storage that works for everyday life. Our collection now includes organizers for bedding, kitchens, nurseries, laundry rooms, and home offices. Yet my belief remains the same. When your space is in harmony, life feels different. Not just tidier, but lighter.</p>",
+        "image": "shopify://shop_images/linen-closet-organizer-set-on-closet-shelves_e61c1824-b2e9-4d27-87b9-315151608024.png",
+        "image_alt": "Matching bedding organizers and storage bins on a linen closet shelf",
+        "founder_name": "Jane",
+        "founder_role": "Founder of ZenStorage"
+      }
+    },
+    "difference": {
+      "type": "zs-about-difference",
+      "settings": {
+        "heading": "The ZenStorage Difference"
+      },
+      "blocks": {
+        "whole_home": {
+          "type": "advantage",
+          "settings": {
+            "heading": "Whole Home Storage Solutions",
+            "description": "<p>Our storage collection covers bedding, clothing, toys, and dinnerware. With a variety of sizes, capacities, and <a href=\"/collections/all?view=bundle\">matching sets</a>, you can combine products to suit your space and keep a consistent look throughout your home.</p>",
+            "image": "shopify://shop_images/linen-closet-organizer-set-on-closet-shelves_e61c1824-b2e9-4d27-87b9-315151608024.png",
+            "image_alt": "A coordinated set of linen closet storage products"
+          }
+        },
+        "real_home": {
+          "type": "advantage",
+          "settings": {
+            "heading": "Designed for Real Homes",
+            "description": "<p>We develop our products around everyday storage challenges. Reinforced steel frames, multiple access points, and clear windows improve stability, accessibility, and visibility.</p>",
+            "image": "shopify://shop_images/linen-blend-66l-bin-carry-handles_b7233974-a844-4852-83cd-7552cfce2927.png",
+            "image_alt": "Linen storage bin with reinforced handles and a clear front window"
+          }
+        },
+        "materials": {
+          "type": "advantage",
+          "settings": {
+            "heading": "Materials for Everyday Living",
+            "description": "<p>We use <a href=\"/collections/linen-storage\">linen blend and linen type fabrics</a> to bring soft texture and warmth to everyday storage. Steel frames and firm inner panels help storage bins maintain their shape, while wooden frames provide structural support for our baby bookshelves and kids’ toy organizers.</p>",
+            "image": "shopify://shop_images/linen-blend-66l-bin-loading-comforter_cf928fae-8881-48b1-8641-11cb273ac051.png",
+            "image_alt": "Linen fabric storage bin holding a comforter"
+          }
+        }
+      },
+      "block_order": [
+        "whole_home",
+        "real_home",
+        "materials"
+      ]
+    },
+    "rooms": {
+      "type": "zs-about-rooms",
+      "settings": {
+        "heading": "Shop by Room"
+      },
+      "blocks": {
+        "rooms1": {
+          "type": "room",
+          "settings": {
+            "title": "Kitchen",
+            "collection": "kitchen",
+            "link": "/collections/kitchen"
+          }
+        },
+        "rooms2": {
+          "type": "room",
+          "settings": {
+            "title": "Bedroom",
+            "collection": "bedroom",
+            "link": "/collections/bedroom"
+          }
+        },
+        "rooms3": {
+          "type": "room",
+          "settings": {
+            "title": "Laundry & Bathroom",
+            "collection": "laundry-bathroom",
+            "link": "/collections/laundry-bathroom"
+          }
+        },
+        "rooms4": {
+          "type": "room",
+          "settings": {
+            "title": "Living & Workspace",
+            "collection": "living-workspace",
+            "link": "/collections/living-workspace"
+          }
+        },
+        "rooms5": {
+          "type": "room",
+          "settings": {
+            "title": "Baby & Nursery",
+            "collection": "nursery-storage",
+            "link": "/collections/nursery-storage",
+            "image": "shopify://shop_images/11-06.png",
+            "image_alt": "Baby clothes arranged in drawer organizers"
+          }
+        },
+        "rooms6": {
+          "type": "room",
+          "settings": {
+            "title": "Linen Closet",
+            "collection": "linen-closet",
+            "link": "/collections/linen-closet",
+            "image": "shopify://shop_images/linen-blend-sheet-organizer-4-pack-floor_5981a8aa-2d51-4dca-91a4-b7ae47bf7078.png",
+            "image_alt": "Matching organizers for bedding"
+          }
+        }
+      },
+      "block_order": [
+        "rooms1",
+        "rooms2",
+        "rooms3",
+        "rooms4",
+        "rooms5",
+        "rooms6"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "stats",
+    "story",
+    "difference",
+    "rooms"
+  ]
+}
