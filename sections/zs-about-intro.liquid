@@ -1,0 +1,72 @@
+{%- comment -%}首屏只输出一个 H1；移动图可独立配置，未配置时使用桌面图。{%- endcomment -%}
+<section class="zs-about zs-about-intro" aria-labelledby="AboutTitle-{{ section.id }}">
+  <div class="zs-about-container">
+    <div class="zs-about-intro__copy">
+      <h1 id="AboutTitle-{{ section.id }}">{{ section.settings.heading | default: page.title | escape }}</h1>
+      {% if section.settings.slogan != blank %}<p class="zs-about-slogan">{{ section.settings.slogan | escape }}</p>{% endif %}
+      {% if section.settings.description != blank %}<div class="zs-about-prose">{{ section.settings.description }}</div>{% endif %}
+    </div>
+    {%- assign photo = section.settings.image | default: section.settings.mobile_image -%}
+    {% if photo != blank %}
+      <picture class="zs-about-intro__image">
+        {% if section.settings.mobile_image != blank %}
+          <source media="(max-width: 767px)" srcset="{{ section.settings.mobile_image | image_url: width: 480 }} 480w, {{ section.settings.mobile_image | image_url: width: 800 }} 800w" sizes="calc(100vw - 40px)">
+        {% endif %}
+        {%- assign alt = section.settings.image_alt | default: photo.alt | default: section.settings.heading -%}
+        {{ photo | image_url: width: 2400 | image_tag: widths: '480, 800, 1200, 1600, 2000, 2400', sizes: '(max-width: 767px) calc(100vw - 40px), (max-width: 1800px) calc(100vw - 80px), 1720px', loading: 'eager', fetchpriority: 'high', alt: alt }}
+      </picture>
+    {% elsif request.design_mode %}
+      <div class="zs-about-placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZS 关于我们 · 品牌介绍",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "页面标题 H1",
+      "default": "About ZenStorage"
+    },
+    {
+      "type": "text",
+      "id": "slogan",
+      "label": "品牌口号"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "品牌简介"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "图片"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "图片描述"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "手机端图片（可选）"
+    }
+  ],
+  "limit": 1,
+  "presets": [
+    {
+      "name": "ZS 关于我们 · 品牌介绍"
+    }
+  ]
+}
+{% endschema %}

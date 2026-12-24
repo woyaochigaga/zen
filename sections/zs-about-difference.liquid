@@ -1,0 +1,75 @@
+{%- comment -%}优势使用可排序区块，桌面按当前顺序交替，手机保持先图后文。{%- endcomment -%}
+<section class="zs-about zs-about-difference">
+  <div class="zs-about-container">
+    {% if section.settings.heading != blank %}<h2 class="zs-about-heading" data-zs-about-reveal>{{ section.settings.heading | escape }}</h2>{% endif %}
+    <div class="zs-about-difference__rows">
+      {% for block in section.blocks %}
+        <article class="zs-about-row{% if block.settings.image == blank %} zs-about-row--text-only{% endif %}" data-zs-about-reveal {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            <div class="zs-about-media">
+              {% assign alt = block.settings.image_alt | default: block.settings.image.alt | default: block.settings.heading %}
+              {{ block.settings.image | image_url: width: 1600 | image_tag: widths: '400, 640, 900, 1200, 1600', sizes: '(max-width: 767px) calc(100vw - 40px), 50vw', loading: 'lazy', alt: alt }}
+            </div>
+          {% endif %}
+          <div class="zs-about-copy">
+            {% if block.settings.heading != blank %}<h3>{{ block.settings.heading | escape }}</h3>{% endif %}
+            <div class="zs-about-prose">{{ block.settings.description }}</div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZS 关于我们 · 核心优势",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "标题 H2",
+      "default": "The ZenStorage Difference"
+    }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "advantage",
+      "name": "品牌优势",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "标题 H3"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "正文（支持产品和集合链接）"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图片"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "图片描述"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZS 关于我们 · 核心优势"
+    }
+  ]
+}
+{% endschema %}

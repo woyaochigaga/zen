@@ -1,0 +1,64 @@
+{%- comment -%}数据仅从后台区块读取，不自动补数字；未确认的数据区在默认模板中禁用。{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+<section class="zs-about zs-about-stats">
+  <div class="zs-about-container">
+    {% if section.settings.heading != blank %}<h2 class="zs-about-heading" data-zs-about-reveal>{{ section.settings.heading | escape }}</h2>{% endif %}
+    <dl class="zs-about-stats__grid" style="--zs-about-stats-count: {{ section.blocks.size }};">
+      {% for block in section.blocks %}
+        {% if block.settings.value != blank and block.settings.label != blank %}
+          <div class="zs-about-stat" data-zs-about-reveal {{ block.shopify_attributes }}>
+            <dt>{{ block.settings.label | escape }}</dt>
+            <dd>{{ block.settings.value | escape }}</dd>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ZS 关于我们 · 品牌数据",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "请核实数字及统计口径后再启用。经验年限应注明是团队经验。"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "区块标题（可选）"
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "数据项",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "数字或年份"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "说明"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZS 关于我们 · 品牌数据"
+    }
+  ]
+}
+{% endschema %}

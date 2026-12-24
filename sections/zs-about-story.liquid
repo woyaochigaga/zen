@@ -1,0 +1,71 @@
+{%- comment -%}图片缺失时自然切换纯文字；整组图文一起渐入，避免两侧错位。{%- endcomment -%}
+<section class="zs-about zs-about-story">
+  <div class="zs-about-container">
+    <div class="zs-about-row zs-about-story__row{% if section.settings.image == blank %} zs-about-row--text-only{% endif %}" data-zs-about-reveal>
+      {% if section.settings.image != blank %}
+        <div class="zs-about-media">
+          {% assign alt = section.settings.image_alt | default: section.settings.image.alt | default: section.settings.heading %}
+          {{ section.settings.image | image_url: width: 1600 | image_tag: widths: '400, 640, 900, 1200, 1600', sizes: '(max-width: 767px) calc(100vw - 40px), 50vw', loading: 'lazy', alt: alt }}
+        </div>
+      {% endif %}
+      <div class="zs-about-copy">
+        {% if section.settings.heading != blank %}<h2>{{ section.settings.heading | escape }}</h2>{% endif %}
+        <div class="zs-about-prose">{{ section.settings.description }}</div>
+        {% if section.settings.founder_name != blank or section.settings.founder_role != blank %}
+          <div class="zs-about-signature">
+            {% if section.settings.founder_name != blank %}<p>{{ section.settings.founder_name | escape }}</p>{% endif %}
+            {% if section.settings.founder_role != blank %}<p>{{ section.settings.founder_role | escape }}</p>{% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZS 关于我们 · 品牌故事",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "标题 H2"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "品牌故事（支持正文链接）"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "图片"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "图片描述"
+    },
+    {
+      "type": "text",
+      "id": "founder_name",
+      "label": "创始人姓名"
+    },
+    {
+      "type": "text",
+      "id": "founder_role",
+      "label": "创始人身份"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZS 关于我们 · 品牌故事"
+    }
+  ]
+}
+{% endschema %}
