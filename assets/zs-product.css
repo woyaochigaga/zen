@@ -24,6 +24,7 @@
 .zs-product-item p { margin: 0; }
 .zs-product-faqs { max-width: 800px; }
 .zs-product-reviews { scroll-margin-top: 100px; }
+.zs-product-reviews .jdgm-rev-widg__title { display: none; }
 @media (max-width: 767px) {
   .zs-product-trust { grid-template-columns: 1fr; }
   .zs-product-band { padding: 32px 0; }

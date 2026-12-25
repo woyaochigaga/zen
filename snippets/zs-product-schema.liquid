@@ -3,7 +3,7 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  {%- if product.has_only_default_variant -%}
+  {%- if product.variants.size == 1 -%}
     {%- assign variant = product.selected_or_first_available_variant -%}
     "@type": "Product",
     "name": {{ product.title | json }},

@@ -604,12 +604,12 @@
 
             <div class="product__sku-barcode text-size--small" {{ block.shopify_attributes }}>
               <span class="product__sku" data-js-product-sku>
-                {%- if current_variant.sku != empty -%}
+                {%- if current_variant.sku != blank -%}
                   {{ 'products.page.sku' | t }}{{ current_variant.sku | escape }}
                 {%- endif -%}
               </span>
               <span class="product__barcode" data-js-product-barcode>
-                {%- if current_variant.barcode != empty -%}
+                {%- if current_variant.barcode != blank -%}
                   {{ 'products.page.barcode' | t }}{{ current_variant.barcode | escape }}
                 {%- endif -%}
               </span>
@@ -645,8 +645,13 @@
           {%- when 'variant_picker' -%}
 
             {%- assign color_label = settings.color_swatches_labels | split: ',' -%}
+            {%- comment -%}通用模板中的单变体商品无需显示无选择意义的选项。{%- endcomment -%}
+            {%- assign zs_hide_single_variant = false -%}
+            {%- if template.suffix == 'zs-universal' and product.variants.size == 1 -%}
+              {%- assign zs_hide_single_variant = true -%}
+            {%- endif -%}
 
-            {%- unless product.has_only_default_variant -%}
+            {%- unless product.has_only_default_variant or zs_hide_single_variant -%}
             <div class="sidebar-widget sidebar-widget--{{ block.settings.style }}"
               {% if product.available == false and block.settings.unavailable_variants == 'hide' %} style="display:none" {% endif %}
             >
