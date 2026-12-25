@@ -183,6 +183,8 @@
     --color-borders-header: {{ color_borders_header }};
 
     --color-background-main: {{ color_background_main }};
+    /* 通用商品页从主题设置读取品牌强调色。 */
+    --color-accent-main: {{ settings.color_accent_main | default: '#C78354' }};
     --color-secondary-background-main: {{ color_secondary_background_main }};
     --color-third-background-main: {{ color_third_background_main }};
     --color-fourth-background-main: {{ color_fourth_background_main }};

@@ -206,11 +206,11 @@
     "social_instagram": "https://www.instagram.com/zenstorageofficial/",
     "social_pinterest": "https://www.pinterest.com/ZenStorageHome/",
     "social_youtube": "",
-    "color_accent_header": "#f25a38",
-    "color_accent_main": "#f25a38",
+    "color_accent_header": "#C78354",
+    "color_accent_main": "#C78354",
     "color_background_cards": "#FFFFFF",
-    "color_accent_cards": "#f25a38",
-    "color_accent_footer": "#f25a38",
+    "color_accent_cards": "#C78354",
+    "color_accent_footer": "#C78354",
     "sections": {
       "popups": {
         "type": "popups",

@@ -1,5 +1,13 @@
 .zs-product-rating-link { display: inline-block; color: inherit; text-decoration: none; }
 .zs-product-rating-link:hover { text-decoration: underline; }
+/* 仅调整通用商品模板的购买反馈，颜色由主题设置统一控制。 */
+.template-product-zs-universal .product-form .add-to-cart.button--solid,
+.template-product-zs-universal .sticky-add-to-cart .button--solid { background-color: var(--color-accent-main); border-color: var(--color-accent-main); color: #1a1a1a; }
+.template-product-zs-universal .product-form .add-to-cart.button--solid:hover:not(.disabled),
+.template-product-zs-universal .sticky-add-to-cart .button--solid:hover { background-color: #b37347; border-color: #b37347; }
+.template-product-zs-universal .product-variant__item--radio input:checked + label { border-color: var(--color-accent-main) !important; box-shadow: 0 0 0 1px var(--color-accent-main); }
+.template-product-zs-universal .zs-product-accordions summary::after,
+.template-product-zs-universal .zs-product-faqs summary::after { color: var(--color-accent-main); }
 .zs-product-trust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 12px 0 20px; padding: 0; list-style: none; font-size: 13px; line-height: 1.4; }
 .zs-product-trust li { display: flex; align-items: flex-start; gap: 7px; }
 .zs-product-trust li span { flex: none; }
