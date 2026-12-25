@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "footer",
   "name": "t:sections.refactor_words.labels.footer_group",
@@ -70,7 +79,7 @@
           "type": "link_column",
           "settings": {
             "heading": "Information",
-            "fallback_links": "About Us | /pages/about-us\nBlog | /blogs/news"
+            "fallback_links": "About Us | /pages/about-us?view=about\nBlog | /blogs/news"
           }
         },
         "customer_service": {

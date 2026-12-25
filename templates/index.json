@@ -34,7 +34,7 @@
             "eyebrow": "Hands that care",
             "heading": "Made by hands that learned the craft.",
             "button": "Explore",
-            "link": "shopify://pages/about-us"
+            "link": "/pages/about-us?view=about"
           },
           "disabled": true
         }
@@ -382,7 +382,7 @@
         "eyebrow": "Woven through time",
         "heading": "The patterns are in my heart",
         "button": "Our story",
-        "link": "shopify://pages/about-us"
+        "link": "/pages/about-us?view=about"
       },
       "disabled": true
     },
@@ -508,7 +508,7 @@
         "heading": "Simplify your space, Amplify your life",
         "description": "<p>We believe good storage starts with understanding what needs to be stored. Every material and design detail serves a purpose. When your space is in harmony, life feels different. Not just tidier, but lighter.</p>",
         "button": "Our Story",
-        "link": "shopify://pages/about-us",
+        "link": "/pages/about-us?view=about",
         "background": "#F8F4F2",
         "alt": "A linen storage bin being lifted by its side handles"
       }

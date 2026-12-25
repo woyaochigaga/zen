@@ -88,7 +88,7 @@
           "type": "nav_item",
           "settings": {
             "label": "About Us",
-            "url": "/pages/about-us",
+            "url": "/pages/about-us?view=about",
             "hide_item": false,
             "badge_text": "",
             "sub_links": ""
