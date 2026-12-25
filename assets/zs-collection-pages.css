@@ -66,6 +66,16 @@
   grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
 }
 
+/* 未上传图片时保留文案，编辑器中仍显示上传提示。 */
+.zs-cp-banner--text-only,
+.zs-cp-banner--blend.zs-cp-banner--text-only {
+  grid-template-columns: 1fr;
+}
+
+.zs-cp-banner--text-only .zs-cp-banner__content {
+  max-width: 900px;
+}
+
 .zs-cp-banner__content {
   display: flex;
   flex-direction: column;
@@ -486,6 +496,15 @@
 
 .zs-cp-split--image-right {
   grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+}
+
+.zs-cp-split--text-only,
+.zs-cp-split--image-right.zs-cp-split--text-only {
+  grid-template-columns: 1fr;
+}
+
+.zs-cp-split--text-only .zs-cp-split__content {
+  max-width: 900px;
 }
 
 .zs-cp-split--image-right .zs-cp-split__media {

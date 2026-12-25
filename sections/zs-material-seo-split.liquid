@@ -25,7 +25,8 @@
       --zs-split-img-radius: {{ section.settings.image_radius | default: 14 }}px;
     "
   >
-    <div class="zs-cp-split {% if img_pos == 'right' %}zs-cp-split--image-right{% endif %} {% if section.settings.layout_style == 'integrated' %}zs-cp-split--integrated{% endif %} {% if section.settings.layout_style == 'integrated' and section.settings.enable_gradient_blend %}zs-cp-split--blend{% endif %}">
+    <div class="zs-cp-split {% if img_pos == 'right' %}zs-cp-split--image-right{% endif %} {% if section.settings.layout_style == 'integrated' %}zs-cp-split--integrated{% endif %} {% if section.settings.layout_style == 'integrated' and section.settings.enable_gradient_blend %}zs-cp-split--blend{% endif %} {% if img_obj == blank and request.design_mode == false %}zs-cp-split--text-only{% endif %}">
+      {%- if img_obj != blank or request.design_mode -%}
       <div class="zs-cp-split__media">
         {%- if img_obj != blank -%}
           {{
@@ -49,6 +50,7 @@
           </div>
         {%- endif -%}
       </div>
+      {%- endif -%}
 
       <div class="zs-cp-split__content">
         {%- if section.settings.eyebrow != blank -%}

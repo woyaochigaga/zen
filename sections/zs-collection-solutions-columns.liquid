@@ -31,6 +31,7 @@
           assign b_link = block.settings.link_url
         -%}
         <article class="zs-cp-sol-card" {{ block.shopify_attributes }}>
+          {%- if b_img != blank or request.design_mode -%}
           {%- if b_link != blank -%}
             <a href="{{ b_link }}" class="zs-cp-sol-card__media-link" aria-label="{{ block.settings.title | escape }}">
           {%- else -%}
@@ -63,6 +64,7 @@
             </a>
           {%- else -%}
             </div>
+          {%- endif -%}
           {%- endif -%}
 
           {%- if block.settings.title != blank -%}
