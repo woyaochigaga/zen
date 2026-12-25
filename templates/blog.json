@@ -38,7 +38,7 @@
       ],
       "settings": {
         "enable_tags": false,
-        "layout": "grid-1",
+        "layout": "grid-2 grid-lap-1",
         "post_limit": 6,
         "blog_show_image": true,
         "image_aspect_ratio": "1.33333",
