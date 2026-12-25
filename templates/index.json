@@ -11,38 +11,49 @@
   "sections": {
     "zs_hero": {
       "type": "zs-home-hero",
-      "settings": {
-        "image": "shopify://shop_images/linen-blend-sheet-organizers-pull-from-shelf_c9bc5ec8-4593-41e1-a8a5-6e5f0b5541a3.png",
-        "heading": "Organization and Storage Solutions for Home",
-        "description": "Turn cluttered closets, crowded drawers and messy shelves into organized spaces where everything has its place.",
-        "alt": "Beige linen sheet organizers on a closet shelf"
-      },
       "blocks": {
         "craft": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "eyebrow": "Wicker Baskets",
-            "heading": "Functional, idyllic, textured.",
             "button": "Shop Now",
-            "link": "shopify://collections/all"
-          },
-          "disabled": true
+            "link": "shopify://collections/all",
+            "alt": "",
+            "heading": "Functional, idyllic, textured.",
+            "description": ""
+          }
         },
         "room": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "eyebrow": "Hands that care",
-            "heading": "Made by hands that learned the craft.",
             "button": "Explore",
-            "link": "/pages/about-us?view=about"
-          },
-          "disabled": true
+            "link": "/pages/about-us?view=about",
+            "alt": "",
+            "heading": "Made by hands that learned the craft.",
+            "description": ""
+          }
         }
       },
       "block_order": [
         "craft",
         "room"
-      ]
+      ],
+      "custom_css": [],
+      "settings": {
+        "autoplay": true,
+        "eyebrow": "",
+        "button": "",
+        "link": "",
+        "image": "shopify://shop_images/01-hero.jpg",
+        "alt": "Beige linen sheet organizers on a closet shelf",
+        "heading": "Organization and Storage Solutions for Home",
+        "description": "Turn cluttered closets, crowded drawers and messy shelves into organized spaces where everything has its place.",
+        "background": "#f5f1ea",
+        "text_color": "#333333"
+      }
     },
     "zs_categories": {
       "type": "zs-home-collections",
@@ -50,8 +61,9 @@
         "categories1": {
           "type": "entry",
           "settings": {
-            "title": "Storage Boxes & Baskets",
             "collection": "linen-closet",
+            "title": "Storage Boxes & Baskets",
+            "link": "",
             "image": "shopify://shop_images/11_e59ed2f6-ba07-4fb9-8bcc-6f8493ef2bd0.jpg",
             "alt": "Open beige storage basket with handles"
           }
@@ -59,7 +71,9 @@
         "categories2": {
           "type": "entry",
           "settings": {
+            "collection": "",
             "title": "Drawer Organizers",
+            "link": "",
             "image": "shopify://shop_images/00.jpg",
             "alt": "Six compartment drawer organizer"
           }
@@ -67,34 +81,45 @@
         "categories3": {
           "type": "entry",
           "settings": {
-            "title": "Dish Storage Containers"
+            "collection": "",
+            "title": "Dish Storage Containers",
+            "link": "",
+            "alt": ""
           }
         },
         "categories4": {
           "type": "entry",
           "settings": {
+            "collection": "nursery-storage",
             "title": "Toy Storage Organizers",
-            "collection": "nursery-storage"
+            "link": "",
+            "alt": ""
           }
         },
         "categories5": {
           "type": "entry",
           "settings": {
+            "collection": "nursery-storage",
             "title": "Kids Bookshelves",
-            "collection": "nursery-storage"
+            "link": "",
+            "alt": ""
           }
         },
         "categories6": {
           "type": "entry",
           "settings": {
+            "collection": "nursery-storage",
             "title": "Kids Closet Organization",
-            "collection": "nursery-storage"
+            "link": "",
+            "alt": ""
           }
         },
         "categories7": {
           "type": "entry",
           "settings": {
+            "collection": "",
             "title": "Storage Ottomans",
+            "link": "",
             "image": "shopify://shop_images/3-1_83dcfff8-0c4f-4481-af31-c8b2c66b6742.jpg",
             "alt": "Beige square storage ottoman"
           }
@@ -102,7 +127,9 @@
         "categories8": {
           "type": "entry",
           "settings": {
+            "collection": "",
             "title": "Laundry Hampers",
+            "link": "",
             "image": "shopify://shop_images/0_8200e117-bff0-4935-a45a-570f0f0aafe0.jpg",
             "alt": "Laundry hamper with lid"
           }
@@ -119,23 +146,31 @@
         "categories8"
       ],
       "settings": {
+        "heading": "",
         "layout": "categories"
       }
     },
     "zs_bestsellers": {
       "type": "zs-home-products",
       "settings": {
+        "eyebrow": "",
         "heading": "Best Selling Home Organizers",
-        "fallback_collection": "best-sellers",
-        "products_limit": 8,
-        "show_placeholders": true,
         "recommended_products": [
-          "linen-type-cloth-foldable-sheet-storage-box-king-queen-size-with-window-and-label-gray-4-pack",
+          "undyed-linen-fabric-foldable-sheet-storage-box-king-queen-size-with-window-and-label-zenstorage",
           "linen-closet-organizer-set-6-piece",
           "linen-type-open-top-storage-basket-with-dual-carry-handles-beige",
           "linen-type-storage-bin-with-lid-metal-label-holder-beige",
-          "zenstorage-baby-dresser-drawer-organizer"
-        ]
+          "hard-shell-china-storage-set",
+          "zenstorage-baby-dresser-drawer-organizer",
+          "wooden-toy-storage-organizer",
+          "double-sided-montessori-bookshelf"
+        ],
+        "fallback_collection": "best-sellers",
+        "products_limit": 8,
+        "scroll": false,
+        "show_placeholders": true,
+        "card_radius": 8,
+        "badge_radius": 4
       }
     },
     "zs_bundle": {
@@ -166,16 +201,22 @@
           }
         }
       },
-      "block_order": ["box_pin", "set_pin", "drawer_pin"],
+      "block_order": [
+        "box_pin",
+        "set_pin",
+        "drawer_pin"
+      ],
       "settings": {
+        "image": "shopify://shop_images/20261224-165305.webp",
+        "alt": "Matching sheet organizers and storage bins arranged on closet shelves",
         "eyebrow": "Get Organized and Save More",
         "heading": "Storage Sets for a More Organized Home",
         "description": "<p>Save more when you shop for storage sets. Organize bedding, drawers and everyday essentials with coordinated storage solutions at better value.</p>",
         "product": "linen-closet-organizer-set-6-piece",
         "show_price": true,
         "button": "Shop Storage Sets",
-        "image": "shopify://shop_images/linen-closet-organizer-set-on-closet-shelves_e61c1824-b2e9-4d27-87b9-315151608024.png",
-        "alt": "Matching sheet organizers and storage bins arranged on closet shelves"
+        "link": "",
+        "background": "#f5f1ea"
       }
     },
     "zs_materials": {
@@ -184,8 +225,9 @@
         "materials1": {
           "type": "entry",
           "settings": {
-            "title": "Linen Storage",
             "collection": "linen-storage",
+            "title": "Linen Storage",
+            "link": "",
             "image": "shopify://shop_images/linen-blend-66l-bin-loading-comforter_cf928fae-8881-48b1-8641-11cb273ac051.png",
             "alt": "Rolled bedding in a linen-blend storage bin"
           }
@@ -193,8 +235,10 @@
         "materials2": {
           "type": "entry",
           "settings": {
+            "collection": "wooden-storage",
             "title": "Wooden Storage",
-            "collection": "wooden-storage"
+            "link": "",
+            "alt": ""
           }
         }
       },
@@ -203,8 +247,81 @@
         "materials2"
       ],
       "settings": {
-        "layout": "materials",
-        "heading": "Shop by Material"
+        "heading": "Shop by Material",
+        "layout": "materials"
+      }
+    },
+    "zs_rooms": {
+      "type": "zs-home-collections",
+      "blocks": {
+        "rooms1": {
+          "type": "entry",
+          "settings": {
+            "collection": "kitchen",
+            "title": "Kitchen",
+            "link": "/collections/kitchen",
+            "alt": ""
+          }
+        },
+        "rooms2": {
+          "type": "entry",
+          "settings": {
+            "collection": "bedroom",
+            "title": "Bedroom",
+            "link": "/collections/bedroom",
+            "alt": ""
+          }
+        },
+        "rooms3": {
+          "type": "entry",
+          "settings": {
+            "collection": "laundry-bathroom",
+            "title": "Laundry & Bathroom",
+            "link": "/collections/laundry-bathroom",
+            "alt": ""
+          }
+        },
+        "rooms4": {
+          "type": "entry",
+          "settings": {
+            "collection": "living-workspace",
+            "title": "Living & Workspace",
+            "link": "/collections/living-workspace",
+            "alt": ""
+          }
+        },
+        "rooms5": {
+          "type": "entry",
+          "settings": {
+            "collection": "nursery-storage",
+            "title": "Baby & Nursery",
+            "link": "/collections/nursery-storage",
+            "image": "shopify://shop_images/11-06.png",
+            "alt": "Baby clothes arranged in drawer organizers"
+          }
+        },
+        "rooms6": {
+          "type": "entry",
+          "settings": {
+            "collection": "linen-closet",
+            "title": "Linen Closet",
+            "link": "/collections/linen-closet",
+            "image": "shopify://shop_images/linen-blend-sheet-organizer-4-pack-floor_5981a8aa-2d51-4dca-91a4-b7ae47bf7078.png",
+            "alt": "Matching organizers for bedding"
+          }
+        }
+      },
+      "block_order": [
+        "rooms1",
+        "rooms2",
+        "rooms3",
+        "rooms4",
+        "rooms5",
+        "rooms6"
+      ],
+      "settings": {
+        "heading": "Storage Solutions for Every Room",
+        "layout": "rooms"
       }
     },
     "zs_videos": {
@@ -213,30 +330,40 @@
         "clip1": {
           "type": "clip",
           "settings": {
+            "caption": "",
+            "title": "",
             "product": "linen-type-cloth-foldable-sheet-storage-box-king-queen-size-with-window-and-label-gray-4-pack"
           }
         },
         "clip2": {
           "type": "clip",
           "settings": {
+            "caption": "",
+            "title": "",
             "product": "linen-closet-organizer-set-6-piece"
           }
         },
         "clip3": {
           "type": "clip",
           "settings": {
+            "caption": "",
+            "title": "",
             "product": "linen-type-open-top-storage-basket-with-dual-carry-handles-beige"
           }
         },
         "clip4": {
           "type": "clip",
           "settings": {
+            "caption": "",
+            "title": "",
             "product": "linen-type-storage-bin-with-lid-metal-label-holder-beige"
           }
         },
         "clip5": {
           "type": "clip",
           "settings": {
+            "caption": "",
+            "title": "",
             "product": "zenstorage-baby-dresser-drawer-organizer"
           }
         }
@@ -249,22 +376,155 @@
         "clip5"
       ],
       "settings": {
+        "eyebrow": "Inspirations",
+        "link": "",
+        "button": "Check all inspirations",
         "heading": "See It in Real Homes"
+      }
+    },
+    "zs_story": {
+      "type": "zs-home-split",
+      "settings": {
+        "image": "shopify://shop_images/linen-blend-66l-bin-carry-handles_b7233974-a844-4852-83cd-7552cfce2927.png",
+        "alt": "A linen storage bin being lifted by its side handles",
+        "eyebrow": "Our Philosophy",
+        "heading": "Simplify your space, Amplify your life",
+        "description": "<p>We believe good storage starts with understanding what needs to be stored. Every material and design detail serves a purpose. When your space is in harmony, life feels different. Not just tidier, but lighter.</p>",
+        "product": "",
+        "show_price": false,
+        "button": "Our Story",
+        "link": "/pages/about-us?view=about",
+        "background": "#f8f4f2"
+      }
+    },
+    "zs_benefits": {
+      "type": "text-columns-icons",
+      "blocks": {
+        "benefit0": {
+          "type": "image",
+          "settings": {
+            "icon": "like-hand",
+            "crop": true,
+            "title": "500K+",
+            "caption": "Households Served",
+            "link": "",
+            "open_in_new_window": false,
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_icons_main": "#6e554c",
+            "color_text_main": "rgba(0,0,0,0)",
+            "color_borders_main": "rgba(0,0,0,0)",
+            "seo_h_tag": "span"
+          }
+        },
+        "benefit1": {
+          "type": "image",
+          "settings": {
+            "icon": "time",
+            "crop": true,
+            "title": "10+",
+            "caption": "Years of Storage Expertise",
+            "link": "",
+            "open_in_new_window": false,
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_icons_main": "#6e554c",
+            "color_text_main": "rgba(0,0,0,0)",
+            "color_borders_main": "rgba(0,0,0,0)",
+            "seo_h_tag": "span"
+          }
+        },
+        "benefit2": {
+          "type": "image",
+          "settings": {
+            "icon": "shipping-truck",
+            "crop": true,
+            "title": "Free Shipping",
+            "caption": "On Eligible U.S. Orders",
+            "link": "",
+            "open_in_new_window": false,
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_icons_main": "#6e554c",
+            "color_text_main": "rgba(0,0,0,0)",
+            "color_borders_main": "rgba(0,0,0,0)",
+            "seo_h_tag": "span"
+          }
+        },
+        "benefit3": {
+          "type": "image",
+          "settings": {
+            "icon": "open-box",
+            "crop": true,
+            "title": "30 Day Returns",
+            "caption": "On Eligible Items",
+            "link": "",
+            "open_in_new_window": false,
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_icons_main": "#6e554c",
+            "color_text_main": "rgba(0,0,0,0)",
+            "color_borders_main": "rgba(0,0,0,0)",
+            "seo_h_tag": "span"
+          }
+        }
+      },
+      "block_order": [
+        "benefit0",
+        "benefit1",
+        "benefit2",
+        "benefit3"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "cta_label": "",
+        "cta_url": "",
+        "style": "grid",
+        "layout": "grid-4 grid-portable-3 grid-lap-2 grid-palm-1",
+        "border_radius": 0,
+        "hide_borders": true,
+        "opacity_on_hover": false,
+        "section_background_color": "rgba(0,0,0,0)",
+        "section_background_gradient": "",
+        "section_heading_color": "rgba(0,0,0,0)",
+        "gutter_decrease": false,
+        "remove_bottom_margin": true,
+        "seo_h_tag": "h2"
+      }
+    },
+    "zs_blog": {
+      "type": "zs-home-blog",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "summary": {
+          "type": "summary",
+          "settings": {
+            "excerpt_limit": 24
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Read More"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "summary",
+        "button"
+      ],
+      "settings": {
+        "heading": "Home Storage and Organization Tips",
+        "article_1": "news/linen-closet-zones-and-labels",
+        "article_2": "news/keep-king-sheets-from-exploding-on-the-shelf",
+        "article_3": "news/small-closet-organization-ideas-the-one-rule-that-changes-everything"
       }
     },
     "zs_strip": {
       "type": "marquee",
-      "settings": {
-        "scroll_direction": "left",
-        "speed": 20,
-        "pause_on_hover": true,
-        "horizontal_space": "regular-x-2",
-        "text_size": "text-size--small",
-        "color_background_main": "#f8f4f2",
-        "color_text_main": "#6e554c",
-        "remove_top_margin": true,
-        "remove_bottom_margin": true
-      },
       "blocks": {
         "text0": {
           "type": "text",
@@ -304,213 +564,56 @@
         "text3",
         "text4"
       ],
-      "disabled": true
-    },
-    "zs_rooms": {
-      "type": "zs-home-collections",
-      "blocks": {
-        "rooms1": {
-          "type": "entry",
-          "settings": {
-            "title": "Kitchen",
-            "collection": "kitchen",
-            "link": "/collections/kitchen"
-          }
-        },
-        "rooms2": {
-          "type": "entry",
-          "settings": {
-            "title": "Bedroom",
-            "collection": "bedroom",
-            "link": "/collections/bedroom"
-          }
-        },
-        "rooms3": {
-          "type": "entry",
-          "settings": {
-            "title": "Laundry & Bathroom",
-            "collection": "laundry-bathroom",
-            "link": "/collections/laundry-bathroom"
-          }
-        },
-        "rooms4": {
-          "type": "entry",
-          "settings": {
-            "title": "Living & Workspace",
-            "collection": "living-workspace",
-            "link": "/collections/living-workspace"
-          }
-        },
-        "rooms5": {
-          "type": "entry",
-          "settings": {
-            "title": "Baby & Nursery",
-            "collection": "nursery-storage",
-            "link": "/collections/nursery-storage",
-            "image": "shopify://shop_images/11-06.png",
-            "alt": "Baby clothes arranged in drawer organizers"
-          }
-        },
-        "rooms6": {
-          "type": "entry",
-          "settings": {
-            "title": "Linen Closet",
-            "collection": "linen-closet",
-            "link": "/collections/linen-closet",
-            "image": "shopify://shop_images/linen-blend-sheet-organizer-4-pack-floor_5981a8aa-2d51-4dca-91a4-b7ae47bf7078.png",
-            "alt": "Matching organizers for bedding"
-          }
-        }
-      },
-      "block_order": [
-        "rooms1",
-        "rooms2",
-        "rooms3",
-        "rooms4",
-        "rooms5",
-        "rooms6"
-      ],
+      "disabled": true,
       "settings": {
-        "layout": "rooms",
-        "heading": "Storage Solutions for Every Room"
+        "scroll_direction": "left",
+        "speed": 20,
+        "pause_on_hover": true,
+        "horizontal_space": "regular-x-2",
+        "text_size": "text-size--small",
+        "color_background_main": "#f8f4f2",
+        "color_text_main": "#6e554c",
+        "remove_top_margin": true,
+        "remove_bottom_margin": true
       }
     },
     "zs_film": {
       "type": "zs-home-banner",
+      "disabled": true,
       "settings": {
         "format": "16-9",
+        "alt": "",
         "eyebrow": "Woven through time",
         "heading": "The patterns are in my heart",
         "button": "Our story",
         "link": "/pages/about-us?view=about"
-      },
-      "disabled": true
+      }
     },
     "zs_woven": {
       "type": "zs-home-products",
+      "disabled": true,
       "settings": {
         "eyebrow": "Woven collection",
         "heading": "Natural fibre, hand-finished",
+        "recommended_products": [],
+        "fallback_collection": "",
         "products_limit": 6,
         "scroll": true,
-        "show_placeholders": true
-      },
-      "disabled": true
-    },
-    "zs_blog": {
-      "type": "zs-home-blog",
-      "blocks": {
-        "title": {
-          "type": "title",
-          "settings": {}
-        },
-        "summary": {
-          "type": "summary",
-          "settings": {
-            "excerpt_limit": 24
-          }
-        },
-        "button": {
-          "type": "button",
-          "settings": {
-            "button_label": "Read More"
-          }
-        }
-      },
-      "block_order": [
-        "title",
-        "summary",
-        "button"
-      ],
-      "settings": {
-        "heading": "Home Storage and Organization Tips",
-        "article_1": "news/linen-closet-zones-and-labels",
-        "article_2": "news/keep-king-sheets-from-exploding-on-the-shelf",
-        "article_3": "news/small-closet-organization-ideas-the-one-rule-that-changes-everything"
+        "show_placeholders": true,
+        "card_radius": 8,
+        "badge_radius": 4
       }
     },
     "zs_promo": {
       "type": "zs-home-banner",
+      "disabled": true,
       "settings": {
         "format": "21-9",
+        "alt": "",
         "eyebrow": "Storage made simple",
         "heading": "Practical pieces that fit your space",
         "button": "Learn more",
         "link": "shopify://collections/all"
-      },
-      "disabled": true
-    },
-    "zs_benefits": {
-      "type": "text-columns-icons",
-      "blocks": {
-        "benefit0": {
-          "type": "image",
-          "settings": {
-            "icon": "like-hand",
-            "title": "500K+",
-            "caption": "Households Served",
-            "seo_h_tag": "span",
-            "color_icons_main": "#6e554c"
-          }
-        },
-        "benefit1": {
-          "type": "image",
-          "settings": {
-            "icon": "time",
-            "title": "10+",
-            "caption": "Years of Storage Expertise",
-            "seo_h_tag": "span",
-            "color_icons_main": "#6e554c"
-          }
-        },
-        "benefit2": {
-          "type": "image",
-          "settings": {
-            "icon": "shipping-truck",
-            "title": "Free Shipping",
-            "caption": "On Eligible U.S. Orders",
-            "seo_h_tag": "span",
-            "color_icons_main": "#6e554c"
-          }
-        },
-        "benefit3": {
-          "type": "image",
-          "settings": {
-            "icon": "open-box",
-            "title": "30 Day Returns",
-            "caption": "On Eligible Items",
-            "seo_h_tag": "span",
-            "color_icons_main": "#6e554c"
-          }
-        }
-      },
-      "block_order": [
-        "benefit0",
-        "benefit1",
-        "benefit2",
-        "benefit3"
-      ],
-      "settings": {
-        "style": "grid",
-        "layout": "grid-4 grid-portable-3 grid-lap-2 grid-palm-1",
-        "heading": "",
-        "subheading": "",
-        "hide_borders": true,
-        "opacity_on_hover": false,
-        "remove_bottom_margin": true
-      }
-    },
-    "zs_story": {
-      "type": "zs-home-split",
-      "settings": {
-        "image": "shopify://shop_images/linen-blend-66l-bin-carry-handles_b7233974-a844-4852-83cd-7552cfce2927.png",
-        "eyebrow": "Our Philosophy",
-        "heading": "Simplify your space, Amplify your life",
-        "description": "<p>We believe good storage starts with understanding what needs to be stored. Every material and design detail serves a purpose. When your space is in harmony, life feels different. Not just tidier, but lighter.</p>",
-        "button": "Our Story",
-        "link": "/pages/about-us?view=about",
-        "background": "#F8F4F2",
-        "alt": "A linen storage bin being lifted by its side handles"
       }
     },
     "newsletter_pMVcfV": {
