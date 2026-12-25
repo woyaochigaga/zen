@@ -2038,7 +2038,7 @@ html[dir=ltr] .align-content--horizontal-right {
 @media screen and (max-width: 474px) {
   :root {
     --sidebar-width: 100%;
-    --gutter-container: 15px;
+    --gutter-container: 20px;
     --grid-gap: 15px;
     --gutter-xlarge: 30px;
     --container-vertical-space: calc(var(--container-vertical-space-base) * 0.4);

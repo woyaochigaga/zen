@@ -15,7 +15,7 @@
 .zs-home-split,
 .zs-home-band {
   color: var(--zs-home-ink);
-  font-family: Rubik, var(--font-stack-body-primary);
+  font-family: var(--font-stack-body-primary);
   line-height: 1.65;
 }
 
@@ -389,6 +389,8 @@ zs-home-carousel { display: block; position: relative; }
   isolation: isolate;
   background: #726c66;
   color: white;
+  border-radius: var(--zs-home-banner-radius, 0px);
+  overflow: hidden;
 }
 .zs-home-banner--21-9 { aspect-ratio: 21/9; }
 .zs-home-banner > :is(video, img, span) {
@@ -748,7 +750,7 @@ zs-home-carousel { display: block; position: relative; }
   color: var(--zs-home-linen);
 }
 .template-index #main .zs-home-failed .zs-cg-quick-add__plus { display: none; }
-.template-index #main .zs-home-failed::after { content: "!"; font: 600 18px/1 Rubik, sans-serif; }
+.template-index #main .zs-home-failed::after { content: "!"; font: 600 18px/1 var(--font-stack-body-primary); }
 
 /* 手机端单卡切图：圆点既是进度指示也是键盘可操作的切换按钮。 */
 .zs-home-dots {
@@ -833,7 +835,7 @@ zs-home-carousel { display: block; position: relative; }
   z-index: 1000;
   display: grid;
   place-items: center;
-  font-family: Rubik, var(--font-stack-body-primary);
+  font-family: var(--font-stack-body-primary);
   color: var(--zs-home-ink);
 }
 .zs-home-lightbox__back { position: absolute; inset: 0; background: #231d19d1; }

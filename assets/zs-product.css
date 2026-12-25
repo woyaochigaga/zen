@@ -16,13 +16,13 @@
 .zs-product-accordion__body, .zs-product-faqs__answer { padding: 0 0 18px; }
 .zs-product-accordions [hidden], .zs-product-faqs [hidden] { display: none !important; }
 .zs-product-band { padding: 48px 0; }
-.zs-product-band__inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.zs-product-band__inner { box-sizing: border-box; max-width: 1800px; margin: 0 auto; padding: 0 40px; }
 .zs-product-band h2 { margin: 0 0 28px; }
 .zs-product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .zs-product-item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .zs-product-item h3 { margin: 16px 0 8px; font-size: 20px; }
 .zs-product-item p { margin: 0; }
-.zs-product-faqs { max-width: 800px; }
+.zs-product-faqs details { max-width: 800px; }
 .zs-product-reviews { scroll-margin-top: 100px; }
 .zs-product-reviews .jdgm-rev-widg__title { display: none; }
 @media (max-width: 767px) {

@@ -4,7 +4,7 @@
   assign image = section.settings.image | default: media.preview_image
   assign alt = section.settings.alt | default: image.alt
 -%}
-<section class="zs-home-banner zs-home-banner--{{ section.settings.format }}">
+<section class="zs-home-banner zs-home-banner--{{ section.settings.format }}" style="--zs-home-banner-radius: {{ section.settings.corner_radius }}px;">
   {% if media != blank %}
     {% assign poster = image | image_url: width: 1800 %}
     {{ media | video_tag: controls: true, playsinline: true, preload: 'none', poster: poster, aria-label: section.settings.heading }}
@@ -32,6 +32,7 @@
     ] },
     { "type": "video", "id": "video", "label": "背景视频（可选）" },
     { "type": "image_picker", "id": "image", "label": "横幅图片或视频封面" },
+    { "type": "range", "id": "corner_radius", "label": "横幅圆角", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 },
     { "type": "text", "id": "alt", "label": "图片描述" },
     { "type": "text", "id": "eyebrow", "label": "引题" },
     { "type": "text", "id": "heading", "label": "标题" },

@@ -49,9 +49,9 @@
           "settings": {
             "label": "Materials",
             "url": "",
-            "hide_item": true,
+            "hide_item": false,
             "badge_text": "",
-            "sub_links": "Linen Storage | /collections/linen-storage\nWooden Storage | /collections/wooden-storage"
+            "sub_links": "Linen Storage | /collections/linen-storage?view=materials-linen\nWooden Storage | /collections/wooden-storage?view=materials-wooden"
           }
         },
         "nav_rooms": {
@@ -61,7 +61,9 @@
             "url": "",
             "hide_item": false,
             "badge_text": "",
-            "sub_links": "Kitchen | /collections/kitchen\nBedroom | /collections/bedroom\nLaundry & Bathroom | /collections/laundry-bathroom\nLiving & Workspace | /collections/living-workspace\nBaby & Nursery | /collections/nursery-storage\nLinen Closet | /collections/linen-closet"
+            "sub_links": "Kitchen | /collections/kitchen?view=room-kitchen\nBedroom | /collections/bedroom?view=room-bedroom\nLaundry & Bathroom | /collections/laundry-bathroom?view=room-laundry-bathroom\nLiving & Workspace | /collections/living-workspace?view=room-living-workspace\nBaby & Nursery | /collections/nursery-storage?view=room-baby-nursery\nLinen Closet | /collections/linen-closet?view=room-linen-closet",
+            "sub_image_5": "shopify://shop_images/11-06.png",
+            "sub_image_6": "shopify://shop_images/linen-blend-sheet-organizer-4-pack-floor_5981a8aa-2d51-4dca-91a4-b7ae47bf7078.png"
           }
         },
         "nav_sale": {

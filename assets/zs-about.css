@@ -70,7 +70,7 @@
 .zs-about-row--text-only .zs-about-copy { max-width: 900px; margin-inline: auto; }
 .zs-about-difference__rows { display: grid; gap: 48px; }
 .zs-about-difference .zs-about-copy { background: #faf9f7; }
-.zs-about-difference .zs-about-row:nth-child(even) .zs-about-media { order: 2; }
+.zs-about-difference .zs-about-row:nth-child(odd) .zs-about-media { order: 2; }
 
 /* 正文内链与空间卡片复用首页的品牌色反馈，触屏不依赖悬停操作。 */
 .zs-about-prose a { color: var(--zs-about-taupe); text-decoration: underline; text-underline-offset: 4px; transition: color 180ms ease; }
@@ -125,7 +125,7 @@
   .zs-about-row { grid-template-columns: 1fr; }
   .zs-about-media { min-height: 0; aspect-ratio: 4 / 3; }
   .zs-about-copy { padding: 32px 24px; }
-  .zs-about-difference .zs-about-row:nth-child(even) .zs-about-media { order: 0; }
+  .zs-about-difference .zs-about-row:nth-child(odd) .zs-about-media { order: 0; }
   .zs-about-difference__rows { gap: 28px; }
   .zs-about-stats__grid,
   .zs-about-rooms__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }

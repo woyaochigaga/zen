@@ -1,6 +1,6 @@
 {{ 'section-main-article.css' | asset_url | stylesheet_tag }}
 
-{%- render 'breadcrumb', container: 'compact', vertical_space: 'vertical-space-xsmall', style: 'breadcrumb-main--margin' -%}
+{%- render 'breadcrumb', container: 'large', vertical_space: 'vertical-space-xsmall', style: 'breadcrumb-main--margin' -%}
 
 {%- assign date_format = 'general.date_format.month_day_year' | t -%}
 {%- for block in section.blocks -%}
@@ -9,7 +9,7 @@
 
     {%- when 'title' -%}
     
-    <div class="container container--compact container--vertical-space-{% if forloop.first %}small{% else %}xsmall{% endif %} main-page" {{ block.shopify_attributes }}>
+    <div class="container container--large zs-article-content container--vertical-space-{% if forloop.first %}small{% else %}xsmall{% endif %} main-page" {{ block.shopify_attributes }}>
       <header>
         <div class="rte article">
           <h1 class="heading-size--page-title">{{ article.title | escape }}</h1>
@@ -49,7 +49,7 @@
     {%- when 'featured_image' -%}
 
       {%- if article.image -%}
-        <div class="container--compact container--vertical-space-{% if forloop.first %}small{% else %}xsmall{% endif %}" {{ block.shopify_attributes }}>
+        <div class="container--large zs-article-content container--vertical-space-{% if forloop.first %}small{% else %}xsmall{% endif %}" {{ block.shopify_attributes }}>
           <div class="article">
             <div class="article__featured-image element--border-radius" id="article-image-{{ section.id }}" style="overflow:hidden">
               {%- liquid
@@ -79,7 +79,7 @@
       
     {%- when 'content' -%}
 
-      <div class="container container--compact container--vertical-space-{% if forloop.first %}small{% else %}xsmall{% endif %} main-page" {{ block.shopify_attributes }}>
+      <div class="container container--large zs-article-content container--vertical-space-{% if forloop.first %}small{% else %}xsmall{% endif %} main-page" {{ block.shopify_attributes }}>
 
         <div class="article" >
 

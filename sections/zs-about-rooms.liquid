@@ -7,6 +7,21 @@
         {%- liquid
           assign collection = block.settings.collection
           assign destination = block.settings.link | default: collection.url
+          if block.settings.link contains '/collections/'
+            assign room_handle = block.settings.link | remove_first: '/collections/' | split: '?' | first
+            assign collection = collections[room_handle]
+            if collection == blank
+              assign destination = blank
+            elsif block.settings.link contains '?view='
+              assign destination = block.settings.link
+            else
+              assign room_view = 'room-' | append: room_handle
+              if room_handle == 'nursery-storage'
+                assign room_view = 'room-baby-nursery'
+              endif
+              assign destination = collection.url | append: '?view=' | append: room_view
+            endif
+          endif
           assign label = block.settings.title | default: collection.title
           assign photo = block.settings.image | default: collection.featured_image
           assign alt = block.settings.image_alt | default: photo.alt | default: label

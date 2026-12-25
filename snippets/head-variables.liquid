@@ -25,6 +25,14 @@
 
     echo body_font_primary | font_face: font_display: 'swap'
 
+    comment
+      导航和说明文字使用 300 字重，显式加载可避免浏览器模拟细体。
+    endcomment
+    assign body_font_primary_light = body_font_primary | font_modify: 'weight', '300'
+    unless body_font_primary_light == blank
+      echo body_font_primary_light | font_face: font_display: 'swap'
+    endunless
+
     assign body_font_primary_medium = body_font_primary | font_modify: 'weight', '+100' 
     unless body_font_primary_medium == blank 
       echo body_font_primary_medium | font_face: font_display: 'swap' 
@@ -35,6 +43,11 @@
       assign body_font_primary_bold = body_font_primary | font_modify: 'weight', '700' 
     endif 
     echo body_font_primary_bold | font_face: font_display: 'swap' 
+
+    assign body_font_primary_semibold = body_font_primary | font_modify: 'weight', '600'
+    unless body_font_primary_semibold == blank
+      echo body_font_primary_semibold | font_face: font_display: 'swap'
+    endunless
 
     if body_font_secondary != body_font_primary
       

@@ -53,11 +53,32 @@
         {%- for block in section.blocks -%}
           {%- liquid
             assign b_col = block.settings.collection
-            assign b_url = b_col.url | default: block.settings.custom_url | default: '#'
+            assign b_match = block.settings.match_handle | downcase | strip
+            if b_col == blank and b_match != blank
+              assign b_col = collections[b_match]
+            endif
+            assign b_url = b_col.url | default: block.settings.custom_url
+            if block.settings.custom_url contains '/collections/' and b_col == blank
+              assign b_url = blank
+            endif
+            if b_url != blank and b_url contains '/collections/'
+              case b_match
+                when 'kitchen', 'bedroom', 'laundry-bathroom', 'living-workspace', 'linen-closet'
+                  assign room_view = 'room-' | append: b_match
+                when 'nursery-storage'
+                  assign room_view = 'room-baby-nursery'
+                else
+                  assign room_view = blank
+              endcase
+              if room_view != blank
+                unless b_url contains '?view='
+                  assign b_url = b_url | append: '?view=' | append: room_view
+                endunless
+              endif
+            endif
             assign b_title = block.settings.title | default: b_col.title | default: 'Collection'
             assign b_img = block.settings.image | default: b_col.image
             assign b_alt = block.settings.image_alt | default: b_img.alt | default: b_title
-            assign b_match = block.settings.match_handle | downcase | strip
             assign b_col_handle = ''
             if b_col != blank
               assign b_col_handle = b_col.handle | downcase | strip
@@ -79,7 +100,7 @@
           -%}
 
           <div class="zs-cp-cg-item" {{ block.shopify_attributes }}>
-            {%- if is_current and current_mode == 'no_link' -%}
+            {%- if b_url == blank or is_current and current_mode == 'no_link' -%}
               <div class="zs-cp-cg-card is-current" aria-current="page">
                 <div class="zs-cp-cg-card__media zs-cp-cg-card__media--ratio-{{ img_ratio }}">
                   {%- if b_img != blank -%}

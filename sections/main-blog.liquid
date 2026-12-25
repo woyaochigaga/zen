@@ -1,8 +1,8 @@
 {{ 'component-blog-item.css' | asset_url | stylesheet_tag }}
 
-{%- render 'breadcrumb', container: 'compact', vertical_space: 'vertical-space-xsmall', style: 'breadcrumb-main--margin' -%}
+{%- render 'breadcrumb', container: 'large', vertical_space: 'vertical-space-xsmall', style: 'breadcrumb-main--margin' -%}
 
-<div class="container--compact container--vertical-space-small">
+<div class="container--large container--vertical-space-small">
   <div class="blog-header  gutter-bottom--regular">
     <div>
       <h1 class="title heading-size--page-title">{{ blog.title | escape }}</h1>
@@ -22,7 +22,7 @@
   {%- render 'hr' -%}
 </div>
 
-<div id="blog-posts-{{ section.id }}" class="container--compact container--vertical-space-small">
+<div id="blog-posts-{{ section.id }}" class="container--large container--vertical-space-small">
 
   {% style %}
     @media screen and (max-width: 767px) {

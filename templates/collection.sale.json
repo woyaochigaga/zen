@@ -17,19 +17,18 @@
         "eyebrow": "Limited Time Offer",
         "heading": "Home Storage Clearance",
         "seo_h_tag": "h1",
-        "show_discount": true,
-        "discount_text": "Up to XX% Off",
+        "show_discount": false,
+        "discount_text": "",
         "description": "<p>Shop home storage on sale and save on everyday essentials for a more organized home.</p>",
-        "show_promo_period": true,
-        "promo_period": "[Start Date] to [End Date]",
-        "image": "shopify://shop_images/SALE-01___1600x1000_4ed548b2-b5e8-4540-9c35-8cfc03ac7d5c.jpg",
+        "show_promo_period": false,
+        "promo_period": "",
         "image_alt": "Home storage clearance bins and closet organizers",
         "banner_radius": 14,
+        "banner_bg_color": "#F5F1EA",
+        "accent_color": "#C78354",
         "show_border": true,
         "enable_gradient_blend": false,
-        "banner_min_height": 360,
-        "banner_bg_color": "#f5f1ea",
-        "accent_color": "#c78354"
+        "banner_min_height": 360
       }
     },
     "product_grid": {
@@ -43,7 +42,6 @@
         "enable_filtering": true,
         "expand_all_filters": true,
         "sidebar_title": "Storage Deals",
-        "excluded_filter_labels": "",
         "enable_sorting": true,
         "card_radius": 10,
         "badge_radius": 4,
@@ -51,8 +49,8 @@
         "button_radius": 50,
         "show_secondary_image": true,
         "show_discount_badge": true,
-        "badge_bg_color": "#c78354",
-        "badge_text_color": "#f5f1ea",
+        "badge_bg_color": "#C78354",
+        "badge_text_color": "#F5F1EA",
         "show_rating": true,
         "show_quick_add": true,
         "show_swatches": true
@@ -158,10 +156,6 @@
         "heading": "You May Also Like",
         "heading_alignment": "left",
         "seo_h_tag": "h2",
-        "recommended_products": [
-          "linen-closet-organizer-set-6-piece"
-        ],
-        "fallback_collection": "",
         "products_limit": 4,
         "show_placeholders": true,
         "card_radius": 10,

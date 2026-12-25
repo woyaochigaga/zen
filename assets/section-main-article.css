@@ -60,3 +60,8 @@ html[dir=ltr] .article__meta__sticky {
 .article__featured-image svg {
   max-height: 25rem;
 }
+.zs-article-content .article {
+  max-width: 1104px;
+  margin-inline: auto;
+}
+
