@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "promo_banner": {
@@ -13,13 +22,14 @@
         "description": "<p>Organize your home with coordinated storage sets for bedding, clothing and everyday essentials. Shop our storage bundles and save more when you buy together.</p>",
         "show_promo_period": false,
         "promo_period": "",
+        "image": "shopify://shop_images/BNDL-01_H3_1600x1000_435f6591-1b23-4ca8-9aa1-0ed1cd787174.jpg",
         "image_alt": "Coordinated home storage sets and closet bundles",
         "banner_radius": 14,
-        "banner_bg_color": "#F5F1EA",
-        "accent_color": "#C78354",
         "show_border": true,
         "enable_gradient_blend": false,
-        "banner_min_height": 360
+        "banner_min_height": 360,
+        "banner_bg_color": "#f5f1ea",
+        "accent_color": "#c78354"
       }
     },
     "product_grid": {
@@ -33,6 +43,7 @@
         "enable_filtering": true,
         "expand_all_filters": true,
         "sidebar_title": "Storage Bundles",
+        "excluded_filter_labels": "",
         "enable_sorting": true,
         "card_radius": 10,
         "badge_radius": 4,
@@ -40,8 +51,8 @@
         "button_radius": 50,
         "show_secondary_image": true,
         "show_discount_badge": true,
-        "badge_bg_color": "#C78354",
-        "badge_text_color": "#F5F1EA",
+        "badge_bg_color": "#c78354",
+        "badge_text_color": "#f5f1ea",
         "show_rating": true,
         "show_quick_add": true,
         "show_swatches": true
@@ -139,6 +150,8 @@
         "heading": "You May Also Like",
         "heading_alignment": "left",
         "seo_h_tag": "h2",
+        "recommended_products": [],
+        "fallback_collection": "",
         "products_limit": 4,
         "show_placeholders": true,
         "card_radius": 10,
