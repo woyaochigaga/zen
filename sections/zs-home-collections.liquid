@@ -31,9 +31,14 @@
       endif
       assign label = block.settings.title | default: target.title
       assign photo = block.settings.image | default: target.featured_image
+      if photo == blank and label == 'Wooden Storage'
+        assign photo = all_products['wooden-toy-storage-organizer'].featured_image
+      elsif photo == blank and label == 'Bedroom'
+        assign photo = all_products['linen-closet-organizer-set-6-piece'].featured_image
+      endif
       assign alt = block.settings.alt | default: photo.alt | default: label
     -%}
-    <a class="zs-home-tile" {% if url != blank %}href="{{ url | escape }}"{% endif %} {{ block.shopify_attributes }}>
+    {% if url != blank %}<a class="zs-home-tile" href="{{ url | escape }}" {{ block.shopify_attributes }}>{% else %}<div class="zs-home-tile" {{ block.shopify_attributes }}>{% endif %}
       {%- if photo != blank -%}
         {{ photo | image_url: width: 1440 | image_tag: widths: '180, 300, 460, 640, 960, 1440', sizes: sizes, loading: 'lazy', alt: alt }}
       {%- else -%}
@@ -47,7 +52,7 @@
       {%- if section.settings.layout == 'rooms' and url != blank -%}
         <span class="zs-home-tile__explore" aria-hidden="true">Explore <i>→</i></span>
       {%- endif -%}
-    </a>
+    {% if url != blank %}</a>{% else %}</div>{% endif %}
   {%- endfor -%}
 {%- endcapture -%}
 {%- if cards != blank -%}

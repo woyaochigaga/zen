@@ -51,7 +51,8 @@
             "url": "",
             "hide_item": false,
             "badge_text": "",
-            "sub_links": "Linen Storage | /collections/linen-storage?view=materials-linen\nWooden Storage | /collections/wooden-storage?view=materials-wooden"
+            "sub_links": "Linen Storage | /collections/linen-storage?view=materials-linen\nWooden Storage | /collections/wooden-storage?view=materials-wooden",
+            "sub_image_1": "shopify://shop_images/linen-blend-66l-bin-loading-comforter_cf928fae-8881-48b1-8641-11cb273ac051.png"
           }
         },
         "nav_rooms": {

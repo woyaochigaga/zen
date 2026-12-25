@@ -683,6 +683,7 @@ a.zs-hf-mega__col-title:hover {
 .zs-hf-mega__flat-image {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 4px;
@@ -912,7 +913,8 @@ a.zs-hf-mega__col-title:hover .zs-hf-mega__arrow {
   display: block;
 }
 
-.zs-hf-mobile-sub a {
+.zs-hf-mobile-sub a,
+.zs-hf-mobile-sub li > span {
   display: block;
   padding: 8px 0;
   font-size: 0.9375rem;

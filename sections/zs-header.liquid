@@ -448,6 +448,11 @@
                                       if sub_image == blank and sub_collection != blank
                                         assign sub_image = sub_collection.image | default: sub_collection.featured_image
                                       endif
+                                      if sub_image == blank and sub_label == 'Bedroom'
+                                        assign sub_image = all_products['linen-closet-organizer-set-6-piece'].featured_image
+                                      elsif sub_image == blank and sub_label == 'Wooden Storage'
+                                        assign sub_image = all_products['wooden-toy-storage-organizer'].featured_image
+                                      endif
                                     -%}
                                     {%- if sub_available and sub_url != blank -%}<a href="{{ sub_url }}" class="zs-hf-mega__flat-link">{%- else -%}<span class="zs-hf-mega__flat-link zs-hf-mega__flat-link--unavailable">{%- endif -%}
                                       {%- if sub_image != blank -%}
