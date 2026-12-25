@@ -78,6 +78,16 @@
             endif
             assign b_title = block.settings.title | default: b_col.title | default: 'Collection'
             assign b_img = block.settings.image | default: b_col.image
+            if b_img == blank
+              case b_match
+                when 'bedroom', 'linen-closet'
+                  assign b_img = all_products['linen-closet-organizer-set-6-piece'].featured_image
+                when 'nursery-storage'
+                  assign b_img = all_products['zenstorage-baby-dresser-drawer-organizer'].featured_image
+                when 'wooden-storage'
+                  assign b_img = all_products['wooden-toy-storage-organizer'].featured_image
+              endcase
+            endif
             assign b_alt = block.settings.image_alt | default: b_img.alt | default: b_title
             assign b_col_handle = ''
             if b_col != blank

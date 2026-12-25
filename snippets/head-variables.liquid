@@ -8,7 +8,7 @@
   <link rel="preload" href="{{ headings_font_primary | font_url }}" as="font" type="font/woff2" crossorigin>
 {%- endunless -%}
 
-{%- unless body_font_primary.system? -%}
+{%- unless body_font_primary.system? or body_font_primary == headings_font_primary -%}
   <link rel="preload" href="{{ body_font_primary | font_url }}" as="font" type="font/woff2" crossorigin>
 {%- endunless -%}
 
@@ -23,7 +23,9 @@
 
     echo headings_font_primary | font_face: font_display: 'swap'
 
-    echo body_font_primary | font_face: font_display: 'swap'
+    unless body_font_primary == headings_font_primary
+      echo body_font_primary | font_face: font_display: 'swap'
+    endunless
 
     comment
       导航和说明文字使用 300 字重，显式加载可避免浏览器模拟细体。
@@ -38,11 +40,10 @@
       echo body_font_primary_medium | font_face: font_display: 'swap' 
     endunless 
 
-    assign body_font_primary_bold = body_font_primary | font_modify: 'weight', '+200' 
-    if body_font_primary_bold == blank 
-      assign body_font_primary_bold = body_font_primary | font_modify: 'weight', '700' 
-    endif 
-    echo body_font_primary_bold | font_face: font_display: 'swap' 
+    assign body_font_primary_bold = body_font_primary | font_modify: 'weight', '700'
+    unless body_font_primary_bold == blank
+      echo body_font_primary_bold | font_face: font_display: 'swap'
+    endunless
 
     assign body_font_primary_semibold = body_font_primary | font_modify: 'weight', '600'
     unless body_font_primary_semibold == blank
