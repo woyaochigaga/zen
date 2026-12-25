@@ -21,6 +21,8 @@
     },
     "stats": {
       "type": "zs-about-stats",
+      "disabled": true,
+      "settings": {},
       "blocks": {
         "stat1": {
           "type": "stat",
@@ -56,11 +58,7 @@
         "stat2",
         "stat3",
         "stat4"
-      ],
-      "disabled": true,
-      "settings": {
-        "heading": ""
-      }
+      ]
     },
     "story": {
       "type": "zs-about-story",
@@ -75,6 +73,9 @@
     },
     "difference": {
       "type": "zs-about-difference",
+      "settings": {
+        "heading": "The ZenStorage Difference"
+      },
       "blocks": {
         "whole_home": {
           "type": "advantage",
@@ -108,72 +109,64 @@
         "whole_home",
         "real_home",
         "materials"
-      ],
-      "settings": {
-        "heading": "The ZenStorage Difference"
-      }
+      ]
     },
     "rooms": {
       "type": "zs-about-rooms",
+      "settings": {
+        "heading": "Shop by Room"
+      },
       "blocks": {
         "rooms1": {
           "type": "room",
           "settings": {
-            "collection": "kitchen",
             "title": "Kitchen",
-            "image": "shopify://shop_images/HOME-14___Kitchen_1200x900_8dd56921-2c6c-4ffa-af42-351115ccaeb5.webp",
-            "image_alt": "",
+            "collection": "kitchen",
             "link": "/collections/kitchen"
           }
         },
         "rooms2": {
           "type": "room",
           "settings": {
-            "collection": "bedroom",
             "title": "Bedroom",
-            "image": "shopify://shop_images/HOME-15___Bedroom_1200x900_f48f9472-5fb4-415b-891e-b77ad54ad9f4.webp",
-            "image_alt": "",
+            "collection": "bedroom",
             "link": "/collections/bedroom"
           }
         },
         "rooms3": {
           "type": "room",
           "settings": {
-            "collection": "laundry-bathroom",
             "title": "Laundry & Bathroom",
-            "image": "shopify://shop_images/HOME-16___Laundry_Bathroom_1200x900_296c5821-da40-4ed9-be18-cda4ffce5a33.webp",
-            "image_alt": "",
+            "collection": "laundry-bathroom",
             "link": "/collections/laundry-bathroom"
           }
         },
         "rooms4": {
           "type": "room",
           "settings": {
-            "collection": "living-workspace",
             "title": "Living & Workspace",
-            "image": "shopify://shop_images/HOME-17___Living_Workspace_1200x900_806291b1-cc1d-49c2-99a9-81be1d70fa77.webp",
-            "image_alt": "",
+            "collection": "living-workspace",
             "link": "/collections/living-workspace"
           }
         },
         "rooms5": {
           "type": "room",
           "settings": {
-            "collection": "nursery-storage",
             "title": "Baby & Nursery",
-            "image": "shopify://shop_images/HOME-18___Baby_Nursery_1200x900_39ff7aa6-51ed-4f26-a9c5-59c954e8f7af.webp",
-            "image_alt": "Baby clothes arranged in drawer organizers",
-            "link": "/collections/nursery-storage"
+            "collection": "baby-zenstorage-series",
+            "link": "/collections/baby-zenstorage-series",
+            "image": "shopify://shop_images/11-06.png",
+            "image_alt": "Baby clothes arranged in drawer organizers"
           }
         },
         "rooms6": {
           "type": "room",
           "settings": {
-            "collection": "linen-closet",
             "title": "Linen Closet",
-            "image": "shopify://shop_images/HOME-19___Linen_Closet_1200x900_a8a97ca1-925a-4538-831d-113139b560ae.webp",
-            "image_alt": "Matching organizers for bedding",
-            "link": "/collections/linen-closet"
+            "collection": "linen-closet",
+            "link": "/collections/linen-closet",
+            "image": "shopify://shop_images/linen-blend-sheet-organizer-4-pack-floor_5981a8aa-2d51-4dca-91a4-b7ae47bf7078.png",
+            "image_alt": "Matching organizers for bedding"
           }
         }
       },
@@ -184,10 +177,7 @@
         "rooms4",
         "rooms5",
         "rooms6"
-      ],
-      "settings": {
-        "heading": "Shop by Room"
-      }
+      ]
     }
   },
   "order": [

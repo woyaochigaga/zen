@@ -16,7 +16,7 @@
               assign destination = block.settings.link
             else
               assign room_view = 'room-' | append: room_handle
-              if room_handle == 'nursery-storage'
+              if room_handle == 'baby-zenstorage-series'
                 assign room_view = 'room-baby-nursery'
               endif
               assign destination = collection.url | append: '?view=' | append: room_view

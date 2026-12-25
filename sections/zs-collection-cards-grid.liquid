@@ -65,7 +65,7 @@
               case b_match
                 when 'kitchen', 'bedroom', 'laundry-bathroom', 'living-workspace', 'linen-closet'
                   assign room_view = 'room-' | append: b_match
-                when 'nursery-storage'
+                when 'baby-zenstorage-series'
                   assign room_view = 'room-baby-nursery'
                 else
                   assign room_view = blank
@@ -82,7 +82,7 @@
               case b_match
                 when 'bedroom', 'linen-closet'
                   assign b_img = all_products['linen-closet-organizer-set-6-piece'].featured_image
-                when 'nursery-storage'
+                when 'baby-zenstorage-series'
                   assign b_img = all_products['zenstorage-baby-dresser-drawer-organizer'].featured_image
                 when 'wooden-storage'
                   assign b_img = all_products['wooden-toy-storage-organizer'].featured_image

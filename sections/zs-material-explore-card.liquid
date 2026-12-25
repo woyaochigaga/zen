@@ -13,7 +13,14 @@
   {%- liquid
     assign heading_tag = section.settings.seo_h_tag | default: 'h2'
     assign target_col = section.settings.target_collection
-    assign card_url = target_col.url | default: section.settings.custom_url | default: '#'
+    assign card_url = target_col.url | default: section.settings.custom_url
+    assign card_path = card_url | split: '?' | first
+    if card_path contains '/collections/'
+      assign card_handle = card_path | remove_first: '/collections/'
+      if collections[card_handle] == blank
+        assign card_url = blank
+      endif
+    endif
     assign card_title = section.settings.card_title | default: target_col.title | default: 'Wooden Storage'
     assign card_img = section.settings.image | default: target_col.image
     assign card_img_alt = section.settings.image_alt | default: card_img.alt | default: card_title
@@ -34,7 +41,8 @@
       </{{ heading_tag }}>
     {%- endif -%}
 
-    <a href="{{ card_url }}" class="zs-cp-explore-card">
+    {% comment %}目标集合未上线时保留卡片内容，避免链接到 404。{% endcomment %}
+    {% if card_url != blank %}<a href="{{ card_url | escape }}" class="zs-cp-explore-card">{% else %}<div class="zs-cp-explore-card">{% endif %}
       <div class="zs-cp-explore-card__media">
         {%- if card_img != blank -%}
           {{
@@ -66,12 +74,14 @@
           <p class="zs-cp-explore-card__desc">{{ section.settings.card_description | escape }}</p>
         {%- endif -%}
 
-        <span class="zs-cp-explore-card__cta">
-          <span>{{ cta_text | escape }}</span>
-          <span class="zs-cp-explore-card__arrow" aria-hidden="true">&rarr;</span>
-        </span>
+        {% if card_url != blank %}
+          <span class="zs-cp-explore-card__cta">
+            <span>{{ cta_text | escape }}</span>
+            <span class="zs-cp-explore-card__arrow" aria-hidden="true">&rarr;</span>
+          </span>
+        {% endif %}
       </div>
-    </a>
+    {% if card_url != blank %}</a>{% else %}</div>{% endif %}
   </section>
 {%- endunless -%}
 
