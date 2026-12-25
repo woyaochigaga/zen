@@ -340,6 +340,7 @@
           "type": "clip",
           "settings": {
             "caption": "",
+            "video": "shopify://files/videos/givethemgrace.mp4",
             "title": "",
             "product": "linen-type-cloth-foldable-sheet-storage-box-king-queen-size-with-window-and-label-gray-4-pack"
           }
@@ -348,6 +349,7 @@
           "type": "clip",
           "settings": {
             "caption": "",
+            "video": "shopify://files/videos/hannahbentley.mp4",
             "title": "",
             "product": "linen-closet-organizer-set-6-piece"
           }
@@ -356,6 +358,7 @@
           "type": "clip",
           "settings": {
             "caption": "",
+            "video": "shopify://files/videos/nikkineale9.mp4",
             "title": "",
             "product": "linen-type-open-top-storage-basket-with-dual-carry-handles-beige"
           }
@@ -364,6 +367,7 @@
           "type": "clip",
           "settings": {
             "caption": "",
+            "video": "shopify://files/videos/the_hayeks.mp4",
             "title": "",
             "product": "linen-type-storage-bin-with-lid-metal-label-holder-beige"
           }
@@ -372,6 +376,7 @@
           "type": "clip",
           "settings": {
             "caption": "",
+            "video": "shopify://files/videos/mariamamaoftwo-2.mp4",
             "title": "",
             "product": "zenstorage-baby-dresser-drawer-organizer"
           }
@@ -394,7 +399,7 @@
     "zs_story": {
       "type": "zs-home-split",
       "settings": {
-        "image": "shopify://shop_images/linen-blend-66l-bin-carry-handles_b7233974-a844-4852-83cd-7552cfce2927.png",
+        "image": "shopify://shop_images/HOME-20F3___3264x2448_67b89019-feca-428a-ba1c-f4623b09dda6.webp",
         "alt": "A linen storage bin being lifted by its side handles",
         "eyebrow": "Our Philosophy",
         "heading": "Simplify your space, Amplify your life",
