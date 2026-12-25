@@ -1,0 +1,28 @@
+{%- assign steps = product.metafields.custom.howto_steps.value -%}
+{%- if steps != blank -%}
+  <section class="zs-product-band zs-product-howto" aria-labelledby="zs-product-howto-heading">
+    <div class="zs-product-band__inner">
+      <h2 id="zs-product-howto-heading">{{ product.metafields.custom.howto_heading.value | default: 'How to Use' | escape }}</h2>
+      <div class="zs-product-grid">
+        {%- for step in steps -%}
+          <article class="zs-product-item">
+            {%- assign image = step.image.value -%}
+            {%- if image != blank -%}
+              {{ image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(max-width: 767px) calc(100vw - 40px), 25vw', alt: step.title.value }}
+            {%- endif -%}
+            {%- if step.title.value != blank -%}<h3>{{ step.title.value | escape }}</h3>{%- endif -%}
+            {%- if step.desc.value != blank -%}<p>{{ step.desc.value | escape | newline_to_br }}</p>{%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ZS Product How-to",
+  "settings": [],
+  "presets": [{ "name": "ZS Product How-to" }]
+}
+{% endschema %}

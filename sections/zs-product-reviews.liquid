@@ -1,0 +1,22 @@
+{%- assign review_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}
+{%- if review_count > 0 -%}
+  <section id="zs-product-reviews" class="zs-product-band zs-product-reviews" aria-labelledby="zs-product-reviews-heading">
+    <div class="zs-product-band__inner">
+      <h2 id="zs-product-reviews-heading">{{ section.settings.heading | escape }}</h2>
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>{%- render block -%}</div>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ZS Product Reviews",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer Reviews" }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "ZS Product Reviews" }]
+}
+{% endschema %}

@@ -1,0 +1,90 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title", "settings": {} },
+        "rating": {
+          "type": "custom_liquid",
+          "settings": { "custom_liquid": "{% render 'zs-product-buybox', product: product, mode: 'rating' %}" }
+        },
+        "price": { "type": "price", "settings": {} },
+        "variants": {
+          "type": "variant_picker",
+          "settings": {
+            "heading": "Choose variants",
+            "variants_style": "radio",
+            "variant_labels": true,
+            "color_swatches": true,
+            "style": "outline",
+            "unavailable_variants": "hide"
+          }
+        },
+        "sku": { "type": "sku_barcode", "settings": {} },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_dynamic_checkout": false,
+            "show_price": false,
+            "style": "outline"
+          }
+        },
+        "details": {
+          "type": "custom_liquid",
+          "settings": { "custom_liquid": "{% render 'zs-product-buybox', product: product %}" }
+        }
+      },
+      "block_order": ["title", "rating", "price", "variants", "sku", "buy", "details"],
+      "settings": {
+        "gallery_layout": "one-col slider",
+        "gallery_desktop_width": "one-half",
+        "gallery_mobile_width": 100,
+        "gallery_mobile_margin": false,
+        "gallery_aspect_ratio": "1",
+        "gallery_fit": false,
+        "gallery_padding": 0,
+        "gallery_background": "rgba(0,0,0,0)",
+        "gallery_border": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "show_thumbnails": true,
+        "enable_zoom": true,
+        "enable_video_looping": true,
+        "default_to_first_variant": true,
+        "sticky_add_to_cart": true,
+        "sticky_atc_style": "floating",
+        "sticky_bar_bgcolor": "#ffffff",
+        "sticky_bar_txtcolor": "#111111"
+      }
+    },
+    "features": { "type": "zs-product-features", "settings": {} },
+    "howto": { "type": "zs-product-howto", "settings": {} },
+    "faqs": { "type": "zs-product-faqs", "settings": {} },
+    "reviews": {
+      "type": "zs-product-reviews",
+      "blocks": {
+        "judge_me_reviews": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "other_products_reviews"
+          }
+        }
+      },
+      "block_order": ["judge_me_reviews"],
+      "settings": { "heading": "Customer Reviews" }
+    }
+  },
+  "order": ["main", "features", "howto", "faqs", "reviews"]
+}

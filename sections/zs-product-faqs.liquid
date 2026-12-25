@@ -1,0 +1,24 @@
+{%- assign faqs = product.metafields.custom.product_faqs.value -%}
+{%- if faqs != blank -%}
+  <section class="zs-product-band zs-product-faqs" aria-labelledby="zs-product-faqs-heading">
+    <div class="zs-product-band__inner">
+      <h2 id="zs-product-faqs-heading">{{ product.metafields.custom.faq_heading.value | default: 'FAQs' | escape }}</h2>
+      {%- for faq in faqs -%}
+        {%- if faq.question.value != blank and faq.answer_richtext != blank -%}
+          <details>
+            <summary>{{ faq.question.value | escape }}</summary>
+            <div class="zs-product-faqs__answer rte">{{ faq.answer_richtext | metafield_tag }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ZS Product FAQs",
+  "settings": [],
+  "presets": [{ "name": "ZS Product FAQs" }]
+}
+{% endschema %}

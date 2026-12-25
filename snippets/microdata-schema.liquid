@@ -3,7 +3,7 @@ This snippet structures the micro-data using JSON-LD specification. Please note 
 the schema often changes. We try to output as much info as possible, but Google may add new requirements over time, or change the format of some info
 {%- endcomment -%}
 
-{%- if request.page_type == 'product' -%}
+{%- if request.page_type == 'product' and template.suffix != 'zs-universal' -%}
   {%- capture main_entity_microdata -%}
     "@type": "Product",
     "name": {{ product.title | json }},
@@ -191,4 +191,8 @@ the schema often changes. We try to output as much info as possible, but Google 
     {{ main_entity_microdata }}
   }
   </script>
+{%- endif -%}
+
+{%- if request.page_type == 'product' and template.suffix == 'zs-universal' -%}
+  {%- render 'zs-product-schema', product: product -%}
 {%- endif -%}

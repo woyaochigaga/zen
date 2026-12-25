@@ -1,0 +1,28 @@
+{%- assign items = product.metafields.custom.product_features.value -%}
+{%- if items != blank -%}
+  <section class="zs-product-band zs-product-features" aria-labelledby="zs-product-features-heading">
+    <div class="zs-product-band__inner">
+      <h2 id="zs-product-features-heading">{{ product.metafields.custom.features_heading.value | default: 'Product Features' | escape }}</h2>
+      <div class="zs-product-grid">
+        {%- for item in items -%}
+          <article class="zs-product-item">
+            {%- assign image = item.image.value -%}
+            {%- if image != blank -%}
+              {{ image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(max-width: 767px) calc(100vw - 40px), 25vw', alt: item.title.value }}
+            {%- endif -%}
+            {%- if item.title.value != blank -%}<h3>{{ item.title.value | escape }}</h3>{%- endif -%}
+            {%- if item.desc.value != blank -%}<p>{{ item.desc.value | escape | newline_to_br }}</p>{%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ZS Product Features",
+  "settings": [],
+  "presets": [{ "name": "ZS Product Features" }]
+}
+{% endschema %}

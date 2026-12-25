@@ -1,0 +1,100 @@
+{%- assign review_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}
+{%- if mode == 'rating' -%}
+  {%- if review_count > 0 -%}
+    <a class="zs-product-rating-link" href="#zs-product-reviews" aria-label="Read {{ review_count }} customer reviews">
+      {%- render 'product-rating', vendor: settings.reviews_app, product: product -%}
+    </a>
+  {%- endif -%}
+{%- else -%}
+  {{ 'zs-product.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'zs-product.js' | asset_url }}" defer></script>
+  {%- assign current_variant = product.selected_or_first_available_variant -%}
+
+{%- if product.metafields.custom.show_trust_badges.value -%}
+  {%- assign shipping_text = product.metafields.custom.trust_shipping_text.value | default: 'Free U.S. shipping on $49+' -%}
+  {%- assign returns_text = product.metafields.custom.trust_returns_text.value | default: '30-day returns' -%}
+  {%- assign dispatch_text = product.metafields.custom.trust_dispatch_text.value | default: 'Ships in 1–2 business days' -%}
+  <ul class="zs-product-trust" aria-label="Shipping and returns">
+    <li><span aria-hidden="true">✓</span>{{ shipping_text | escape }}</li>
+    <li><span aria-hidden="true">↩</span>{{ returns_text | escape }}</li>
+    <li><span aria-hidden="true">✓</span>{{ dispatch_text | escape }}</li>
+  </ul>
+{%- endif -%}
+
+{%- assign bundle = product.metafields.custom.bundle_product.value -%}
+{%- if bundle != blank and bundle.id != product.id -%}
+  <div class="zs-product-bundle">
+    {%- if bundle.featured_image != blank -%}
+      {{ bundle.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', alt: bundle.title }}
+    {%- endif -%}
+    <div>
+      <p class="zs-product-bundle__eyebrow">Complete the set</p>
+      <a href="{{ bundle.url }}">{{ bundle.title | escape }}</a>
+      <p>{{ bundle.price | money }}</p>
+    </div>
+  </div>
+{%- endif -%}
+
+<div class="zs-product-accordions">
+  {%- if product.description != blank -%}
+    <details>
+      <summary>Description</summary>
+      <div class="zs-product-accordion__body rte">{{ product.description }}</div>
+    </details>
+  {%- endif -%}
+
+  {%- comment -%}变体规格优先于商品级内容；切换变体时只显示对应的已录入内容。{%- endcomment -%}
+  {%- assign dimension = product.metafields.custom.accordion_dimensions -%}
+  {%- assign has_variant_dimensions = false -%}
+  {%- for variant in product.variants -%}
+    {%- if variant.metafields.custom.accordion_dimensions != blank -%}
+      {%- assign has_variant_dimensions = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if dimension != blank or has_variant_dimensions -%}
+    <details data-zs-variant-accordion>
+      <summary>Dimensions &amp; capacity</summary>
+      <div class="zs-product-accordion__body rte" data-zs-fallback-content {% if current_variant.metafields.custom.accordion_dimensions != blank %}hidden{% endif %}>{{ dimension | metafield_tag }}</div>
+      {%- for variant in product.variants -%}
+        {%- if variant.metafields.custom.accordion_dimensions != blank -%}
+          <div class="zs-product-accordion__body rte" data-zs-variant-content="{{ variant.id }}" {% unless variant.id == current_variant.id %}hidden{% endunless %}>{{ variant.metafields.custom.accordion_dimensions | metafield_tag }}</div>
+        {%- endif -%}
+      {%- endfor -%}
+    </details>
+  {%- endif -%}
+
+  {%- assign material = product.metafields.custom.accordion_materials -%}
+  {%- assign has_variant_materials = false -%}
+  {%- for variant in product.variants -%}
+    {%- if variant.metafields.custom.accordion_materials != blank -%}
+      {%- assign has_variant_materials = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if material != blank or has_variant_materials -%}
+    <details data-zs-variant-accordion>
+      <summary>Materials &amp; care</summary>
+      <div class="zs-product-accordion__body rte" data-zs-fallback-content {% if current_variant.metafields.custom.accordion_materials != blank %}hidden{% endif %}>{{ material | metafield_tag }}</div>
+      {%- for variant in product.variants -%}
+        {%- if variant.metafields.custom.accordion_materials != blank -%}
+          <div class="zs-product-accordion__body rte" data-zs-variant-content="{{ variant.id }}" {% unless variant.id == current_variant.id %}hidden{% endunless %}>{{ variant.metafields.custom.accordion_materials | metafield_tag }}</div>
+        {%- endif -%}
+      {%- endfor -%}
+    </details>
+  {%- endif -%}
+
+  {%- if product.metafields.custom.accordion_included != blank -%}
+    <details>
+      <summary>What's included</summary>
+      <div class="zs-product-accordion__body rte">{{ product.metafields.custom.accordion_included | metafield_tag }}</div>
+    </details>
+  {%- endif -%}
+  {%- if product.metafields.custom.accordion_shipping != blank -%}
+    <details>
+      <summary>Shipping &amp; returns</summary>
+      <div class="zs-product-accordion__body rte">{{ product.metafields.custom.accordion_shipping | metafield_tag }}</div>
+    </details>
+  {%- endif -%}
+</div>
+{%- endif -%}
