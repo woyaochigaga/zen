@@ -81,7 +81,8 @@
 .zs-about-room { display: block; color: inherit; text-decoration: none; }
 .zs-about-room__image { overflow: hidden; aspect-ratio: 1; border-radius: 8px; background: var(--zs-about-linen); }
 .zs-about-room__image img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.zs-about-room__label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 16px; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+/* 箭头紧跟空间名称，窄屏下长名称仍可换行。 */
+.zs-about-room__label { display: flex; justify-content: flex-start; align-items: baseline; gap: 6px; margin-top: 16px; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
 .zs-about-room__arrow { flex-shrink: 0; color: var(--zs-about-taupe); }
 .zs-about-room:active { opacity: .8; }
 .zs-about-placeholder { background: var(--zs-about-linen); }
