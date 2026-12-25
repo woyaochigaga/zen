@@ -150,7 +150,12 @@
         "heading": "You May Also Like",
         "heading_alignment": "left",
         "seo_h_tag": "h2",
-        "recommended_products": [],
+        "recommended_products": [
+          "linen-type-cloth-foldable-sheet-storage-box-king-queen-size-with-window-and-label-gray-4-pack",
+          "stackable-clothes-bedding-storage-bins-with-lids-clear-front-window-side-pockets",
+          "wooden-toy-storage-organizer",
+          "double-sided-montessori-bookshelf"
+        ],
         "fallback_collection": "",
         "products_limit": 4,
         "show_placeholders": true,

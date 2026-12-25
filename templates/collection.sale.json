@@ -158,7 +158,9 @@
         "heading": "You May Also Like",
         "heading_alignment": "left",
         "seo_h_tag": "h2",
-        "recommended_products": [],
+        "recommended_products": [
+          "linen-closet-organizer-set-6-piece"
+        ],
         "fallback_collection": "",
         "products_limit": 4,
         "show_placeholders": true,
