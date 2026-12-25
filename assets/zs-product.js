@@ -1,4 +1,4 @@
-// 根据主题的变体事件切换后台录入的变体规格，保留商品级内容作为回退。
+// root 是页面或 Shopify 编辑器刚加载的区块；变体规格优先于商品级内容。
 function zsBindProductAccordions(root = document) {
   root.querySelectorAll('product-page').forEach((productPage) => {
     const picker = productPage.querySelector('product-variants[data-main-product-variants]');
