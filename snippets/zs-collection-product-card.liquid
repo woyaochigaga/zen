@@ -4,7 +4,7 @@
   - 统一输出标准商品路径 product.url（/products/xxx）
   - 品牌色折扣角标（Save XX% / Sold Out）
   - 右下角圆形无投影 + 快速加购/Quick Shop 按钮（悬停浮现、移至按钮变品牌色 + 180° 旋转）
-  - 多变体商品点击弹出 Quick Shop 右侧抽屉；单变体商品点击直接加购
+  - 单规格与多规格共用 Quick Shop，确认数量后才加购
   - 支持价格下方颜色色块悬停预览与点击锁定切换（同步主图、价格、折扣角标与 Quick Add 变体）
 {% endcomment %}
 
@@ -46,11 +46,6 @@
       assign has_discount = true
       assign discount_percent = best_percent
     endif
-  endif
-
-  assign has_multiple_variants = false
-  if product.variants.size > 1
-    assign has_multiple_variants = true
   endif
 
   assign card_sizes = '(max-width: 767px) 50vw, (max-width: 1199px) 33vw, 25vw'
@@ -156,24 +151,17 @@
     </a>
 
     {%- if show_quick_add and product.available and active_variant != blank -%}
-      {%- if has_multiple_variants -%}
-        {%- assign quick_add_label = 'Quick shop ' | append: product.title -%}
-        {%- assign quick_mode = 'drawer' -%}
-      {%- else -%}
-        {%- assign quick_add_label = 'Add ' | append: product.title | append: ' to cart' -%}
-        {%- assign quick_mode = 'add' -%}
-      {%- endif -%}
+      {%- assign quick_add_label = 'Quick shop ' | append: product.title -%}
       <button
         type="button"
         class="zs-cg-quick-add"
         data-zs-quick-add
-        data-quick-mode="{{ quick_mode }}"
         data-variant-id="{{ active_variant.id }}"
         data-product-handle="{{ product.handle | escape }}"
         data-product-url="{{ product_url | escape }}"
         aria-label="{{ quick_add_label | escape }}"
-        {% if has_multiple_variants %}aria-haspopup="dialog"{% endif %}
-        title="{% if has_multiple_variants %}Quick Shop{% else %}Quick add to cart{% endif %}"
+        aria-haspopup="dialog"
+        title="Quick Shop"
       >
         <svg class="zs-cg-quick-add__plus" aria-hidden="true" focusable="false" fill="none" width="14" height="14" viewBox="0 0 12 12">
           <path d="M6 0.5v11M0.5 6h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
@@ -197,7 +185,7 @@
       {%- endif -%}
     </div>
 
-    {%- if show_swatches and product.has_only_default_variant == false -%}
+    {%- if show_swatches and product.variants.size > 1 -%}
       {%- liquid
         assign color_option = blank
         for opt in product.options_with_values
@@ -359,8 +347,8 @@
     {%- endif -%}
   </div>
 
-  {%- if has_multiple_variants -%}
-    {%- comment -%} 多变体轻量化数据 JSON：供 Quick Shop 右侧抽屉零延迟渲染 {%- endcomment -%}
+  {%- if show_quick_add and product.available and active_variant != blank -%}
+    {%- comment -%}单规格也要提供商品数据，供抽屉展示图片、价格与数量。{%- endcomment -%}
     <script type="application/json" data-zs-product-json>
       {
         "id": {{ product.id | json }},

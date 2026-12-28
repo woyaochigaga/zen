@@ -2,7 +2,7 @@
 {%- liquid
   case section.settings.layout
     when 'categories'
-      assign sizes = '(max-width: 1023px) 24vw, 12vw'
+      assign sizes = '(max-width: 599px) 46vw, (max-width: 1199px) 24vw, 12vw'
     when 'materials'
       assign sizes = '(max-width: 767px) 100vw, 50vw'
     else
@@ -14,6 +14,19 @@
     {%- liquid
       assign target = block.settings.collection
       assign url = block.settings.link | default: target.url
+      # 分类和材质卡跟随已选集合切换对应视图，仍允许编辑器覆盖链接。
+      if block.settings.link == blank and target != blank
+        case target.handle
+          when 'linen-closet', 'kitchen', 'bedroom', 'living-workspace', 'laundry-bathroom'
+            assign url = target.url | append: '?view=room-' | append: target.handle
+          when 'baby-zenstorage-series'
+            assign url = target.url | append: '?view=room-baby-nursery'
+          when 'wooden-storage'
+            assign url = target.url | append: '?view=materials-wooden'
+          when 'linen-type-cloth'
+            assign url = target.url | append: '?view=materials-linen'
+        endcase
+      endif
       if section.settings.layout == 'rooms' and block.settings.link contains '/collections/'
         assign room_handle = block.settings.link | remove_first: '/collections/' | split: '?' | first
         assign target = collections[room_handle]
@@ -39,6 +52,7 @@
       assign alt = block.settings.alt | default: photo.alt | default: label
     -%}
     {% if url != blank %}<a class="zs-home-tile" href="{{ url | escape }}" {{ block.shopify_attributes }}>{% else %}<div class="zs-home-tile" {{ block.shopify_attributes }}>{% endif %}
+      {% if section.settings.layout == 'materials' %}<span class="zs-home-material-image">{% endif %}
       {%- if photo != blank -%}
         {{ photo | image_url: width: 1440 | image_tag: widths: '180, 300, 460, 640, 960, 1440', sizes: sizes, loading: 'lazy', alt: alt }}
       {%- else -%}
@@ -48,6 +62,7 @@
       {%- if block.settings.image_hover != blank -%}
         {{ block.settings.image_hover | image_url: width: 1440 | image_tag: widths: '180, 300, 460, 640, 960, 1440', sizes: sizes, loading: 'lazy', class: 'zs-home-tile__hover', alt: '' }}
       {%- endif -%}
+      {% if section.settings.layout == 'materials' %}</span>{% endif %}
       <span>{{ label | escape }}</span>
       {%- if section.settings.layout == 'rooms' and url != blank -%}
         <span class="zs-home-tile__explore" aria-hidden="true">Explore <i>→</i></span>

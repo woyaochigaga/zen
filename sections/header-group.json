@@ -28,7 +28,7 @@
           "type": "nav_item",
           "settings": {
             "label": "Bundle",
-            "url": "/collections/all?view=bundle",
+            "url": "/collections/storage-sets?view=bundle",
             "hide_item": false,
             "badge_text": "",
             "sub_links": ""
@@ -71,7 +71,7 @@
           "type": "nav_item",
           "settings": {
             "label": "Sale",
-            "url": "/collections/all?view=sale",
+            "url": "/collections/storage-clearance?view=sale",
             "hide_item": false,
             "badge_text": "",
             "sub_links": ""

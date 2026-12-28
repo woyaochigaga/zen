@@ -351,7 +351,9 @@
 
 .zs-cg-price__slider {
   position: relative;
-  height: 22px;
+  height: 40px;
+  padding-inline: 8px;
+  cursor: pointer;
   margin-top: 12px;
   display: flex;
   align-items: center;
@@ -359,15 +361,15 @@
 
 .zs-cg-price__track,
 .zs-cg-price__fill {
-  position: absolute;
-  left: 0;
   height: 4px;
+  position: absolute;
+  left: 8px;
   border-radius: 999px;
   pointer-events: none;
 }
 
 .zs-cg-price__track {
-  width: 100%;
+  width: calc(100% - 16px);
   background-color: rgba(110, 85, 76, 0.16);
 }
 
@@ -375,8 +377,12 @@
   background-color: var(--zs-cg-sand);
 }
 
-.zs-cg-price__range {
+.zs-cg-price__slider input.zs-cg-price__range {
   position: absolute;
+  padding: 0;
+  border: 0;
+  min-height: 0;
+  box-shadow: none;
   left: 0;
   width: 100%;
   height: 4px;
@@ -385,6 +391,11 @@
   pointer-events: none;
   -webkit-appearance: none;
   appearance: none;
+}
+
+.zs-cg-price__range:focus-visible {
+  outline: 2px solid var(--zs-cg-taupe);
+  outline-offset: 8px;
 }
 
 .zs-cg-price__range::-webkit-slider-thumb {

@@ -26,11 +26,11 @@
 -%}
 
 {%- liquid
-  unless product.has_only_default_variant
-    assign default_to_first_variant = section.settings.default_to_first_variant
-  else 
+  # 单一 SKU 不需要二次确认，即使后台还保留 Color 等选项名。
+  assign default_to_first_variant = section.settings.default_to_first_variant
+  if product.variants.size == 1
     assign default_to_first_variant = true
-  endunless
+  endif
 -%}
 
 {%- liquid
@@ -645,13 +645,7 @@
           {%- when 'variant_picker' -%}
 
             {%- assign color_label = settings.color_swatches_labels | split: ',' -%}
-            {%- comment -%}通用模板中的单变体商品无需显示无选择意义的选项。{%- endcomment -%}
-            {%- assign zs_hide_single_variant = false -%}
-            {%- if template.suffix == 'zs-universal' and product.variants.size == 1 -%}
-              {%- assign zs_hide_single_variant = true -%}
-            {%- endif -%}
-
-            {%- unless product.has_only_default_variant or zs_hide_single_variant -%}
+            {%- if product.variants.size > 1 -%}
             <div class="sidebar-widget sidebar-widget--{{ block.settings.style }}"
               {% if product.available == false and block.settings.unavailable_variants == 'hide' %} style="display:none" {% endif %}
             >
@@ -773,7 +767,7 @@
                 </product-variants>
               </div>
             </div>
-            {%- endunless -%}
+            {%- endif -%}
 
           {%- when 'buy_buttons' -%}
             
@@ -821,9 +815,7 @@
 
                       {%- if block.settings.show_quantity_selector -%}
                         
-                        <product-quantity class="product-quantity quantity-selector-holder 
-                          {% if default_to_first_variant %} hide {% endif %}"
-                        >
+                        <product-quantity class="product-quantity quantity-selector-holder">
                           <button class="qty-button qty-minus no-js-hidden" aria-label="{{ 'general.accessibility_labels.decrease_quantity' | t }}" role="button" controls="qty-{{ section.id }}">
                             {%- render 'theme-symbols', icon: 'minus' -%}
                           </button>
@@ -1097,7 +1089,7 @@
 
 {%- if section.settings.sticky_add_to_cart and product.available -%}
   <sticky-add-to-cart
-    {% if product.has_only_default_variant %} data-single {% else %} data-multiple {% endif %}
+    {% if product.variants.size == 1 %} data-single {% else %} data-multiple {% endif %}
     data-id="product-{{ section.id }}"
     class="sticky-add-to-cart sticky-add-to-cart--{{ section.settings.sticky_atc_style }}"
     style="
@@ -1129,7 +1121,7 @@
             {%- endif -%}
           </div>
           <div class="sticky-add-to-cart__button">
-            {%- if product.has_only_default_variant -%}
+            {%- if product.variants.size == 1 -%}
               <button data-js-atc class="button button--solid button--move button--product button--loader">
                 <span class="button__text">{{ 'products.page.add_to_cart_button' | t }}</span>
                 <span class="button__preloader">

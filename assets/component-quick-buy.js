@@ -214,6 +214,7 @@ if ( ! window.handleAddToCart ) {
 	window.handleAddToCart = (body, items, headers, callback) => {
 		
 		let alert = '';
+		let added = false;
 
 		fetch(`${KROWN.settings.routes.cart_add_url}.js`, {
 			body: body,
@@ -222,13 +223,14 @@ if ( ! window.handleAddToCart ) {
 		})
 		.then(response => response.json())
 		.then(response => {
-			if ( response.status == 422 ) {
+			if ( response.status >= 400 ) {
 				// wrong stock logic alert
 				alert = document.createElement('span');
 				alert.className = 'alert alert--error';
-				alert.innerHTML = response.description
+				alert.textContent = response.description || response.message;
 				return fetch('?section_id=helper-cart');
 			} else {
+				added = true;
 				return fetch('?section_id=helper-cart');
 			}
 		})
@@ -305,7 +307,8 @@ if ( ! window.handleAddToCart ) {
 			console.log(e);
 		})
 		.finally(() => {
-			callback();
+			// 区分真正加购成功和网络、库存错误，避免抽屉误报。
+			callback(added);
 		});
 
 	}

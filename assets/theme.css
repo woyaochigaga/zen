@@ -2356,6 +2356,34 @@ html[dir=ltr] .button--loader .button__preloader-element {
   border-color: var(--color-text-main);
   color: var(--color-foreground-main);
 }
+/* 正文从后台粘贴时可能带有内联字体和黑色，限定在页面和政策文案内。 */
+.template-page #main .rte :is(p, span, li, a, font),
+.shopify-policy__body .rte :is(p, span, li, a, font) {
+  font-family: var(--font-stack-body-primary) !important;
+  color: var(--color-text-main) !important;
+}
+
+/* 默认和通用商品页共用购买区样式，划线价和缺货状态沿用主题。 */
+.template-product .product-price:has(.product-price--compare:not(:empty)) .product-price--original,
+.template-product .sticky-add-to-cart__price-original:has(+ del) {
+  color: var(--color-accent-main);
+}
+.template-product :is(.product-form, .sticky-add-to-cart) .button--solid.button--product:not(.disabled, :disabled) {
+  background-color: var(--color-accent-main);
+  border-color: var(--color-accent-main);
+  color: #F5F1EA;
+}
+@media (hover: hover) {
+  .template-product :is(.product-form, .sticky-add-to-cart) .button--solid.button--product:not(.disabled, :disabled):hover {
+    background-color: transparent;
+    color: var(--color-accent-main);
+  }
+}
+
+/* 白底商品图与购物车底色融合，不改变原图文件。 */
+.cart-item:not(.search-item) .cart-item__thumbnail {
+  mix-blend-mode: multiply;
+}
 .button--solid path, .button--solid.button--icon .button__icon svg path {
   fill: var(--color-foreground-main);
 }

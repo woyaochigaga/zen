@@ -93,8 +93,8 @@
           'Content-Type': 'application/x-www-form-urlencoded',
           'X-Requested-With': 'XMLHttpRequest'
         },
-        () => {
-          if (typeof onDone === 'function') onDone(true);
+        (added) => {
+          if (typeof onDone === 'function') onDone(added);
         }
       );
       return;
@@ -178,9 +178,6 @@
       const quickAddBtn = card.querySelector('[data-zs-quick-add]');
       if (quickAddBtn && swatchBtn.dataset.variantId) {
         quickAddBtn.dataset.variantId = swatchBtn.dataset.variantId;
-        if (quickAddBtn.dataset.quickMode === 'add') {
-          quickAddBtn.disabled = swatchBtn.dataset.variantAvailable === 'false';
-        }
       }
       if (swatchBtn.dataset.optionValue) {
         card.dataset.selectedColor = swatchBtn.dataset.optionValue;
@@ -265,7 +262,12 @@
             onDone: (ok) => {
               addBtn.disabled = !currentVariant?.available;
               addBtn.textContent = currentVariant?.available ? 'Add to Cart' : 'Unavailable';
-              if (ok) close();
+              if (!footerEl.contains(addBtn)) return;
+              if (ok || document.querySelector('#site-cart-sidebar .alert--error')) {
+                close();
+              } else {
+                footerEl.querySelector('[role="alert"]').textContent = 'Please check your cart before trying again.';
+              }
             }
           });
         }
@@ -354,7 +356,7 @@
         ? `<span class="zs-cg-price__sale">${escapeHtml(v.price_formatted)}</span><del class="zs-cg-price__compare">${escapeHtml(v.compare_formatted)}</del>${v.discount_percent > 0 ? `<span class="zs-cg-badge zs-cg-badge--sale" style="--zs-badge-bg:${escapeHtml(p.badge_bg || '#C78354')};--zs-badge-txt:${escapeHtml(p.badge_txt || '#F5F1EA')};">Save ${escapeHtml(v.discount_percent)}%</span>` : ''}`
         : `<span class="zs-cg-price__regular">${escapeHtml(v.price_formatted)}</span>`;
 
-      const optionsHtml = p.options
+      const optionsHtml = (p.variants.length === 1 ? [] : p.options)
         .map((opt, idx) => {
           const currentVal = selectedOptions[idx] || '';
           if (opt.is_color) {
@@ -404,6 +406,7 @@
       `;
 
       footerEl.innerHTML = `
+        <div role="alert"></div>
         <div class="zs-qs-buy">
           <div class="zs-qs-stepper" role="group" aria-label="Quantity">
             <button type="button" data-zs-qs-step="-1" aria-label="Decrease quantity">&minus;</button>
@@ -532,32 +535,14 @@
         if (quickAddBtn.classList.contains('is-loading') || quickAddBtn.disabled) return;
 
         const card = quickAddBtn.closest('[data-zs-product-card]');
-        const mode = quickAddBtn.dataset.quickMode || 'add';
-        const variantId = quickAddBtn.dataset.variantId;
-
-        if (mode === 'drawer' && card) {
-          const jsonEl = card.querySelector('[data-zs-product-json]');
-          if (jsonEl) {
-            try {
-              const productData = JSON.parse(jsonEl.textContent);
-              QuickShop.open(productData, variantId, quickAddBtn);
-              return;
-            } catch (err) {
-              console.error('[zs-collection-grid] Failed to parse Quick Shop product JSON:', err);
-            }
-          }
+        // 数据异常时跳转详情供顾客确认，不能把打开面板当成加购。
+        try {
+          const productData = JSON.parse(card.querySelector('[data-zs-product-json]').textContent);
+          QuickShop.open(productData, quickAddBtn.dataset.variantId, quickAddBtn);
+        } catch (err) {
+          console.error('[zs-collection-grid] Quick Shop unavailable:', err);
+          window.location.assign(quickAddBtn.dataset.productUrl);
         }
-
-        if (!variantId) return;
-        quickAddBtn.classList.add('is-loading');
-        quickAddBtn.disabled = true;
-
-        addVariantToCart(variantId, 1, {
-          onDone: () => {
-            quickAddBtn.classList.remove('is-loading');
-            quickAddBtn.disabled = false;
-          }
-        });
       }
     });
   };
@@ -573,12 +558,13 @@
     if (!rangeMin || !rangeMax || !fill) return;
 
     const minVal = Math.max(0, Math.min(Number(rangeMin.value) || 0, maxLimit));
-    const maxVal = Math.max(minVal, Math.min(Number(rangeMax.value) || maxLimit, maxLimit));
+    const maxVal = Math.max(minVal, Math.min(Number(rangeMax.value), maxLimit));
     const leftPct = (minVal / maxLimit) * 100;
     const rightPct = (maxVal / maxLimit) * 100;
 
-    fill.style.left = `${leftPct}%`;
-    fill.style.width = `${Math.max(0, rightPct - leftPct)}%`;
+    // 原生滑块的实际行程等于控件宽度减去圆点直径。
+    fill.style.left = `calc(${leftPct}% + ${8 - leftPct * 0.16}px)`;
+    fill.style.right = `calc(${100 - rightPct}% + ${rightPct * 0.16 - 8}px)`;
   };
 
   const initPriceSliders = (container) => {
@@ -601,6 +587,17 @@
       const emitInputChange = debounce(() => {
         inputMin.dispatchEvent(new Event('zs:price-commit', { bubbles: true }));
       }, 420);
+
+      // 点击轨道时移动最近的滑块，直接拖动滑块仍走浏览器原生事件。
+      const slider = box.querySelector('[data-zs-price-slider]');
+      slider.addEventListener('click', (event) => {
+        if (event.target !== slider) return;
+        const track = slider.querySelector('.zs-cg-price__track').getBoundingClientRect();
+        const value = Math.min(1, Math.max(0, (event.clientX - track.left) / track.width)) * maxLimit;
+        const range = value < (Number(rangeMin.value) + Number(rangeMax.value)) / 2 ? rangeMin : rangeMax;
+        range.value = String(value);
+        range.dispatchEvent(new Event('input'));
+      });
 
       rangeMin.addEventListener('input', () => {
         let minV = Number(rangeMin.value);
@@ -628,7 +625,7 @@
 
       const handleNumberInput = () => {
         let minV = inputMin.value === '' ? 0 : Math.max(0, Math.min(Number(inputMin.value) || 0, maxLimit));
-        let maxV = inputMax.value === '' ? maxLimit : Math.max(0, Math.min(Number(inputMax.value) || maxLimit, maxLimit));
+        let maxV = inputMax.value === '' ? maxLimit : Math.max(0, Math.min(Number(inputMax.value), maxLimit));
         if (minV > maxV) minV = maxV;
         rangeMin.value = String(minV);
         rangeMax.value = String(maxV);

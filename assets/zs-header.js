@@ -342,7 +342,7 @@
         if (!trigger || !mega) return;
 
         item.addEventListener('mouseenter', () => {
-          if (window.innerWidth >= 1024 && !stickyHeader?.classList.contains('is-sticky-mode')) {
+          if (window.innerWidth >= 1024) {
             openMega(item);
           }
         });
@@ -411,7 +411,7 @@
         });
       }
 
-      // 智能滚动显隐（参考 StorageWorks：下滚全隐藏，上滚呼出单行+汉堡菜单，回顶还原完整双行）
+      // 上滚时保留当前屏宽下的导航布局，桌面端仍可展开图片菜单。
       if (headerWrap && stickyHeader) {
         let lastScrollY = window.scrollY || window.pageYOffset || 0;
         let fullHeaderHeight = stickyHeader.offsetHeight || 110;
@@ -445,7 +445,7 @@
             if (delta > 6 && !activeSearch && !drawerOpen) {
               stickyHeader.classList.remove('is-sticky-visible');
               closeAllMega();
-            } else if (delta < -6) {
+            } else if (delta < 0) {
               stickyHeader.classList.add('is-sticky-visible');
             }
           }

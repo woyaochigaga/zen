@@ -4,40 +4,6 @@
   main.setAttribute('data-zs-interactive', '');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const live = document.createElement('span');
-  live.className = 'visually-hidden';
-  live.setAttribute('aria-live', 'polite');
-  main.appendChild(live);
-  const announce = text => {
-    live.textContent = '';
-    requestAnimationFrame(() => { live.textContent = text; });
-  };
-
-  // 主题在请求失败时也会结束加载，只有购物车数量增加才显示成功。
-  function cartCount() {
-    const counter = document.querySelector('#AjaxCartForm [data-cart-count], [data-header-cart-count]');
-    return counter ? Number(counter.textContent.trim()) : NaN;
-  }
-  function finish(button, ok) {
-    button.classList.remove('zs-home-added', 'zs-home-failed');
-    button.classList.add(ok ? 'zs-home-added' : 'zs-home-failed');
-    announce(ok ? 'Added to cart' : 'Could not add to cart, please try again');
-    setTimeout(() => button.classList.remove('zs-home-added', 'zs-home-failed'), 1800);
-  }
-  main.addEventListener('click', event => {
-    const button = event.target.closest('[data-zs-quick-add][data-quick-mode="add"]');
-    if (!button) return;
-    const before = cartCount();
-    if (!Number.isFinite(before)) return;
-    const observer = new MutationObserver(() => {
-      if (button.classList.contains('is-loading')) return;
-      observer.disconnect();
-      finish(button, cartCount() > before);
-    });
-    observer.observe(button, { attributes: true, attributeFilter: ['class'] });
-    setTimeout(() => observer.disconnect(), 15000);
-  });
-
   // 仅对独立统计值计数，保留 K、+ 等单位，不改写退货期限等文案。
   function countUp(tile) {
     const title = tile.querySelector('.text-font--primary span');
@@ -116,22 +82,6 @@
         // 抑制滑动结束后误触商品链接
         media.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true });
       }, { passive: true });
-    });
-  }
-
-  // 材质板块：鼠标位置作为放大原点，展示现有图片的局部纹理。
-  function setupTexture(root) {
-    const tiles = root.matches?.('.zs-home-tile') ? [root] : [...root.querySelectorAll('.zs-home-tiles--materials .zs-home-tile')];
-    tiles.forEach(tile => {
-      if (!tile.closest('.zs-home-tiles--materials') || tile.hasAttribute('data-zs-texture')) return;
-      tile.setAttribute('data-zs-texture', '');
-      tile.addEventListener('pointermove', event => {
-        if (event.pointerType !== 'mouse') return;
-        const box = tile.querySelector('img')?.getBoundingClientRect();
-        if (!box) return;
-        tile.style.setProperty('--zs-mx', ((event.clientX - box.left) / box.width * 100).toFixed(1) + '%');
-        tile.style.setProperty('--zs-my', ((event.clientY - box.top) / box.height * 100).toFixed(1) + '%');
-      });
     });
   }
 
@@ -301,7 +251,6 @@
   const setup = root => {
     setupPins(root);
     setupSwipe(root);
-    setupTexture(root);
     setupReels(root);
   };
   setup(main);

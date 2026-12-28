@@ -117,14 +117,6 @@
   box-shadow: 0 4px 18px rgba(51, 51, 51, 0.08);
 }
 
-.zs-hf-header.is-sticky-mode .zs-hf-header__nav-bar {
-  display: none;
-}
-
-.zs-hf-header.is-sticky-mode .zs-hf-sticky-menu-btn {
-  display: inline-flex;
-}
-
 /* 第一行：左 Logo + 右胶囊搜索框（紧邻账户/购物车） */
 .zs-hf-header__top {
   border-bottom: 1px solid var(--zs-border);

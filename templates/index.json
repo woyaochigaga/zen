@@ -87,7 +87,7 @@
         "categories6": {
           "type": "entry",
           "settings": {
-            "title": "Kids Closet Organization",
+            "title": "Kids Closet Organizers",
             "collection": "baby-zenstorage-series"
           }
         },
@@ -111,12 +111,12 @@
       "block_order": [
         "categories1",
         "categories2",
-        "categories3",
-        "categories4",
-        "categories5",
-        "categories6",
         "categories7",
-        "categories8"
+        "categories8",
+        "categories3",
+        "categories5",
+        "categories4",
+        "categories6"
       ],
       "settings": {
         "layout": "categories"
