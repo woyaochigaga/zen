@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "promo_banner": {
@@ -30,7 +39,7 @@
         "enable_filtering": true,
         "expand_all_filters": true,
         "sidebar_title": "Linen Storage",
-        "excluded_filter_labels": "Material, Materials",
+        "excluded_filter_labels": "",
         "enable_sorting": true,
         "card_radius": 10,
         "badge_radius": 4,
@@ -121,7 +130,7 @@
         "heading": "Explore More Storage Solutions",
         "seo_h_tag": "h2",
         "heading_alignment": "center",
-        "custom_url": "/collections/wooden-storage",
+        "custom_url": "/collections/wooden?view=materials-wooden",
         "card_title": "Wooden Storage",
         "card_description": "Discover warm, sturdy wooden shelves, bookcases and nursery racks built for everyday family spaces.",
         "cta_label": "Explore Collection",

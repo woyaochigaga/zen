@@ -69,6 +69,10 @@
                   assign room_view = 'room-baby-nursery'
                 else
                   assign room_view = blank
+                  # 分类间互跳时保留分类模板，避免商品卡和筛选切回默认样式。
+                  if template.suffix == 'category'
+                    assign room_view = 'category'
+                  endif
               endcase
               if room_view != blank
                 unless b_url contains '?view='
@@ -84,10 +88,11 @@
                   assign b_img = all_products['linen-closet-organizer-set-6-piece'].featured_image
                 when 'baby-zenstorage-series'
                   assign b_img = all_products['zenstorage-baby-dresser-drawer-organizer'].featured_image
-                when 'wooden-storage'
+                when 'wooden', 'wooden-storage'
                   assign b_img = all_products['wooden-toy-storage-organizer'].featured_image
               endcase
             endif
+            assign b_img = b_img | default: b_col.featured_image
             assign b_alt = block.settings.image_alt | default: b_img.alt | default: b_title
             assign b_col_handle = ''
             if b_col != blank

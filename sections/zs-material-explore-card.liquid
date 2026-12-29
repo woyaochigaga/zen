@@ -17,12 +17,13 @@
     assign card_path = card_url | split: '?' | first
     if card_path contains '/collections/'
       assign card_handle = card_path | remove_first: '/collections/'
-      if collections[card_handle] == blank
+      assign target_col = target_col | default: collections[card_handle]
+      if target_col == blank
         assign card_url = blank
       endif
     endif
     assign card_title = section.settings.card_title | default: target_col.title | default: 'Wooden Storage'
-    assign card_img = section.settings.image | default: target_col.image
+    assign card_img = section.settings.image | default: target_col.featured_image
     assign card_img_alt = section.settings.image_alt | default: card_img.alt | default: card_title
     assign cta_text = section.settings.cta_label | default: 'Explore Collection'
   -%}

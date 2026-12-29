@@ -51,7 +51,7 @@
           "type": "entry",
           "settings": {
             "title": "Storage Boxes & Baskets",
-            "collection": "linen-closet",
+            "collection": "storage-boxes-baskets",
             "image": "shopify://shop_images/11_e59ed2f6-ba07-4fb9-8bcc-6f8493ef2bd0.jpg",
             "alt": "Open beige storage basket with handles"
           }
@@ -60,6 +60,7 @@
           "type": "entry",
           "settings": {
             "title": "Drawer Organizers",
+            "collection": "drawer-organizers",
             "image": "shopify://shop_images/00.jpg",
             "alt": "Six compartment drawer organizer"
           }
@@ -67,34 +68,36 @@
         "categories3": {
           "type": "entry",
           "settings": {
-            "title": "Dish Storage Containers"
+            "title": "Dish Storage Containers",
+            "collection": "dish-storage-containers"
           }
         },
         "categories4": {
           "type": "entry",
           "settings": {
             "title": "Toy Storage Organizers",
-            "collection": "baby-zenstorage-series"
+            "collection": "toy-storage-organizers"
           }
         },
         "categories5": {
           "type": "entry",
           "settings": {
             "title": "Kids Bookshelves",
-            "collection": "baby-zenstorage-series"
+            "collection": "kids-bookshelves"
           }
         },
         "categories6": {
           "type": "entry",
           "settings": {
             "title": "Kids Closet Organizers",
-            "collection": "baby-zenstorage-series"
+            "collection": "kids-closet-organizers"
           }
         },
         "categories7": {
           "type": "entry",
           "settings": {
             "title": "Storage Ottomans",
+            "collection": "storage-ottomans",
             "image": "shopify://shop_images/3-1_83dcfff8-0c4f-4481-af31-c8b2c66b6742.jpg",
             "alt": "Beige square storage ottoman"
           }
@@ -103,6 +106,7 @@
           "type": "entry",
           "settings": {
             "title": "Laundry Hampers",
+            "collection": "laundry-hampers",
             "image": "shopify://shop_images/0_8200e117-bff0-4935-a45a-570f0f0aafe0.jpg",
             "alt": "Laundry hamper with lid"
           }
@@ -195,7 +199,7 @@
           "type": "entry",
           "settings": {
             "title": "Wooden Storage",
-            "collection": "wooden-storage"
+            "collection": "wooden"
           }
         }
       },

@@ -21,10 +21,14 @@
             assign url = target.url | append: '?view=room-' | append: target.handle
           when 'baby-zenstorage-series'
             assign url = target.url | append: '?view=room-baby-nursery'
-          when 'wooden-storage'
+          when 'wooden', 'wooden-storage'
             assign url = target.url | append: '?view=materials-wooden'
           when 'linen-type-cloth'
             assign url = target.url | append: '?view=materials-linen'
+          else
+            if section.settings.layout == 'categories'
+              assign url = target.url | append: '?view=category'
+            endif
         endcase
       endif
       if section.settings.layout == 'rooms' and block.settings.link contains '/collections/'
