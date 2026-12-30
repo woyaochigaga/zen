@@ -1,0 +1,12 @@
+{%- comment -%}
+  旧商品描述把退货和退款都指向 Shopify 旧政策页。只替换已知旧锚点，保留其他正文和独立链接。
+{%- endcomment -%}
+{%- capture policy_links -%}
+  <a href="/pages/return-policy">Return Policy</a> and <a href="/pages/refund-policy">Refund Policy</a>
+{%- endcapture -%}
+{{- description
+  | replace: '<a href="https://zenstorage.com/policies/refund-policy">Return Policy</a>', policy_links
+  | replace: '<a href="/policies/refund-policy">Return Policy</a>', policy_links
+  | replace: '<a href="https://zenstorage.com/policies/refund-policy">Return Policy and Refund Policy</a>', policy_links
+  | replace: '<a href="/policies/refund-policy">Return Policy and Refund Policy</a>', policy_links
+-}}

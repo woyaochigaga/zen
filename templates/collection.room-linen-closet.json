@@ -236,7 +236,7 @@
           "type": "faq_item",
           "settings": {
             "question": "What is your return and exchange policy?",
-            "answer": "<p>We accept returns for eligible items within 30 days of purchase, provided they are unused and in their original packaging. Customers cover return shipping for personal reasons. For damaged, defective or incorrect items, please contact us within 7 days of delivery. Approved refunds are processed within 10 business days of inspection.</p><p>For exchange options and full details, please refer to our <a href=\"/policies/refund-policy\">Return Policy and Refund Policy</a>.</p>"
+            "answer": "<p>We accept returns for eligible items within 30 days of purchase, provided they are unused and in their original packaging. Customers cover return shipping for personal reasons. For damaged, defective or incorrect items, please contact us within 7 days of delivery. Approved refunds are processed within 10 business days of inspection.</p><p>For exchange options and full details, please refer to our <a href=\"/pages/return-policy\">Return Policy</a> and <a href=\"/pages/refund-policy\">Refund Policy</a>.</p>"
           }
         }
       },

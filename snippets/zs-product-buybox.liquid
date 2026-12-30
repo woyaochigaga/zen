@@ -39,7 +39,9 @@
   {%- if product.description != blank -%}
     <details>
       <summary>Description</summary>
-      <div class="zs-product-accordion__body rte">{{ product.description }}</div>
+      <div class="zs-product-accordion__body rte">
+        {% render 'zs-product-description', description: product.description %}
+      </div>
     </details>
   {%- endif -%}
 

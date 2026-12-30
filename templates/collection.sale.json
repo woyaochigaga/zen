@@ -105,7 +105,7 @@
           "type": "faq_item",
           "settings": {
             "question": "Can I return sale or clearance items?",
-            "answer": "<p>Yes, sale and clearance items are eligible for returns under our standard Return Policy. Please refer to our Return Policy for return conditions and instructions.</p>"
+            "answer": "<p>Yes, sale and clearance items are eligible for returns under our standard return policy. Please refer to our <a href=\"/pages/return-policy\">Return Policy</a> and <a href=\"/pages/refund-policy\">Refund Policy</a> for return conditions and instructions.</p>"
           }
         },
         "faq_8": {

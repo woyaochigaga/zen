@@ -631,7 +631,7 @@
               {%- endif -%}
               
                   <div class="product__description rte remove-empty-space" {{ block.shopify_attributes }}>
-                    {{ product.description }}
+                    {% render 'zs-product-description', description: product.description %}
                   </div>
 
               {%- if block.settings.product_description_truncated != 'full' -%}

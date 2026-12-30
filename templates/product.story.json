@@ -282,7 +282,7 @@
             "icon": "no-icon",
             "button_label": "",
             "button_link": "",
-            "body": "<p>Show customers how much time they have for testing your products</p><p>Link to your <a href='#'>returns policy</a>.</p>"
+            "body": "<p>For details, please see our <a href=\"/pages/return-policy\">Return Policy</a> and <a href=\"/pages/refund-policy\">Refund Policy</a>.</p>"
           }
         }
       },

@@ -93,7 +93,7 @@
           "type": "link_column",
           "settings": {
             "heading": "Policies",
-            "fallback_links": "Shipping Policy | /policies/shipping-policy\nReturn Policy | /policies/refund-policy\nRefund Policy | /policies/refund-policy\nPrivacy Policy | /policies/privacy-policy\nTerms of Service | /policies/terms-of-service"
+            "fallback_links": "Shipping Policy | /policies/shipping-policy\nReturn Policy | /pages/return-policy\nRefund Policy | /pages/refund-policy\nPrivacy Policy | /policies/privacy-policy\nTerms of Service | /policies/terms-of-service"
           }
         },
         "newsletter": {
